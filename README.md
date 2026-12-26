@@ -53,6 +53,22 @@ latexmk -pdf main.tex
 
 ## Aplikacija
 
-`aplikacija/index.html` je namijenjena široj publici (obrana, nastava, predstavljanje). Počinje vođenom pričom u sedam koraka (problem, stvaran kupac, tri načina pogađanja, kako model uči sličnost, kako se mjeri uspjeh, nalazi, što dalje), koja se lista gumbom „Dalje” ili strelicama i služi i kao prezentacija (tipka P za veća slova). Uz priču su dijelovi za samostalno istraživanje: demo u kojem se biraju proizvodi i odmah dobivaju preporuke, preporuke za stvarne testne kupce, karta proizvoda, rezultati i sve metrike.
+`aplikacija/index.html` je namijenjena široj publici (obrana, nastava, predstavljanje) i otvara se izravno u pregledniku, bez servera.
+
+**Priča.** Naslovni slajd i sedam koraka: problem, stvaran kupac, tri načina pogađanja, kako model uči sličnost, kako se mjeri uspjeh, nalazi i što dalje. Lista se gumbom „Dalje”, strelicama ili razmakom, a dijelovi pojedinog koraka otkrivaju se postupno, pa aplikacija služi i kao prezentacija (tipka P za veća slova).
+
+| | |
+|---|---|
+| ![Kako se mjeri uspjeh: zadnji tjedan kupnji je skriven, a modeli pogađaju što će kupci kupiti](aplikacija/snimke/mjerenje.png) | ![Tri nalaza rada, svaki s jednom ključnom brojkom](aplikacija/snimke/nalazi.png) |
+| *Mjerenje: šest mjeseci za učenje, zadnji tjedan skriven* | *Nalazi: jednostavno pobjeđuje složeno, presudno je poznavati kupca, novo je teško pogoditi* |
+
+**Istraživanje.** Uz priču su dijelovi za samostalno istraživanje: demo u kojem se biraju proizvodi i odmah dobivaju preporuke, preporuke svih modela za stvarne testne kupce, karta proizvoda, rezultati na sva tri skupa i sve metrike iz rada.
+
+| | |
+|---|---|
+| ![Rezultati: udio kupaca s barem jednim pogotkom za svaki model](aplikacija/snimke/rezultati.png) | ![Za stručnjake: NDCG@12, učinak povijesti kupca i Recall@12 po segmentima](aplikacija/snimke/strucnjaci.png) |
+| *Rezultati za odabrani skup podataka* | *Za stručnjake: metrike i segmenti kupaca* |
+
+Na snimkama su samo prikazi bez fotografija proizvoda.
 
 Fotografije proizvoda H&M-a nisu u repozitoriju zbog uvjeta korištenja skupa; stvaraju ih `skripte/aplikacija.py` i `skripte/demo_podaci.py` iz preuzetih podataka. Slike Amazona učitavaju se s interneta.
