@@ -34,7 +34,7 @@ latexmk -pdf main.tex          # iz Git Basha (MiKTeX-ov latexmk treba Perl)
 
 ## Stanje i plan (26. 12. 2026., 13:30)
 
-**26. 12. (20:00): prebačeno na predložak fakulteta.** Rad je u korijenu repozitorija `petarally/diplomski-recsys` prema predlošku (article, poglavlja kao `\section`, natbib; bibliografski stil ostaje `hrunsrt`, jer je `unsrtnat` engleski). Poglavlja su preimenovana prema predlošku (`01_uvod` → `1-uvod.tex`, … `09_zakljucak` → `X-zakljucak.tex`, `dodatak_a` → `Y-dodatak.tex`), a skripte pišu u `generirano/`. Prema predlošku su margine 1,25 in, jednostruki prored i popisi slika i tablica na kraju; rad ima 52 stranice. U `.gitignore` su podaci, `.npz` liste preporuka i fotografije H&M-a u aplikaciji (dok mentor ne potvrdi smiju li se objaviti). Na drugoj stranici treba upisati kolegij (sada „?”). Sigurnosna kopija stare mape `rad/`: `../backup_prije_predloska_2026-12-26.zip`.
+**26. 12. (20:00): prebačeno na predložak fakulteta.** Rad je u korijenu repozitorija `petarally/diplomski-recsys` prema predlošku (article, poglavlja kao `\section`, natbib; bibliografski stil ostaje `hrunsrt`, jer je `unsrtnat` engleski). Poglavlja su preimenovana prema predlošku (`01_uvod` → `1-uvod.tex`, … `09_zakljucak` → `X-zakljucak.tex`, `dodatak_a` → `Y-dodatak.tex`), a skripte pišu u `generirano/`. Prema predlošku su margine 1,25 in, jednostruki prored i popisi slika i tablica na kraju; rad ima 52 stranice. U `.gitignore` su podaci, `.npz` liste preporuka i fotografije H&M-a u aplikaciji (dok mentor ne potvrdi smiju li se objaviti). Kolegij na drugoj stranici: Razvoj IT rješenja. Sigurnosna kopija stare mape `rad/`: `../backup_prije_predloska_2026-12-26.zip`.
 
 **26. 12. (večer): svi eksperimenti gotovi.** LightGCN na H&M-u završio je u 16:05 (20 pokušaja ~5 h; odabran 1 sloj, d=256; test NDCG@12 0,0374, drugi iza ALS-a 0,0399, razlika 0,0025 [0,0019; 0,0031]). Regenerirane su tablice, `povijest_hm.tex`, slike i aplikacija; sve oznake za LightGCN u poglavljima 7–9 su popunjene, sažetak i Abstract dopunjeni rečenicom o LightGCN-u, tvrdnja o A3 na novim kupnjama potvrđena (A3 0,0292 > ALS 0,0278 > LightGCN 0,0190). Preostale oznake `\dopuniti`: sjeme (pogl. 7, po želji), izostavljanje po jedne skupine u ablaciji (pogl. 7: provesti ili izbaciti rečenicu), naslovnica i poveznica na repozitorij. Verzija za mentora je spremna.
 
@@ -178,7 +178,7 @@ Sve odluke u ovom odjeljku su provedene i opisane u radu; ostaje da ih mentor po
 
 Mjesta koja nedostaju u PDF-u su označena crvenom oznakom `[DOPUNITI: ...]`.
 
-- [ ] Naslovnica (predložak): upisan naslov; ostaje kolegij na drugoj stranici i potvrditi mjesec predaje (ožujak 2027.)
+- [ ] Naslovnica (predložak): upisan naslov; upisan kolegij (Razvoj IT rješenja); potvrditi mjesec predaje (ožujak 2027.)
 - [x] Poglavlje 7: broj pokušaja (20), hardver, verzije, 6 mjeseci H&M i opis provedbe modela upisani; ostaju dvije oznake: više sjemena i ablacija izostavljanjem (ako bude vremena)
 - [x] Poglavlje 8: rasprava za sva tri skupa, segmenti, ablacija i učinkovitost (26. 12.)
 - [x] Poglavlje 9: odgovori na istraživačka pitanja i ograničenja
