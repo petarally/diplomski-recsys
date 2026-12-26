@@ -1,0 +1,73 @@
+\begin{table}[ht]
+\centering\small
+\caption{Točnost modela na testnom skupu H\&M; zadnji stupac je razlika NDCG@12 prema popularnosti s 95\,\% bootstrap intervalom}
+\label{tab:rezultati_hm}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Model & Recall@12 & NDCG@12 & MAP@12 & Recall@50 & NDCG@50 & $\Delta$NDCG@12 \\
+\midrule
+Popularnost & 0{,}0250 & 0{,}0140 & 0{,}0071 & 0{,}0694 & 0{,}0266 & -- \\
+Ponovljene kupnje & 0{,}0465 & 0{,}0341 & 0{,}0242 & 0{,}0867 & 0{,}0449 & 0{,}0200 [0{,}0190; 0{,}0211] \\
+PureSVD & 0{,}0389 & 0{,}0287 & 0{,}0196 & 0{,}0698 & 0{,}0372 & 0{,}0146 [0{,}0137; 0{,}0155] \\
+implicitni ALS & 0{,}0584 & 0{,}0399 & 0{,}0269 & 0{,}1015 & 0{,}0520 & 0{,}0258 [0{,}0248; 0{,}0270] \\
+EASE & 0{,}0408 & 0{,}0256 & 0{,}0154 & 0{,}0831 & 0{,}0373 & 0{,}0115 [0{,}0107; 0{,}0124] \\
+LightGCN & 0{,}0520 & 0{,}0374 & 0{,}0261 & 0{,}0851 & 0{,}0467 & 0{,}0233 [0{,}0222; 0{,}0244] \\
+Sadržajni model & 0{,}0353 & 0{,}0266 & 0{,}0196 & 0{,}0554 & 0{,}0321 & 0{,}0126 [0{,}0116; 0{,}0136] \\
+LightFM & 0{,}0457 & 0{,}0329 & 0{,}0231 & 0{,}0682 & 0{,}0392 & 0{,}0188 [0{,}0177; 0{,}0199] \\
+Two-tower & 0{,}0417 & 0{,}0285 & 0{,}0193 & 0{,}0792 & 0{,}0387 & 0{,}0144 [0{,}0135; 0{,}0154] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Razlika NDCG@12 između najboljeg modela (implicitni ALS) i sljedećih po redu, H\&M, s 95\,\% bootstrap intervalom}
+\label{tab:parovi_hm}
+\begin{tabular}{lcc}
+\toprule
+Model & NDCG@12 & razlika prema najboljem \\
+\midrule
+LightGCN & 0{,}0374 & 0{,}0025 [0{,}0019; 0{,}0031] \\
+Ponovljene kupnje & 0{,}0341 & 0{,}0058 [0{,}0051; 0{,}0065] \\
+LightFM & 0{,}0329 & 0{,}0070 [0{,}0064; 0{,}0077] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Recall@12 po segmentima, H\&M (u zagradi broj kupaca u segmentu)}
+\label{tab:segmenti_hm}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Model & ponovljene (5\,319) & nove (67\,303) & kupci ($<5$) (22\,558) & proizvodi ($<5$) (8\,969) \\
+\midrule
+Popularnost & 0{,}0361 & 0{,}0244 & 0{,}0264 & 0{,}0000 \\
+Ponovljene kupnje & 0{,}8797 & 0{,}0084 & 0{,}0342 & 0{,}0027 \\
+PureSVD & 0{,}5054 & 0{,}0180 & 0{,}0297 & 0{,}0000 \\
+implicitni ALS & 0{,}7525 & 0{,}0278 & 0{,}0408 & 0{,}0000 \\
+EASE & 0{,}3964 & 0{,}0263 & 0{,}0272 & 0{,}0000 \\
+LightGCN & 0{,}7774 & 0{,}0190 & 0{,}0371 & 0{,}0000 \\
+Sadržajni model & 0{,}4337 & 0{,}0156 & 0{,}0329 & 0{,}0067 \\
+LightFM & 0{,}7605 & 0{,}0127 & 0{,}0274 & 0{,}0000 \\
+Two-tower & 0{,}4493 & 0{,}0222 & 0{,}0267 & 0{,}0000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Ablacija značajki two-tower modela, H\&M; razlike NDCG@12 prema A0 i prema prethodnoj razini (kod varijanti bez jedne skupine: prema A4) s 95\,\% bootstrap intervalom}
+\label{tab:ablacija_hm}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+Razina & Značajke & Recall@12 & NDCG@12 & MAP@12 & $\Delta$ prema A0 & $\Delta$ prema prethodnoj \\
+\midrule
+A0 & ID i povijest & 0{,}0360 & 0{,}0230 & 0{,}0142 & -- & -- \\
+A1 & + metapodaci & 0{,}0471 & 0{,}0320 & 0{,}0214 & 0{,}0090 [0{,}0082; 0{,}0098] & -- \\
+A2 & + tekst & 0{,}0475 & 0{,}0321 & 0{,}0215 & 0{,}0092 [0{,}0084; 0{,}0100] & 0{,}0002 [$-$0{,}0002; 0{,}0005] \\
+A3 & + slike & 0{,}0481 & 0{,}0325 & 0{,}0216 & 0{,}0095 [0{,}0087; 0{,}0103] & 0{,}0003 [0{,}0000; 0{,}0007] \\
+A4 & + vrijeme & 0{,}0417 & 0{,}0285 & 0{,}0193 & 0{,}0055 [0{,}0048; 0{,}0063] & $-$0{,}0040 [$-$0{,}0044; $-$0{,}0035] \\
+\bottomrule
+\end{tabular}}
+\end{table}

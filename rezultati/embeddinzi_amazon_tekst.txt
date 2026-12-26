@@ -1,0 +1,50 @@
+﻿python.exe : 
+At line:1 char:553
++ ... e-Command { & "C:\Users\HP\miniconda3\envs\diplomski\python.exe" skri ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights:  97%|█████████▋| 100/103 [00:00<00:00, 968.80it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 988.39it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and
+ faster downloads.
+amazon/tekst: 137246 od 137249 proizvoda
+C:\Users\HP\Downloads\diplomski\diplomski\skripte\embeddinzi.py:71: FutureWarning: The `get_sentence_embedding_dimensio
+n` method has been renamed to `get_embedding_dimension`.
+  E = np.zeros((len(ids), model.get_sentence_embedding_dimension()), dtype=np.float16)
+  4096/137246
+  8192/137246
+  12288/137246
+  16384/137246
+  20480/137246
+  24576/137246
+  28672/137246
+  32768/137246
+  36864/137246
+  40960/137246
+  45056/137246
+  49152/137246
+  53248/137246
+  57344/137246
+  61440/137246
+  65536/137246
+  69632/137246
+  73728/137246
+  77824/137246
+  81920/137246
+  86016/137246
+  90112/137246
+  94208/137246
+  98304/137246
+  102400/137246
+  106496/137246
+  110592/137246
+  114688/137246
+  118784/137246
+  122880/137246
+  126976/137246
+  131072/137246
+  135168/137246
+  137246/137246

@@ -1,11 +1,19 @@
 \selectlanguage{croatian}
 \begin{abstract}
 
-Sažetak na hrvatskom jeziku.
+U radu se proučavaju sustavi preporučivanja proizvoda u maloprodaji koji kupce i proizvode prikazuju vektorima (embeddinzima) u zajedničkom latentnom prostoru, pri čemu se relevantnost proizvoda $i$ za kupca $u$ mjeri sličnošću $s(u,i)=z_u\T z_i$. Uspoređuju se pristupi koji te reprezentacije grade na bitno različite načine: iz matrice interakcija (PureSVD, implicitni ALS, EASE), iz bipartitnog grafa kupac--proizvod (LightGCN), iz sadržaja proizvoda (tekstualni i slikovni embeddinzi) te iz kombinacije povijesti kupnje i dodatnih značajki (hibridni model LightFM i neuronski two-tower model). Kao osnovni modeli koriste se preporučivanje prema popularnosti i preporučivanje ranije kupljenih proizvoda, koje je u maloprodaji iznenađujuće jako.
+
+Maloprodaja je za ovakvu usporedbu posebno pogodna. Sezonske kolekcije stalno donose nove proizvode, pa je problem hladnog starta uvijek prisutan. Interakcije su različitih vrsta i jačina (pregled, dodavanje u košaricu, kupnja), a kupci često ponovno kupuju iste proizvode.
+
+U teorijskom dijelu izlažu se matematičke osnove svakog pristupa: singularna dekompozicija i Eckart--Youngov teorem, naizmjenična optimizacija sa zatvorenim rješenjima, propagacija embeddinga po normaliziranoj matrici susjedstva te kontrastivne funkcije gubitka za učenje dvostrukih enkodera. Analizira se i kako pojedini modeli mogu uključiti metapodatke kupaca i proizvoda, tekstualne opise, fotografije te jačinu i recentnost interakcije.
+
+Eksperimenti se provode na tri javna skupa podataka (H\&M, Amazon Video Games i RetailRocket) uz kronološku podjelu na skup za učenje i skup za testiranje. Na two-tower modelu provode se ablacijski eksperimenti u kojima se postupno dodaju metapodaci, tekst, slike i vremenske značajke, kako bi se učinak arhitekture odvojio od učinka dodatnih podataka. Modeli se vrednuju metrikama Recall@$K$, NDCG@$K$ i MAP@$K$, zasebno za ponovljene i nove kupnje te za kupce i proizvode s malo interakcija. Uspoređuju se i latencija inferencije, memorijski zahtjevi i trošak osvježavanja reprezentacija.
+
+Nijedan model nije najbolji na svim skupovima: na H\&M-u je najbolji implicitni ALS, na RetailRocketu preporučivanje ranije viđenih proizvoda, a na Amazonu, s malom prednošću, two-tower model. Grafovski model LightGCN jedini je na sva tri skupa među najboljim kolaborativnim modelima. Razlike među modelima ponajviše ovise o udjelu kupaca s poviješću kupnje, a jednostavni modeli ostaju vrlo konkurentni. Ablacija pokazuje da two-tower model sam po sebi ne nadmašuje matričnu faktorizaciju, a da najveći dio poboljšanja donose metapodaci; tekst i slike pomažu uglavnom kod proizvoda s malo interakcija. Na novim kupnjama i kod hladnog starta svi modeli tek malo nadmašuju popularnost. Gotovo svi modeli daju preporuke za manje od 3~ms, pa točnost i trošak na ovim skupovima nisu u sukobu.
 
 \end{abstract}
 \begin{small}
-\textbf{Ključne riječi} : 
+\textbf{Ključne riječi} : sustavi preporučivanja, embeddinzi, maloprodaja, matrična faktorizacija, grafovske neuronske mreže, two-tower model, hladni start
 \end{small}
 
 \bigskip
@@ -13,9 +21,17 @@ Sažetak na hrvatskom jeziku.
 \selectlanguage{english}
 \begin{abstract}
 
-Abstract in English.
+This thesis studies product recommender systems in retail that represent customers and products as vectors (embeddings) in a shared latent space, where the relevance of product $i$ to customer $u$ is measured by the similarity $s(u,i)=z_u\T z_i$. We compare approaches that construct these representations in fundamentally different ways: from the interaction matrix (PureSVD, implicit ALS, EASE), from the customer--product bipartite graph (LightGCN), from product content (text and image embeddings), and from a combination of purchase history and side features (the hybrid model LightFM and a neural two-tower model). Popularity-based recommendation and recommending previously purchased products, a surprisingly strong baseline in retail, serve as control models.
+
+Retail is particularly well suited to this comparison. Seasonal collections constantly introduce new products, so the cold-start problem is always present. Interactions differ in type and strength (view, add-to-cart, purchase), and customers frequently repurchase the same products.
+
+The theoretical part presents the mathematical foundations of each approach: the singular value decomposition and the Eckart--Young theorem, alternating optimization with closed-form updates, embedding propagation over a normalized adjacency matrix, and contrastive loss functions for training dual encoders. We also analyze how each model can incorporate customer and product metadata, textual descriptions, photographs, and the strength and recency of interactions.
+
+Experiments are carried out on three public datasets (H\&M, Amazon Video Games and RetailRocket) using a chronological train--test split. Ablation experiments on the two-tower model add metadata, text, images and temporal features incrementally, in order to separate the effect of the architecture from the effect of additional data. Models are evaluated with Recall@$K$, NDCG@$K$ and MAP@$K$, separately for repeat and new purchases and for customers and products with few interactions. Inference latency, memory requirements and the cost of refreshing representations are compared as well.
+
+No model is best on all datasets: implicit ALS is best on H\&M, recommending previously viewed products on RetailRocket, and the two-tower model, by a small margin, on Amazon. The graph-based LightGCN is the only model that ranks among the best collaborative models on all three datasets. Differences between models depend mostly on the share of customers with purchase history, and simple models remain highly competitive. The ablation shows that the two-tower architecture alone does not outperform matrix factorization and that most of the improvement comes from metadata; text and images help mainly for products with few interactions. For new purchases and in the cold-start setting all models are only slightly better than popularity. Almost all models produce recommendations in under 3~ms, so on these datasets accuracy and cost are not in conflict.
 
 \end{abstract}
 \begin{small}
-\textbf{Keywords} : 
+\textbf{Keywords} : recommender systems, embeddings, retail, matrix factorization, graph neural networks, two-tower model, cold start
 \end{small}

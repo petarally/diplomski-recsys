@@ -1,0 +1,29 @@
+# podaci (preuzimaju se prema Dodatku A) i osobni dokumenti
+podaci/
+rad_prva_verzija/
+diplomski_prijedlog.pdf
+.DS_Store
+
+# veliki ili ponovno izračunljivi rezultati
+rezultati/**/*.npz
+rezultati/latex.log
+# fotografije H&M-a (stvara ih skripte/aplikacija.py i demo_podaci.py; licenca natjecanja na Kaggleu)
+aplikacija/slike/hm/
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+_minted*/

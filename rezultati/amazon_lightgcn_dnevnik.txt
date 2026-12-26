@@ -1,0 +1,39 @@
+﻿== amazon / lightgcn
+python.exe : C:\Users\HP\Downloads\diplomski\diplomski\skripte\preporuke\modeli.py:225: UserWarning: Sparse invariant c
+hecks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violate
+s the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.
+sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\
+pytorch\aten\src\ATen\Context.cpp:855.)
+At line:1 char:360
++ ... diplomski"; & "C:\Users\HP\miniconda3\envs\diplomski\python.exe" skri ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\HP\Dow...ntext.cpp:855.):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  A = torch.sparse_coo_tensor(torch.stack([torch.cat([u, n_u + i]), torch.cat([n_u + i, u])]),
+C:\Users\HP\Downloads\diplomski\diplomski\skripte\preporuke\modeli.py:226: UserWarning: Sparse CSR tensor support is in
+ beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://githu
+b.com/pytorch/pytorch/issues. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\SparseCsrT
+ensorImpl.cpp:51.)
+  torch.cat([v, v]), (n_u + n_i, n_u + n_i)).coalesce().to_sparse_csr()
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.0003463964459891804, 'lam': 1.3271517125308804e-06, 'h': 7} NDCG@12=0.01346 (194.9 s)
+  lightgcn {'d': 64, 'slojevi': 0, 'lr': 0.006691310059954054, 'lam': 6.605524798050309e-05, 'h': None} NDCG@12=0.01240 (16.4 s)
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.0012225031390095309, 'lam': 0.0006385828802382954, 'h': 30} NDCG@12=0.01419 (194.3 s)
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.005185713905447035, 'lam': 1.2611209081195616e-06, 'h': 7} NDCG@12=0.01345 (191.9 s)
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.00022454905991317253, 'lam': 0.0003886303977238023, 'h': 7} NDCG@12=0.01328 (191.9 s)
+  lightgcn {'d': 128, 'slojevi': 0, 'lr': 0.0007004456498012461, 'lam': 1.2160712284471833e-06, 'h': 30} NDCG@12=0.01244 (28.3 s)
+  lightgcn {'d': 64, 'slojevi': 0, 'lr': 0.002194061664763009, 'lam': 8.741149231878384e-05, 'h': 30} NDCG@12=0.01236 (16.4 s)
+  lightgcn {'d': 128, 'slojevi': 3, 'lr': 0.009872334718899561, 'lam': 0.0008760038529257073, 'h': 30} NDCG@12=0.01371 (112.7 s)
+  lightgcn {'d': 128, 'slojevi': 3, 'lr': 0.001999486851269564, 'lam': 0.00011623587566145861, 'h': 90} NDCG@12=0.01395 (114.7 s)
+  lightgcn {'d': 128, 'slojevi': 4, 'lr': 0.0027731711941435325, 'lam': 3.767584204208895e-05, 'h': 7} NDCG@12=0.01365 (142.0 s)
+  lightgcn {'d': 128, 'slojevi': 1, 'lr': 0.0009368514162695851, 'lam': 0.000466083257958859, 'h': 7} NDCG@12=0.01290 (57.6 s)
+  lightgcn {'d': 256, 'slojevi': 2, 'lr': 0.0013901435898886455, 'lam': 9.23864274086601e-06, 'h': 30} NDCG@12=0.01396 (146.5 s)
+  lightgcn {'d': 256, 'slojevi': 2, 'lr': 0.0004740481444962128, 'lam': 1.4957430776342592e-05, 'h': 30} NDCG@12=0.01413 (147.0 s)
+  lightgcn {'d': 256, 'slojevi': 1, 'lr': 0.0017634952302877421, 'lam': 1.7866769341908822e-06, 'h': 7} NDCG@12=0.01283 (100.0 s)
+  lightgcn {'d': 128, 'slojevi': 4, 'lr': 0.0037514279947409705, 'lam': 5.225265100290892e-06, 'h': None} NDCG@12=0.01347 (138.3 s)
+  lightgcn {'d': 256, 'slojevi': 0, 'lr': 0.0004701474891667912, 'lam': 2.8238290434184978e-06, 'h': 7} NDCG@12=0.01221 (53.6 s)
+  lightgcn {'d': 256, 'slojevi': 2, 'lr': 0.003914249822693206, 'lam': 4.919564137951563e-06, 'h': None} NDCG@12=0.01332 (140.5 s)
+  lightgcn {'d': 64, 'slojevi': 2, 'lr': 0.0002494744587200349, 'lam': 1.87179868078985e-06, 'h': 30} NDCG@12=0.01345 (54.0 s)
+  lightgcn {'d': 128, 'slojevi': 2, 'lr': 0.000395723886409229, 'lam': 0.00010374917068196315, 'h': None} NDCG@12=0.01293 (81.0 s)
+  lightgcn {'d': 64, 'slojevi': 3, 'lr': 0.0005373043250973063, 'lam': 2.072458480638213e-06, 'h': None} NDCG@12=0.01277 (70.5 s)
+lightgcn: najbolji {'d': 256, 'slojevi': 3, 'lr': 0.0012225031390095309, 'lam': 0.0006385828802382954, 'h': 30}, test NDCG@12=0.01792

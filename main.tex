@@ -67,6 +67,44 @@
       {,}{{{\color{black},}}}{1}
       {"}{{{\color{red}"}}}{1}
 }
+% --- dodano za ovaj rad ---
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,shapes.geometric}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{csquotes}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{teorem}{Teorem}[section]
+\newtheorem{propozicija}[teorem]{Propozicija}
+\newtheorem{lema}[teorem]{Lema}
+\theoremstyle{definition}
+\newtheorem{definicija}[teorem]{Definicija}
+\floatname{algorithm}{Algoritam}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{^{\top}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\D}{\mathcal{D}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rang}{rang}
+% Oznaka za ono sto jos treba dopuniti; prije predaje ne smije ostati nijedna.
+\newcommand{\dopuniti}[1]{\textcolor{red}{[DOPUNITI: #1]}}
+% generirana slika: \slika[smjestaj]{ime}{opis} -> generirano/slika_<ime>.pdf, oznaka fig:<ime>
+\newcommand{\slika}[3][tbp]{\begin{figure}[#1]\centering
+  \IfFileExists{generirano/slika_#2.pdf}{\includegraphics[width=\textwidth]{generirano/slika_#2}}{\dopuniti{slika #2 (skripte/slike.py)}}
+  \caption{#3}\label{fig:#2}\end{figure}}
+% --- kraj dodanog ---
 \begin{document}
 \input{prva-i-druga-stranica/prva-stranica}
 \pagenumbering{gobble}
@@ -100,6 +138,10 @@
 \newpage
 \input{6-poglavlje}
 \newpage
+\input{7-poglavlje}
+\newpage
+\input{8-poglavlje}
+\newpage
 \input{X-zakljucak}
 \newpage
 % Dodaj sve reference iz .bib datoteke (bez potrebe za citiranjem)
@@ -110,7 +152,7 @@
 \tolerance=9999
 \hyphenpenalty=10000
 
-\bibliographystyle{unsrtnat}  % Promijenio iz 'unsrt' u 'unsrtnat'
+\bibliographystyle{hrunsrt}  % unsrt prilagođen hrvatskom (hrunsrt.bst)
 \bibliography{literatura}
 \newpage
 %Automatski generira listu svih slika
@@ -118,5 +160,8 @@
 \newpage
 %Automatski generira listu svih tablica
 \listoftables
+\newpage
+\appendix
+\input{Y-dodatak}
 \newpage
 \end{document}

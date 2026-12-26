@@ -1,1 +1,66 @@
-\section{Poglavlje 6}
+\section{Preporučivanje u stvarnom vremenu}
+\label{ch:rt}
+
+Sustavi s velikim asortimanom obično rade u dvije faze: brzi model dohvaća nekoliko stotina kandidata, a složeniji ih model ponovno rangira~\cite{covington2016youtube}. Modeli oblika $s(u,i)=z_u\T z_i$ prirodni su za prvu fazu.
+
+\subsection{Približno pretraživanje najbližih susjeda}
+
+Iscrpno pretraživanje uspoređuje vektor kupca sa svim proizvodima, pa mu trajanje raste s veličinom asortimana. Približne metode (ANN) provjeravaju samo dio proizvoda i tako uz mali gubitak točnosti postižu znatno manju latenciju.
+
+\subsubsection{HNSW}
+
+Hijerarhijski mali svijet~\cite{malkov2020hnsw} gradi slojeve grafova bliskosti. Gornji slojevi sadrže malen podskup točaka i služe za velike skokove, a najniži sadrži sve točke. Pretraga pohlepno napreduje od vrha prema dnu. Parametrima broja susjeda i širine pretrage bira se odnos točnosti, memorije i brzine. Postupak je prikazan na slici~\ref{fig:hnsw}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  t/.style={circle,fill=gray!55,inner sep=0pt,minimum size=1.6mm},
+  p/.style={circle,fill=blue!70,inner sep=0pt,minimum size=2.2mm},
+  c/.style={star,star points=5,fill=orange!85!black,inner sep=0pt,minimum size=3.2mm},
+  s/.style={-{Stealth[length=2mm]},orange!85!black,thick}]
+\foreach \y/\ime in {0/{sloj 0 (sve točke)},1.9/{sloj 1},3.8/{sloj 2}}{
+  \draw[gray!50,fill=gray!6] (0,\y) -- (8,\y) -- (9.2,\y+1.1) -- (1.2,\y+1.1) -- cycle;
+  \node[left,align=right,text=gray!60!black] at (0,\y+0.55) {\ime};
+}
+% sloj 2
+\node[p] (a2) at (1.9,4.35) {}; \node[t] (b2) at (6.6,4.5) {};
+\draw[gray] (a2)--(b2);
+% sloj 1
+\node[p] (a1) at (1.9,2.45) {}; \node[t] (b1) at (6.6,2.6) {}; \node[p] (c1) at (4.6,2.2) {}; \node[t] (d1) at (3.3,2.75) {};
+\draw[gray] (a1)--(d1)--(c1)--(b1) (a1)--(c1);
+% sloj 0
+\foreach \x/\y [count=\k] in {1.9/0.55,3.3/0.85,4.6/0.3,6.6/0.7,2.6/0.25,5.4/0.85,7.4/0.35,3.9/0.6,6.0/0.2,7.9/0.8,1.5/0.9,5.0/0.55}
+  \node[t] (n\k) at (\x,\y) {};
+\draw[gray!70] (n1)--(n5)--(n2)--(n8)--(n3)--(n12)--(n6)--(n4)--(n9)--(n7)--(n10)--(n4) (n1)--(n11)--(n2) (n3)--(n9) (n8)--(n12);
+\node[p] at (n1) {}; \node[p] at (n3) {}; \node[p] at (n12) {};
+\node[c] (q) at (5.25,0.42) {};
+% put pretrage
+\draw[s] (a2) -- (a1);
+\draw[s] (a1) -- (c1);
+\draw[s] (c1) -- (n3);
+\draw[s] (n3) -- (n12);
+\node[right,align=left,font=\footnotesize] at (9.4,0.6) {\textcolor{orange!85!black}{$\bigstar$} upit $z_u$\\[-1pt]\textcolor{blue!70}{$\bullet$} posjećeni vrhovi};
+\end{tikzpicture}
+\caption{Pretraživanje grafom HNSW. Pretraga počinje u gornjem, rijetkom sloju, pohlepno se pomiče prema vrhu najbližem upitu i spušta se u gušći sloj ispod, sve do najnižeg sloja koji sadrži sve proizvode. Tamo se lokalno pretražuje okolina, pa se uspoređuje samo mali dio proizvoda.}
+\label{fig:hnsw}
+\end{figure}
+
+\subsubsection{FAISS}
+
+FAISS~\cite{johnson2021faiss} je biblioteka za pretraživanje sličnosti. Invertirani indeks (IVF) dijeli vektore u ćelije oko centroida i pri upitu pretražuje samo $n_{\text{probe}}$ najbližih. Kvantizacija produkta~\cite{jegou2011pq} dijeli vektor na $M_s$ podvektora i svaki zamjenjuje indeksom centroida, pa s 256 centroida po potprostoru vektor zauzima $M_s$ bajtova umjesto $4d$.
+
+Kvaliteta indeksa mjeri se udjelom pravih $K$ najbližih susjeda koje vrati. Tu pogrešku treba mjeriti odvojeno od točnosti preporuka, kako se gubitak zbog indeksa ne bi pripisao modelu.
+
+\subsection{Inkrementalno ažuriranje reprezentacija}
+
+Nova kupnja trebala bi utjecati na preporuke prije sljedećeg potpunog učenja. Mogućnosti ovise o modelu.
+
+\begin{itemize}
+\item \textbf{PureSVD:} $z_u=V_k\T r_u$, što se ažurira zbrajanjem jednog retka matrice $V_k$.
+\item \textbf{Implicitni ALS:} uz fiksne vektore proizvoda ponovno se računa samo vektor promijenjenog kupca, kao u koraku algoritma~\ref{alg:als} (\emph{fold-in}).
+\item \textbf{EASE:} ocjene $r_u\T B$ odmah koriste novu povijest; matrica $B$ osvježava se periodički.
+\item \textbf{LightGCN:} promjena brida utječe na susjedstvo više vrhova i na normalizaciju, pa je potrebna nova propagacija, a za nove vrhove i učenje.
+\item \textbf{LightFM i two-tower:} embedding se računa iz značajki jednim prolazom kroz model, uz uvjet da povijest kupca ulazi kao značajka, a ne samo kroz identifikator.
+\end{itemize}
+
+Novi proizvod u kolaborativnim modelima nema smislen embedding do ponovnog učenja. U hibridnim modelima dovoljno je izračunati $z_i$ i dodati ga u indeks. Promjena enkodera proizvoda zahtijeva ponovni izračun svih vektora i gradnju indeksa, a enkoderi kupca i proizvoda moraju uvijek potjecati iz iste verzije modela.

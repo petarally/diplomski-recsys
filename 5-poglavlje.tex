@@ -1,1 +1,92 @@
-\section{Poglavlje 5}
+\section{Hibridni modeli i dodatne značajke}
+\label{ch:hibridni}
+
+Hibridni modeli spajaju kolaborativni signal s atributima kupaca i proizvoda. Time postaju induktivni: embedding se može izračunati i za entitet kojeg nije bilo u učenju.
+
+\subsection{Faktorizacijski strojevi i LightFM}
+
+Faktorizacijski stroj~\cite{rendle2010factorization} svakoj značajki (kupcu, proizvodu, kategoriji, dobnoj skupini) pridružuje vlastiti vektor, a međudjelovanje dviju značajki računa kao skalarni umnožak njihovih vektora. Tako može procijeniti i kombinacije koje se u podacima nisu pojavile. Ako su jedine značajke identifikatori kupca i proizvoda, svodi se na matričnu faktorizaciju.
+
+LightFM~\cite{kula2015lightfm} prikazuje kupca i proizvod zbrojem embeddinga njihovih značajki. Neka su $F_u$ i $F_i$ skupovi značajki:
+\[
+z_u=\sum_{f\in F_u}e_f,\qquad z_i=\sum_{f\in F_i}e_f,\qquad \hat r_{ui}=\sigma\!\left(z_u\T z_i+b_u+b_i\right),
+\]
+gdje su pomaci $b_u$ i $b_i$ također zbrojevi po značajkama. Ako je jedina značajka identifikator, dobiva se obična faktorizacija; dodavanjem atributa novi proizvod dobiva embedding iz atributa koje dijeli s postojećima. Model se uči rangirajućim kriterijima kao što su BPR i WARP.
+
+\subsection{Two-tower arhitektura, kontrastivni gubitak i negativno uzorkovanje}
+
+Two-tower model~\cite{covington2016youtube,yi2019sampling} sastoji se od dvaju enkodera,
+\[
+z_u=f_\theta(x_u),\qquad z_i=g_\phi(x_i),\qquad s(u,i)=z_u\T z_i ,
+\]
+koji ne dijele ulaze (slika~\ref{fig:towers}). Obično se vektori normiraju na jediničnu duljinu, pa je $s$ kosinusna sličnost. Budući da $g_\phi$ ne ovisi o kupcu, embeddinzi proizvoda mogu se izračunati unaprijed.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[b/.style={draw,rounded corners,align=center,minimum width=4.2cm,minimum height=9mm},->,>=Stealth]
+\node[b] (xu) {povijest, dob, članstvo};
+\node[b,right=1.6cm of xu] (xi) {ID, kategorija,\\tekst, slika};
+\node[b,above=7mm of xu] (f) {enkoder kupca $f_\theta$};
+\node[b,above=7mm of xi] (g) {enkoder proizvoda $g_\phi$};
+\node[b,above=12mm of f,xshift=29mm] (s) {$s(u,i)=z_u\T z_i$};
+\draw (xu)--(f); \draw (xi)--(g);
+\draw (f)--node[left]{$z_u$}(s); \draw (g)--node[right]{$z_i$}(s);
+\end{tikzpicture}
+\caption{Two-tower arhitektura}
+\label{fig:towers}
+\end{figure}
+
+\subsubsection{Kontrastivni gubitak}
+
+Model se uči tako da za stvarnu kupnju $(u,i)$ ocjena kupljenog proizvoda bude veća od ocjena drugih proizvoda. Kako je usporedba sa cijelim asortimanom preskupa, uspoređuje se samo s proizvodima iz iste male skupine primjera (\emph{mini-grupe}) $\mathcal{B}$:
+\begin{equation}
+\mathcal{L}_{ui}=-\ln\frac{\exp\big(s(u,i)/\tau\big)}{\sum_{j\in\mathcal{B}}\exp\big(s(u,j)/\tau\big)} .
+\label{eq:infonce}
+\end{equation}
+Razlomak se može čitati kao vjerojatnost da model među ponuđenima odabere pravi proizvod; ovaj je gubitak poznat kao InfoNCE~\cite{oord2018cpc}. Temperatura $\tau$ određuje koliko se snažno kažnjavaju pogreške na sličnim proizvodima.
+
+\subsubsection{Negativno uzorkovanje}
+
+Proizvodi s kojima se uspoređuje nazivaju se negativni primjeri. Kad se uzimaju iz mini-grupe, popularni se proizvodi među njima pojavljuju češće pa bi bili nepravedno kažnjeni. To se ispravlja tako da se od ocjene oduzme logaritam vjerojatnosti uzorkovanja proizvoda~\cite{yi2019sampling}. Alternative su jednoliko uzorkovanje, koje daje mnogo lakih negativa, i ciljani odabir teških negativa, koji ubrzava učenje, ali može kao negativ uzeti proizvod koji bi kupca zapravo zanimao.
+
+\subsection{Tekstualne i slikovne značajke}
+
+Opis proizvoda pretvara se u vektor unaprijed naučenim jezičnim modelom, primjerice varijantom modela Sentence-BERT~\cite{reimers2019sbert} koji se temelji na BERT-u~\cite{devlin2019bert}. Za fotografije dolaze u obzir konvolucijske mreže poput ResNeta~\cite{he2016resnet} ili model CLIP~\cite{radford2021clip}, koji tekst i sliku preslikava u isti prostor.
+
+Te se reprezentacije koriste na dva načina:
+\begin{itemize}
+\item \textbf{Samostalni sadržajni model.} Kupac je prosjek vektora kupljenih proizvoda, $z_u=\frac{1}{|\I_u|}\sum_{i\in\I_u}c_i$, gdje je $c_i$ sadržajni vektor. Model ne uči iz tuđih kupnji, ali radi i za posve nove proizvode.
+\item \textbf{Ulaz u enkoder proizvoda.} Vektor $c_i$ konkatenira se s embeddinzima identifikatora i kategorija i prolazi kroz višeslojni perceptron.
+\end{itemize}
+Sadržajni enkoderi u prvoj se fazi drže zamrznutima, a vektori se računaju jednom, što bitno smanjuje trošak učenja. Sličnost koju hvataju ne mora odgovarati kupovnoj: dva vizualno slična artikla mogu biti zamjene, dok se komplementarni artikli često vizualno razlikuju.
+
+\subsection{Jačina i recentnost interakcije}
+\label{sec:jacina}
+
+Jačina i starost interakcije mogu se spojiti u težinu
+\begin{equation}
+w_{ui}=\sum_{(u,i,e,t)\in\D,\;t<T}\beta_e\cdot 2^{-(T-t)/h},
+\label{eq:tezina}
+\end{equation}
+gdje je $\beta_e$ težina vrste događaja, a $h$ vrijeme poluraspada. Vremenska dinamika preferencija pokazala se važnim izvorom informacije~\cite{koren2009temporal}. Modeli je uključuju na različite načine (tablica~\ref{tab:znacajke}): implicitni ALS kroz pouzdanost $c_{ui}=1+\alpha w_{ui}$, PureSVD i EASE kroz elemente matrice $R$, BPR i LightGCN kroz vjerojatnost uzorkovanja para, a two-tower model kroz ponderiranje gubitka ili kao izravne ulazne značajke (dani od zadnje kupnje, tjedan u godini, starost artikla).
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Mogućnost uključivanja dodatnih informacija u osnovnim inačicama modela}
+\label{tab:znacajke}
+\begin{tabular}{lcccc}
+\toprule
+Model & metapodaci & tekst i slike & jačina i vrijeme & novi proizvod \\
+\midrule
+PureSVD & ne & ne & težine u $R$ & ne \\
+implicitni ALS & ne & ne & pouzdanost & ne \\
+EASE & ne & ne & težine u $R$ & ne \\
+LightGCN & ne & ne & uzorkovanje & ne \\
+sadržajni model & ne & da & težine prosjeka & da \\
+LightFM & da & diskretizirano ili projicirano & težine primjera & da \\
+two-tower & da & da & težine i ulazi & da \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tablica opisuje osnovne inačice korištene u ovom radu; za više navedenih modela postoje proširenja koja uključuju dodatne informacije.

@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering\small
+\caption{NDCG@12 po dostupnosti povijesti kupca i pokrivenost kataloga, Amazon (Video Games). Kupci bez povijesti nad filtriranim proizvodima kod kolaborativnih modela dobivaju popularnost zadnjih 30 dana; u zagradi je udio od 230\,188 testnih kupaca. Pokrivenost je broj različitih proizvoda (od 137\,248 kandidata) u svim top-12 listama.}
+\label{tab:povijest_amazon}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Model & bez povijesti (76\,\%) & samo izvan filtra (3\,\%) & s poviješću u filtru (21\,\%) & pokrivenost \\
+\midrule
+Popularnost & 0{,}0190 & 0{,}0122 & 0{,}0120 & 15 \\
+Ponovljene kupnje & 0{,}0194 & 0{,}0128 & 0{,}0121 & 15 \\
+PureSVD & 0{,}0194 & 0{,}0128 & 0{,}0089 & 437 \\
+implicitni ALS & 0{,}0194 & 0{,}0128 & 0{,}0098 & 2\,584 \\
+EASE & 0{,}0194 & 0{,}0128 & 0{,}0074 & 17\,882 \\
+LightGCN & 0{,}0194 & 0{,}0128 & 0{,}0132 & 3\,835 \\
+Sadržajni model & 0{,}0194 & 0{,}0081 & 0{,}0075 & 61\,427 \\
+LightFM & 0{,}0194 & 0{,}0077 & 0{,}0084 & 5\,037 \\
+Two-tower & 0{,}0194 & 0{,}0149 & 0{,}0174 & 1\,657 \\
+\bottomrule
+\end{tabular}}
+\end{table}

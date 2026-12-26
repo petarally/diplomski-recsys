@@ -1,0 +1,18 @@
+\begin{table}[ht]
+\centering\small
+\caption{Učinkovitost modela, RetailRocket: vrijeme učenja, latencija jednog upita (ms, p50 / p95; točno rangiranje svih kandidata na grafičkoj kartici i HNSW na procesoru), veličina modela i preklapanje HNSW liste s točnom top-12 listom}
+\label{tab:ucinkovitost_retailrocket}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Model & učenje (s) & točno (ms) & HNSW (ms) & model (MB) & indeks (MB) & preklapanje \\
+\midrule
+Popularnost & 0 & 0{,}4 / 0{,}4 & -- & 2 & -- & -- \\
+PureSVD & 14 & 1{,}2 / 7{,}5 & 2{,}95 / 3{,}70 & 70 & 77 & 0{,}86 \\
+implicitni ALS & 25 & 2{,}7 / 3{,}2 & 2{,}88 / 10{,}54 & 36 & 43 & 0{,}87 \\
+EASE & 142 & 13{,}5 / 15{,}0 & -- & 4\,677 & -- & -- \\
+LightGCN & 17 & 1{,}1 / 1{,}8 & 1{,}01 / 1{,}73 & 50 & 26 & 0{,}87 \\
+LightFM & 24 & 1{,}7 / 1{,}9 & 3{,}73 / 5{,}77 & 392 & 43 & 0{,}94 \\
+Two-tower & 32 & 2{,}0 / 3{,}3 & 1{,}56 / 2{,}86 & 628 & 43 & 0{,}99 \\
+\bottomrule
+\end{tabular}}
+\end{table}

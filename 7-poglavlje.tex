@@ -1,0 +1,156 @@
+\section{Eksperimentalni postav}
+\label{ch:postav}
+
+\subsection{Skupovi podataka i predobrada}
+
+Nijedan javni skup ne sadrži sve potrebne vrste informacija, pa se koriste tri (tablica~\ref{tab:skupovi}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Skupovi podataka}
+\label{tab:skupovi}
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+ & H\&M & Amazon Reviews 2023 & RetailRocket \\
+\midrule
+Uloga & glavni skup & provjera izvan mode & jačina interakcije \\
+Događaji & $31\,788\,324$ transakcije & recenzije u 33 kategorije & $2\,756\,101$ događaj \\
+Korisnici & $1\,371\,980$ & ovisi o kategoriji & $1\,407\,580$ \\
+Proizvodi & $105\,542$ & ovisi o kategoriji & anonimizirana svojstva \\
+Sadržaj & atributi, tekst, slike & naslov, opis, cijena, slike & nema upotrebljivog \\
+Razdoblje & rujan 2018.\ -- rujan 2020. & vremenske oznake & oko 4,5 mjeseca \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{H\&M}
+Skup~\cite{hmdataset} čine tri tablice i fotografije. \texttt{transactions\_train.csv} sadrži datum, kupca, artikl, cijenu i prodajni kanal. \texttt{articles.csv} opisuje artikle (vrsta i skupina proizvoda, boja, odjel, tekstualni opis), a \texttt{customers.csv} kupce (dob, status članstva, učestalost primanja novosti). Datumi nemaju sat, a više jednakih redaka znači više kupljenih komada, pa se ne brišu kao duplikati. Skup sadrži samo kupnje.
+
+\subsubsection{Amazon Reviews 2023}
+Odabrana je kategorija \emph{Video Games}~\cite{hou2024bridging}: dovoljno je daleko od mode i srednje je veličine. Koriste se datoteka s ocjenama (kupac, proizvod, ocjena, vrijeme) i datoteka s metapodacima proizvoda. Recenzija se uzima kao zamjena za interakciju, neovisno o ocjeni, što treba imati na umu pri tumačenju.
+
+\subsubsection{RetailRocket}
+Skup~\cite{retailrocket} sadrži \texttt{events.csv} (vrijeme, posjetitelj, vrsta događaja, proizvod), svojstva proizvoda i stablo kategorija. Koriste se događaji; potpuno jednaki redci uklanjaju se kao duplikati. Tri vrste događaja omogućuju eksperimente s jačinom interakcije.
+
+\subsubsection{Statistike nakon obrade}
+
+Sva tri skupa obrađuje ista skripta (\texttt{obrada\_skupova.py}), koja ih svodi na zajednički oblik (kupac, proizvod, vrijeme, događaj).
+
+\input{generirano/statistike}
+
+Skup Amazon pokazuje se vrlo rijetkim: polovica kupaca ima samo jednu recenziju, a gotovo 96\,\% manje od pet. Svaki par kupca i proizvoda pojavljuje se samo jednom, pa na tom skupu nema ponovljenih kupnji i osnovni model ponovljenih kupnji nema smisla. Filtar od najmanje pet interakcija zadržava tek manji dio podataka. S druge strane, više od četvrtine proizvoda u testnom razdoblju nije viđeno u učenju, što ga čini prikladnim za ispitivanje hladnog starta.
+
+Skup H\&M znatno je gušći: medijan je 9 kupnji po kupcu, a manje od pet kupnji ima oko trećine kupaca. Filtar zadržava 96\,\% transakcija. Tablice \texttt{customers.csv} i \texttt{articles.csv} sadrže $1\,371\,980$ kupaca i $105\,542$ artikla, a u transakcijama se pojavljuje njih $1\,362\,281$, odnosno $104\,547$. U testnom tjednu kupuje $68\,984$ kupaca, od kojih samo 14\,\% ima manje od pet ranijih kupnji. Ponovljeni parovi čine tek 4\,\% testnih parova, a novi proizvodi oko 4\,\% proizvoda u testu. Opis ima 99,6\,\% artikala, a dob 98,8\,\% kupaca.
+
+RetailRocket je po raspodjeli bliži Amazonu: 94\,\% posjetitelja ima manje od pet događaja, a polovica samo jedan. Pregledi čine 97\,\% događaja, dodavanja u košaricu 2,5\,\%, a kupnje 0,8\,\%. Filtar zadržava $63\,111$ posjetitelja i $35\,009$ proizvoda. U testnom tjednu 97\,\% posjetitelja ima manje od pet ranijih događaja, pa je i ovaj skup prije svega ispit rada s malo interakcija.
+
+\subsubsection{Podjela podataka}
+
+Podjela je kronološka. Na skupovima H\&M i RetailRocket zadnji tjedan čini testni skup, a tjedan prije njega validacijski. Na skupu Amazon broj recenzija pri kraju naglo pada (u zadnjem ih je tjednu samo 100), pa i testno i validacijsko razdoblje traju po 365 dana. Sve ranije čini skup za učenje. Nakon odabira hiperparametara model se ponovno uči na uniji skupa za učenje i validacijskog skupa. Testne interakcije ne ulaze u graf, matricu, značajke ni procjenu popularnosti. Podjela je prikazana na slici~\ref{fig:podjela}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,
+  bl/.style={draw=white,line width=1pt,minimum height=7mm,anchor=west,inner sep=0pt}]
+\node[anchor=east] at (-0.2,1) {odabir hiperparametara};
+\node[bl,fill=blue!25,minimum width=8cm] at (0,1) {učenje};
+\node[bl,fill=orange!55,minimum width=1.3cm] at (8,1) {val.};
+\node[bl,fill=gray!15,minimum width=1.3cm,text=gray] at (9.3,1) {test};
+\node[anchor=east] at (-0.2,0) {završno vrednovanje};
+\node[bl,fill=blue!25,minimum width=9.3cm] at (0,0) {učenje (učenje + validacija)};
+\node[bl,fill=orange!85!black,text=white,minimum width=1.3cm] at (9.3,0) {test};
+\draw[-{Stealth},gray] (0,-0.7) -- (10.9,-0.7) node[right] {$t$};
+\draw[gray] (9.3,-0.6) -- (9.3,-0.8) node[below,text=black,font=\footnotesize] {$T$};
+\draw[gray] (8,-0.6) -- (8,-0.8);
+\draw[decorate,decoration={brace,amplitude=3pt,mirror}] (8.02,-1.45) -- (10.6,-1.45) node[midway,below=2pt,font=\footnotesize,align=center] {po 1 tjedan\\(Amazon po 365 dana)};
+\end{tikzpicture}
+\caption{Kronološka podjela podataka. Hiperparametri se biraju prema validacijskom razdoblju, a zatim se model ponovno uči na svemu do trenutka $T$ i vrednuje na testnom razdoblju, koje model ni na koji način ne vidi. Validacijsko i testno razdoblje jednake su duljine.}
+\label{fig:podjela}
+\end{figure}
+
+\subsubsection{Predobrada}
+
+\begin{itemize}
+\item Za učenje kolaborativnih modela zadržavaju se kupci i proizvodi s najmanje 5 interakcija. Filtar se ne primjenjuje na testni skup, kako bi se mogli vrednovati slučajevi s malo interakcija.
+\item Zbog veličine skupa H\&M razvoj se provodi na zadnjih 6 mjeseci. Skup za učenje tada ima $7\,884\,738$ transakcija i $733\,358$ kupaca, a nakon filtra $447\,296$ kupaca i $35\,225$ artikala; testni tjedan je isti kao na cijelom skupu. Statistike iz tablice~\ref{tab:statistike} odnose se na cijeli skup. U šestomjesečnom podskupu 18\,\% testnih kupaca nema nijednu kupnju u razdoblju učenja, a manje od pet ima ih 33\,\%.
+\item Višestruke kupnje istog para zbrajaju se prema izrazu~\eqref{eq:tezina}.
+\item Svi modeli rangiraju isti skup kandidata: proizvode dostupne u razdoblju učenja i proizvode koji se prvi put pojavljuju u testnom razdoblju, a imaju metapodatke. Modeli bez sadržajnih značajki novim proizvodima dodjeljuju ocjenu nula.
+\item Kolaborativni modeli uče se na filtriranom skupu, ali svakog kupca ocjenjuju iz njegove cijele povijesti nad proizvodima koje poznaju. Kupcima bez takve povijesti preporučuju se proizvodi najpopularniji u zadnjih 30 dana.
+\item Na skupu Amazon nema ponovljenih recenzija, pa se proizvodi koje je kupac već recenzirao izostavljaju iz preporuka. Zbog toga se tamo model ponovljenih kupnji svodi na popularnost.
+\end{itemize}
+
+\subsection{Osnovni modeli, metrike i podešavanje hiperparametara}
+
+\subsubsection{Osnovni modeli}
+
+\begin{itemize}
+\item \textbf{Popularnost:} proizvodi najprodavaniji u zadnjih $\Delta$ dana, isti za sve kupce.
+\item \textbf{Ponovljene kupnje:} ranije kupljeni proizvodi poredani prema težini~\eqref{eq:tezina}; preostala mjesta popunjavaju se popularnima.
+\end{itemize}
+
+\subsubsection{Metrike}
+
+Za svakog testnog kupca uspoređuje se lista od $K$ preporuka sa skupom $G_u$ proizvoda koje je doista kupio. Osnovna je mjera
+\[
+\mathrm{Recall@}K=\frac{\text{broj pogodaka među prvih }K}{|G_u|},
+\]
+odnosno udio kupljenih proizvoda koji su se našli na listi. Recall ne razlikuje je li pogodak na prvom ili zadnjem mjestu, pa se uz njega računaju:
+\begin{itemize}
+\item \textbf{NDCG@$K$}~\cite{jarvelin2002cumulated}: pogodak na mjestu $k$ vrijedi $1/\log_2(k+1)$, a zbroj se dijeli s najvećim mogućim, pa je rezultat između 0 i 1;
+\item \textbf{MAP@$K$}: na svakom mjestu s pogotkom izračuna se udio pogodaka do tog mjesta, te se te vrijednosti zbroje i podijele s $\min(|G_u|,K)$, kao na natjecanju na skupu H\&M; rezultat se zatim uprosječi po svim kupcima.
+\end{itemize}
+Izvještava se za $K\in\{12,50\}$; $K=12$ odgovara natjecanju na skupu H\&M. Rangira se cijeli skup kandidata, bez uzorkovanja negativa, jer uzorkovane metrike mogu promijeniti poredak modela~\cite{krichene2020sampled}.
+
+Rezultati se prikazuju i po segmentima: ponovljene i nove kupnje (skup $G_u$ ograničava se na odgovarajuće proizvode), kupci s manje od 5 interakcija te proizvodi s manje od 5 interakcija u skupu za učenje. Za usporedbu dvaju modela računaju se razlike po kupcu i njihovi bootstrap intervali pouzdanosti od 95\,\%.
+
+\subsubsection{Podešavanje hiperparametara}
+
+Svi modeli dobivaju jednak proračun od 20 pokušaja nasumičnog pretraživanja, a kriterij je NDCG@12 na validacijskom skupu. Svaki se model uči jednom, s fiksnim sjemenom generatora slučajnih brojeva. \dopuniti{ako bude vremena: prosjek više pokretanja neuronskih modela s različitim sjemenom} Jednak tretman svih modela odgovor je na prigovore iz~\cite{dacrema2019progress,rendle2020ncf}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Planirani prostor hiperparametara}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Model & Hiperparametri i vrijednosti \\
+\midrule
+Popularnost & $\Delta\in\{7,14,30\}$ dana \\
+PureSVD & $d\in\{32,64,128,256,512\}$ \\
+implicitni ALS & $d\in\{32,\dots,256\}$, $\alpha\in[1,100]$, $\lambda\in[10^{-3},10]$ \\
+EASE & $\lambda\in[10,10^4]$ \\
+LightGCN & $d\in\{64,128,256\}$, $K_L\in\{0,\dots,4\}$, stopa učenja $\in[10^{-4},10^{-2}]$, $\lambda\in[10^{-6},10^{-3}]$ \\
+LightFM & $d\in\{32,\dots,256\}$, gubitak $\in\{\text{BPR},\text{WARP}\}$, regularizacija $\in[10^{-6},10^{-3}]$, stopa učenja $\in[0{,}005;\,0{,}1]$ \\
+Two-tower & $d\in\{64,128,256\}$, $\tau\in[0{,}05,1]$, veličina grupe $\in\{512,\dots,4096\}$, broj slojeva $\in\{1,2,3\}$ \\
+Vrijeme & $h\in\{7,30,90,\infty\}$ dana \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Provedba modela}
+
+Svi modeli osim PureSVD-a (randomizirani SVD iz biblioteke scikit-learn) napisani su u PyTorchu i uče se na grafičkoj kartici. Implicitni ALS slijedi~\cite{hu2008collaborative} s 15 izmjena, a pouzdanost je $c_{ui}=1+\alpha w_{ui}$. EASE se računa u zatvorenom obliku~\cite{steck2019ease}. LightGCN~\cite{he2020lightgcn} uči se 40 epoha gubitkom BPR~\cite{rendle2009bpr}. U svakom koraku učenja širi se cijeli graf, pa trajanje epohe raste s brojem koraka. Zato je broj koraka po epohi ograničen na 100, a veličina grupe se povećava tako da epoha i dalje obuhvati otprilike onoliko parova koliko ih ima u skupu za učenje. Na skupovima Amazon i RetailRocket epoha s osnovnom grupom od $8\,192$ para ima manje od 100 koraka, pa ih ograničenje ne mijenja. Na skupu H\&M (oko 6 milijuna parova nakon filtra) grupa raste na oko $62\,000$ parova, čime se trajanje jednog pokušaja skraćuje s nekoliko sati na 1 do 5 minuta bez propagacije, oko 11 minuta s jednim slojem i oko 30 minuta s tri sloja (s $d=256$). Svih 20 pokušaja na H\&M-u trajalo je oko 5 sati.
+
+LightFM~\cite{kula2015lightfm} je reimplementiran jer se izvorna biblioteka na korištenom računalu ruši. Gubitak WARP aproksimira se s 32 nasumična negativna primjera: težina primjera je $\log(1+\hat r)$, gdje se rang $\hat r$ procjenjuje iz udjela negativnih primjera koji krše marginu.
+
+Two-tower model uči se dvije epohe s gubitkom softmax unutar grupe i korekcijom za vjerojatnost uzorkovanja~\cite{yi2019sampling}.
+
+Tekstualni vektori dobivaju se modelom \texttt{all-MiniLM-L6-v2}~\cite{reimers2019sbert}, a slikovni modelom CLIP ViT-B/32~\cite{radford2021clip}. Oba enkodera su zamrznuta.
+
+Kolaborativni modeli i LightFM kupce izvan filtriranog skupa predstavljaju ponderiranim prosjekom vektora proizvoda iz njihove povijesti. Two-tower model to radi preko tornja kupca.
+
+\subsubsection{Ablacija značajki}
+
+Na two-tower modelu značajke se dodaju kumulativno:
+\begin{description}
+\item[A0] identifikatori i povijest kupnje,
+\item[A1] A0 i metapodaci kupaca i proizvoda,
+\item[A2] A1 i tekstualni embeddinzi,
+\item[A3] A2 i slikovni embeddinzi,
+\item[A4] A3 i vremenske značajke.
+\end{description}
+Vremenske značajke proizvoda su popularnost u zadnjih 7 i 30 dana te starost proizvoda, a kupca broj dana od zadnjeg događaja te broj događaja ukupno i u zadnjih 30 dana. Radi jednostavnosti računaju se jednom, u trenutku kraja razdoblja učenja, i iste se koriste za sve primjere za učenje.
+Arhitektura i način učenja ostaju isti, a hiperparametri se podešavaju za svaku razinu s jednakim proračunom. Ablacija se zbog trajanja provodi samo na skupu H\&M, s 10 pokušaja po razini. Doprinos pojedine skupine u kumulativnoj ablaciji ovisi o redoslijedu dodavanja. Zato je pripremljena i varijanta u kojoj se iz A4 izostavlja po jedna skupina. \dopuniti{izostavljanje po jedne skupine: provesti ako bude vremena ili izbaciti rečenicu}
+
+\subsubsection{Mjerenje učinkovitosti}
+
+Mjere se vrijeme učenja, medijan i 95.\ percentil latencije upita, veličina modela i indeksa te vrijeme osvježavanja nakon nove interakcije. Sva se mjerenja provode na istom računalu: procesor Intel Xeon W-2135 (6 jezgri, 3,7~GHz), 128~GB radne memorije i grafička kartica NVIDIA Quadro RTX 4000 (8~GB). Korišteni su Python 3.11, PyTorch 2.14 (CUDA 12.6), NumPy 1.26, SciPy 1.17, scikit-learn 1.9 i pandas 2.3.

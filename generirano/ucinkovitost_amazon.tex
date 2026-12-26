@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering\small
+\caption{Učinkovitost modela, Amazon (Video Games): vrijeme učenja, latencija jednog upita (ms, p50 / p95; točno rangiranje svih kandidata na grafičkoj kartici i HNSW na procesoru), veličina modela i preklapanje HNSW liste s točnom top-12 listom}
+\label{tab:ucinkovitost_amazon}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Model & učenje (s) & točno (ms) & HNSW (ms) & model (MB) & indeks (MB) & preklapanje \\
+\midrule
+PureSVD & 4 & 0{,}9 / 1{,}4 & 0{,}56 / 0{,}90 & 4 & 9 & 0{,}88 \\
+implicitni ALS & 9 & 2{,}0 / 2{,}2 & 2{,}06 / 3{,}33 & 12 & 17 & 0{,}88 \\
+Popularnost & 0 & 0{,}3 / 1{,}0 & -- & 1 & -- & -- \\
+EASE & 47 & 6{,}3 / 6{,}6 & -- & 1\,996 & -- & -- \\
+LightGCN & 206 & 0{,}9 / 1{,}1 & 0{,}72 / 1{,}14 & 109 & 28 & 0{,}86 \\
+Sadržajni model & 1 & 1{,}2 / 1{,}9 & -- & 403 & -- & -- \\
+LightFM & 14 & 1{,}3 / 1{,}4 & 1{,}37 / 3{,}19 & 179 & 103 & 0{,}58 \\
+Two-tower & 85 & 1{,}8 / 1{,}9 & 1{,}53 / 1{,}63 & 757 & 69 & 1{,}00 \\
+\bottomrule
+\end{tabular}}
+\end{table}

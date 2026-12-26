@@ -1,1 +1,53 @@
-\section{Poglavlje 4}
+\section{Grafovski pristupi}
+\label{ch:graf}
+
+\subsection{Bipartitni graf kupac--proizvod i normalizirani Laplacian}
+
+Interakcije se mogu promatrati kao bipartitni graf $G=(\U\cup\I,E)$ u kojem brid $\{u,i\}$ postoji ako je $r_{ui}>0$ (slika~\ref{fig:graf}). Graf se zapisuje matricom susjedstva $A$, a da proizvodi i kupci s mnogo veza ne bi prevladali, ona se normalizira stupnjevima vrhova (brojem susjeda), zapisanima u dijagonalnoj matrici $D$:
+\[
+\tilde A = D^{-1/2}AD^{-1/2}, \qquad L = I-\tilde A .
+\]
+Matrica $L$ naziva se normalizirani Laplacian i mjeri koliko se vrijednosti susjednih vrhova razlikuju.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[v/.style={circle,draw,minimum size=8mm,inner sep=0pt}]
+\node[v] (u1) at (0,2) {$u_1$};
+\node[v] (u2) at (0,0.7) {$u_2$};
+\node[v] (u3) at (0,-0.6) {$u_3$};
+\node[v] (i1) at (4,2) {$i_1$};
+\node[v] (i2) at (4,0.7) {$i_2$};
+\node[v] (i3) at (4,-0.6) {$i_3$};
+\draw (u1)--(i1) (u1)--(i2) (u2)--(i2) (u2)--(i3) (u3)--(i3);
+\end{tikzpicture}
+\caption{Primjer bipartitnog grafa. Proizvod $i_3$ povezan je s kupcem $u_1$ putem duljine tri: $u_1 - i_2 - u_2 - i_3$.}
+\label{fig:graf}
+\end{figure}
+
+Put u grafu povezuje i proizvode koje kupac još nije kupio: na slici~\ref{fig:graf} proizvod $i_3$ dostupan je kupcu $u_1$ preko kupca s kojim dijeli proizvod $i_2$. Grafovske metode upravo te dulje veze nastoje ugraditi u embeddinge.
+
+\subsection{Embeddinzi temeljeni na slučajnim šetnjama}
+
+DeepWalk~\cite{perozzi2014deepwalk} generira slučajne šetnje po grafu i tretira ih kao rečenice, a vrhove kao riječi. Zatim primjenjuje postupak za učenje vektora riječi~\cite{mikolov2013distributed}: vrhovi koji se često pojavljuju blizu u šetnjama dobivaju slične vektore.
+
+node2vec~\cite{grover2016node2vec} dodaje dva parametra kojima se određuje hoće li šetnja ostajati blizu polaznog vrha ili se udaljavati od njega.
+
+Ove su metode i same srodne faktorizaciji: skip-gram s negativnim uzorkovanjem implicitno faktorizira pomaknutu matricu točkaste uzajamne informacije~\cite{levy2014neural}, a za DeepWalk i node2vec ta se matrica može izraziti preko matrice grafa~\cite{qiu2018netmf}. Njihovo je ograničenje za preporučivanje transduktivnost: novi vrh nema embedding dok se učenje ne ponovi.
+
+\subsection{LightGCN i veza s matričnom faktorizacijom}
+
+Grafovske konvolucijske mreže~\cite{kipf2017gcn} u svakom sloju agregiraju reprezentacije susjeda, primjenjuju linearnu transformaciju i nelinearnost. NGCF~\cite{wang2019ngcf} tu ideju primjenjuje na preporučivanje. He i suradnici pokazali su da transformacije i nelinearnosti tu ne pomažu, pa LightGCN~\cite{he2020lightgcn} zadržava samo propagaciju:
+\[
+z_u^{(k+1)}=\sum_{i\in\I_u}\frac{z_i^{(k)}}{\sqrt{|\I_u|\,|\U_i|}},\qquad
+z_i^{(k+1)}=\sum_{u\in\U_i}\frac{z_u^{(k)}}{\sqrt{|\U_i|\,|\I_u|}} .
+\]
+U matričnom zapisu, uz $E^{(k)}\in\R^{(m+n)\times d}$, to je $E^{(k+1)}=\tilde AE^{(k)}$. Konačni embeddinzi su
+\begin{equation}
+E=\sum_{k=0}^{K_L}\alpha_kE^{(k)}=\left(\sum_{k=0}^{K_L}\alpha_k\tilde A^k\right)E^{(0)},\qquad \alpha_k=\frac{1}{K_L+1},
+\label{eq:lightgcn}
+\end{equation}
+gdje je $K_L$ broj slojeva. Jedini parametri jesu početni embeddinzi $E^{(0)}$, koji se uče kriterijem BPR~\eqref{eq:bpr} uz regularizaciju nad $E^{(0)}$.
+
+\paragraph{Veza s faktorizacijom.} Bez ijednog sloja ($K_L=0$) model je upravo matrična faktorizacija učena BPR kriterijem. Sa slojevima embedding svakog kupca i proizvoda postaje prosjek vlastitog vektora i vektora susjeda na sve većoj udaljenosti, čime se informacija širi grafom.
+
+Uz previše slojeva embeddinzi postaju međusobno preslični (\emph{pretjerano zaglađivanje}), pa se obično koristi od jedan do četiri sloja. Slučaj $K_L=0$ u eksperimentima služi kao kontrola kojom se mjeri doprinos same propagacije.

@@ -1,0 +1,48 @@
+﻿2026-12-19 17:39 cekam RetailRocket i vektore za Amazon
+2026-12-19 17:58 [red 2] cekam da RetailRocket prijedje na LightGCN
+2026-12-19 21:55 [red 3] cekam kraj reda 2
+2026-12-19 22:01 [red 4] cekam kraj reda 3
+2026-12-19 23:09 RetailRocket i vektori gotovi
+2026-12-19 23:09 tablice retailrocket: 0
+2026-12-19 23:10 [nastavak] retailrocket popularnost ponovljene puresvd als ease lightgcn: 0
+2026-12-19 23:10 [nastavak] slikovni vektori H&M: 0
+2026-12-19 23:10 [nastavak] amazon sadrzajni: 0
+2026-12-19 23:11 amazon sadrzajni: 0
+2026-12-19 23:11 tablice amazon: 0
+2026-12-20 09:34 [red 2] slikovni vektori H&M: 0
+2026-12-20 20:07 [red 1b] hm lightgcn ponovno (najvise 100 koraka po epohi)
+2026-12-20 20:10 [veceras] hm sadrzajni: 0
+2026-12-20 20:10 [veceras] tablice hm: 0
+2026-12-20 20:28 [veceras] retailrocket lightfm + twotower: 0
+2026-12-20 20:28 [veceras] tablice retailrocket: 0; veceras gotovo
+2026-12-20 21:35 [veceras2] amazon lightfm + twotower: 0
+2026-12-20 21:36 [veceras2] tablice amazon: 0
+2026-12-20 21:41 [veceras2] ucinkovitost retailrocket: 0
+2026-12-20 21:47 [veceras2] ucinkovitost amazon: 0
+2026-12-20 21:47 [veceras2] veceras2 gotovo
+2026-12-20 23:58 [noc] hm lightfm: 0
+2026-12-20 23:58 [noc] tablice hm: 0
+2026-12-20 23:58 [noc] hm twotower preskocen (ne stane sigurno do 05:00)
+2026-12-20 23:58 [noc] noc gotovo; racunalo se smije ugasiti
+2026-12-25 21:51 [nastavak] retailrocket popularnost ponovljene puresvd als ease lightgcn: 1
+2026-12-25 21:53 [nastavak] amazon sadrzajni: 1
+2026-12-25 21:54 [nastavak] hm popularnost ponovljene puresvd als ease: 1
+2026-12-25 21:55 [nastavak] hm sadrzajni: 1
+2026-12-25 21:55 [nastavak] hm lightgcn: 1
+2026-12-25 21:57 [nastavak] amazon lightfm twotower: 0
+2026-12-25 21:58 [nastavak] retailrocket lightfm twotower: 0
+2026-12-26 00:38 [nastavak] hm lightfm twotower: 0
+2026-12-26 05:54 [nastavak] hm twotower_A0 twotower_A1 twotower_A2 twotower_A3 twotower_A4: 0
+2026-12-26 06:21 [nastavak] ucinkovitost hm: 0
+2026-12-26 06:21 [nastavak] red 4 gotov (nastavak)
+2026-12-26 10:42 [nastavak] retailrocket popularnost ponovljene puresvd als ease lightgcn: 0
+2026-12-26 10:42 [nastavak] amazon sadrzajni: 0
+2026-12-26 10:42 [nastavak] hm popularnost ponovljene puresvd als ease: 0
+2026-12-26 10:43 [nastavak] hm sadrzajni: 0
+2026-12-26 15:52 [nastavak] hm lightgcn: 0
+2026-12-26 15:53 [nastavak] amazon lightfm twotower: 0
+2026-12-26 15:53 [nastavak] retailrocket lightfm twotower: 0
+2026-12-26 15:53 [nastavak] hm lightfm twotower: 0
+2026-12-26 15:54 [nastavak] hm twotower_A0 twotower_A1 twotower_A2 twotower_A3 twotower_A4: 0
+2026-12-26 16:05 [nastavak] ucinkovitost hm (lightgcn): 0
+2026-12-26 16:05 [nastavak] red 4 gotov (nastavak)

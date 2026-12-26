@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preporuke proizvoda</title>
+<style>
+  :root {
+    color-scheme: light;
+    --poz: #f5f3ee; --ploha: #ffffff; --ploha2: #faf8f4; --tekst: #1a1a1a; --tekst2: #5d5b55; --tekst3: #8d8a83; --rub: #e5e2db;
+    --plava: #257de0; --plava-sv: #e7f0fc; --plava-tm: #1a5fae; --zelena: #008a17; --zelena-sv: #e4f4e7;
+    --narancasta: #e2620f; --ljubicasta: #6a4ce2;
+    --s1: #257de0; --s2: #f47230; --s3: #00a888; --s4: #e0a000; --s5: #e2589a;
+    --kartica: 128px; --slika-v: 160px; --r: 14px;
+  }
+  html { font-size: 15px; }
+  body.prez { --kartica: 160px; --slika-v: 205px; }
+  html:has(body.prez) { font-size: 18px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--poz); color: var(--tekst); line-height: 1.5; }
+  button { font: inherit; }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rub); }
+  .nav { display: flex; align-items: center; gap: 6px 22px; padding: 0 28px; max-width: 1500px; margin: 0 auto; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.02rem; padding: 12px 0; cursor: pointer; white-space: nowrap; }
+  .logo .ik { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--plava), #6a4ce2); display: grid; place-items: center; color: #fff; font-size: .9rem; }
+  .linkovi { display: flex; gap: 2px; flex-wrap: wrap; }
+  .linkovi button { border: 0; background: none; padding: 16px 12px 13px; cursor: pointer; color: var(--tekst2); font-weight: 550; border-bottom: 3px solid transparent; }
+  .linkovi button:hover { color: var(--tekst); }
+  .linkovi button.aktivan { color: var(--tekst); border-bottom-color: var(--plava); }
+  .razmak { flex: 1; }
+  .gumb { border: 1px solid var(--rub); background: var(--ploha); border-radius: 10px; padding: 7px 14px; cursor: pointer; color: var(--tekst); font-weight: 550; }
+  .gumb:hover { border-color: #bdb9b0; }
+  .gumb.glavni { background: var(--plava); border-color: var(--plava); color: #fff; }
+  .gumb.glavni:hover { background: var(--plava-tm); }
+  .gumb.aktivan { background: var(--tekst); border-color: var(--tekst); color: #fff; }
+  .gumb.velik { padding: 12px 22px; font-size: 1.05rem; border-radius: 12px; }
+
+  main { max-width: 1500px; margin: 0 auto; padding: 28px 28px 64px; }
+  .prikaz { display: none; animation: pojava .25s ease; } .prikaz.aktivan { display: block; }
+  @keyframes pojava { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .ploca { background: var(--ploha); border: 1px solid var(--rub); border-radius: var(--r); padding: 24px 26px; margin-bottom: 20px; }
+  h2 { font-size: 1.55rem; margin: 0 0 6px; letter-spacing: -.015em; line-height: 1.2; }
+  h3 { font-size: 1.1rem; margin: 0 0 6px; }
+  .uvodni { color: var(--tekst2); font-size: 1.05rem; margin: 0 0 20px; max-width: 900px; }
+  .sitno { font-size: .85rem; color: var(--tekst2); }
+  .napomena { font-size: .82rem; color: var(--tekst3); margin-top: 14px; }
+  .naslov-reda { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; margin-bottom: 18px; }
+  .naslov-reda > div:first-child { flex: 1; min-width: 280px; }
+  .segm { display: inline-flex; background: #ecebe5; border-radius: 11px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+  .segm button { border: 0; background: transparent; padding: 7px 15px; border-radius: 9px; cursor: pointer; color: var(--tekst2); font-weight: 600; }
+  .segm button.aktivan { background: var(--ploha); color: var(--tekst); box-shadow: 0 1px 3px rgba(0,0,0,.13); }
+  .cipovi { display: flex; flex-wrap: wrap; gap: 7px; }
+  .cip { border: 1px solid var(--rub); background: var(--ploha); border-radius: 999px; padding: 6px 13px; cursor: pointer; color: var(--tekst); font-size: .9rem; display: inline-flex; align-items: center; gap: 7px; }
+  .cip:hover { border-color: #bdb9b0; }
+  .cip.aktivan { background: var(--tekst); color: #fff; border-color: var(--tekst); }
+  .cip .n { color: var(--tekst3); font-size: .85em; } .cip.aktivan .n { color: #cfcfcf; }
+  .cip .tocka { width: 10px; height: 10px; border-radius: 50%; }
+  .cip.ugaseno { opacity: .45; }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; padding: 20px 0 34px; }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 18px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--plava), #6a4ce2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 1.15rem; color: var(--tekst2); margin: 0 0 26px; max-width: 640px; }
+  .hero .gumbi { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mozaik { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; transform: rotate(-3deg); }
+  .mozaik div { aspect-ratio: 3/4; border-radius: 12px; background: #fff center/contain no-repeat; border: 1px solid var(--rub); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+  .mozaik div.ist { outline: 3px solid var(--plava); outline-offset: 2px; }
+  .brojke { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .brojka { background: var(--ploha); border: 1px solid var(--rub); border-radius: var(--r); padding: 18px 20px; }
+  .brojka .v { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .brojka .o { color: var(--tekst2); font-size: .92rem; margin-top: 4px; }
+  .nalazi3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .nalaz { background: var(--ploha2); border: 1px solid var(--rub); border-radius: var(--r); padding: 22px; }
+  .nalaz .br { font-size: .8rem; font-weight: 700; color: var(--plava); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+  .nalaz h3 { font-size: 1.2rem; line-height: 1.25; margin-bottom: 8px; }
+  .nalaz p { margin: 0; color: var(--tekst2); }
+  .dalje { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .dalje div { border-left: 3px solid var(--plava); padding: 4px 0 4px 14px; }
+  .dalje b { display: block; margin-bottom: 4px; }
+  .dalje span { color: var(--tekst2); font-size: .92rem; }
+
+  .koraci { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .korak { background: var(--ploha); border: 1px solid var(--rub); border-radius: var(--r); padding: 20px; }
+  .korak svg { width: 100%; height: 120px; display: block; margin-bottom: 12px; }
+  .korak .br { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--plava-sv); color: var(--plava-tm); font-weight: 700; font-size: .85rem; margin-right: 8px; }
+  .korak p { margin: 6px 0 0; color: var(--tekst2); }
+  .karta-omot { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+  body.prez .karta-omot { grid-template-columns: 1fr 400px; }
+  #karta { width: 100%; aspect-ratio: 1.45; border-radius: 12px; background: var(--ploha2); border: 1px solid var(--rub); cursor: crosshair; display: block; touch-action: none; }
+  .bocno .odabran { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; }
+  .bocno .odabran .sl { width: 72px; height: 92px; border-radius: 8px; background: #f1efea center/contain no-repeat; border: 1px solid var(--rub); flex: none; }
+  .mreza6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 14px; }
+  .mreza6 div { aspect-ratio: 3/4; border-radius: 8px; background: #f1efea center/contain no-repeat; border: 1px solid var(--rub); cursor: pointer; }
+  .mreza6 div:hover { outline: 2px solid var(--plava); }
+  .pristupi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pristup { border: 1px solid var(--rub); border-radius: 12px; padding: 16px 18px; background: var(--ploha2); }
+  .pristup .ik { font-size: 1.4rem; margin-bottom: 4px; }
+  .pristup b { display: block; }
+  .pristup .modeli-tag { font-size: .8rem; color: var(--tekst3); margin-top: 6px; }
+  .pristup p { margin: 4px 0 0; color: var(--tekst2); font-size: .93rem; }
+
+  .isprobaj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
+  .trazi { width: 100%; border: 1px solid var(--rub); border-radius: 10px; padding: 9px 12px; font: inherit; background: var(--ploha); margin-bottom: 12px; }
+  .katalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-height: 640px; overflow-y: auto; padding: 2px; }
+  body.prez .katalog { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .proizvod { border: 1px solid var(--rub); border-radius: 10px; background: var(--ploha); cursor: pointer; overflow: hidden; position: relative; transition: transform .1s; }
+  .proizvod:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .proizvod .sl { aspect-ratio: 3/4; background: #f1efea center/contain no-repeat; }
+  .proizvod .im { font-size: .72rem; padding: 4px 6px 6px; line-height: 1.2; height: 2.7em; overflow: hidden; }
+  .proizvod.u-kosarici { outline: 3px solid var(--plava); outline-offset: -1px; }
+  .proizvod.u-kosarici::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--plava); color: #fff; display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
+  .kosarica { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-height: 82px; padding: 10px; border: 2px dashed var(--rub); border-radius: 12px; margin-bottom: 18px; background: var(--ploha2); }
+  .kosarica .st { width: 52px; height: 66px; border-radius: 7px; background: #fff center/contain no-repeat; border: 1px solid var(--rub); position: relative; cursor: pointer; }
+  .kosarica .st:hover::after { content: "×"; position: absolute; inset: 0; background: rgba(0,0,0,.45); color: #fff; display: grid; place-items: center; font-size: 1.4rem; border-radius: 7px; }
+  .stupci3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .stupac3 { border: 1px solid var(--rub); border-radius: 12px; padding: 14px; background: var(--ploha2); }
+  .stupac3 .gl { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .stupac3 .gl .ik { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 1rem; flex: none; }
+  .stupac3 h3 { margin: 0; font-size: 1rem; line-height: 1.2; }
+  .stupac3 .opis { font-size: .8rem; color: var(--tekst2); margin: 4px 0 10px; min-height: 2.4em; }
+  .prep2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .prep2 .p { border: 1px solid var(--rub); border-radius: 9px; background: var(--ploha); overflow: hidden; }
+  .prep2 .p .sl { aspect-ratio: 3/4; background: #f1efea center/contain no-repeat; }
+  .prep2 .p .im { font-size: .7rem; padding: 3px 6px 0; line-height: 1.2; height: 2.5em; overflow: hidden; }
+  .prep2 .p .zbog { display: flex; align-items: center; gap: 5px; font-size: .66rem; color: var(--tekst3); padding: 2px 6px 6px; min-height: 31px; }
+  .prep2 .p .zbog i { width: 18px; height: 23px; border-radius: 3px; background: #f1efea center/contain no-repeat; border: 1px solid var(--rub); flex: none; }
+  .prazno-veliko { text-align: center; color: var(--tekst2); padding: 50px 20px; border: 2px dashed var(--rub); border-radius: 12px; }
+  .prazno-veliko b { display: block; font-size: 1.15rem; color: var(--tekst); margin-bottom: 6px; }
+
+  .kupac-glava { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 4px; }
+  .kupac-glava .id { font-size: 1.35rem; font-weight: 700; }
+  .oznaka { font-size: .78rem; padding: 2px 10px; border-radius: 999px; background: #ecebe5; color: #4a4943; }
+  .oznaka.plava { background: var(--plava-sv); color: var(--plava-tm); }
+  .prica { font-size: 1.08rem; margin: 6px 0 18px; }
+  .dvije { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .dvije > div { min-width: 0; }
+  h4 { margin: 0 0 8px; font-size: .95rem; }
+  h4 small { font-weight: 400; color: var(--tekst2); margin-left: 6px; }
+  .niz { display: flex; gap: 10px; overflow-x: auto; padding: 3px 3px 10px; scrollbar-width: thin; }
+  .kartica { flex: 0 0 auto; width: var(--kartica); border: 1px solid var(--rub); border-radius: 10px; overflow: hidden; background: var(--ploha); position: relative; }
+  .kartica .slika { height: var(--slika-v); background: #f1efea center/contain no-repeat; display: flex; align-items: center; justify-content: center; color: #a9a69e; font-size: .78rem; text-align: center; padding: 8px; }
+  .kartica .ime { font-size: .76rem; line-height: 1.25; padding: 6px 7px 7px; height: 3.4em; overflow: hidden; }
+  .kartica .rb { position: absolute; left: 6px; top: 6px; background: rgba(255,255,255,.93); border-radius: 6px; font-size: .72rem; font-weight: 700; padding: 1px 6px; color: #444; }
+  .kartica.pogodak { border: 3px solid var(--zelena); background: var(--zelena-sv); }
+  .znak { position: absolute; right: 6px; top: 6px; font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .znak.p { background: var(--zelena); } .znak.r { background: var(--ljubicasta); }
+  .znak.n { background: var(--narancasta); top: auto; bottom: calc(3.4em + 20px); }
+  .red { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: start; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--rub); }
+  body.prez .red { grid-template-columns: 240px 1fr; }
+  .red .pogoci { font-size: 1.7rem; font-weight: 700; line-height: 1.1; margin: 6px 0 2px; }
+  .red .pogoci.nula { color: var(--tekst3); }
+  .red .vrsta { display: inline-block; font-size: .74rem; background: #ecebe5; border-radius: 999px; padding: 1px 9px; color: var(--tekst2); }
+  .legenda-k { display: flex; flex-wrap: wrap; gap: 18px; font-size: .84rem; color: var(--tekst2); margin-top: 18px; }
+  .legenda-k span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda-k .z { font-size: .78em; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: #fff; }
+  kbd { font-family: inherit; font-size: .78em; border: 1px solid var(--rub); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--ploha); }
+
+  .vijest { font-size: 1.35rem; line-height: 1.35; margin: 0 0 22px; max-width: 1000px; letter-spacing: -.01em; }
+  .vijest b { color: var(--plava-tm); }
+  .rez-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
+  .lista-nalaza { margin: 0; padding: 0; list-style: none; }
+  .lista-nalaza li { padding: 12px 0 12px 30px; border-top: 1px solid var(--rub); position: relative; }
+  .lista-nalaza li:first-child { border-top: 0; }
+  .lista-nalaza li::before { content: "→"; position: absolute; left: 4px; color: var(--plava); font-weight: 700; }
+  svg text { font-family: inherit; }
+  .os { fill: var(--tekst3); font-size: 12px; } .ime-m { fill: var(--tekst); font-size: 13px; } .vr { fill: var(--tekst); font-size: 12.5px; font-weight: 600; }
+  .obit { fill: var(--tekst3); font-size: 11px; }
+  body.prez .os { font-size: 14px; } body.prez .ime-m { font-size: 15.5px; } body.prez .vr { font-size: 15px; } body.prez .obit { font-size: 13px; }
+  .tr { fill: #b3d1f4; } .tr.naj { fill: var(--plava); } .tr.pop { fill: #c9c6be; }
+  .meta:hover .tr { fill: var(--plava-tm); }
+  .legenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; color: var(--tekst2); margin-top: 8px; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+  .grafovi { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tablica-omot { overflow-x: auto; }
+  table.rez { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  table.rez th, table.rez td { padding: 8px 10px; border-bottom: 1px solid var(--rub); text-align: right; white-space: nowrap; }
+  table.rez th:first-child, table.rez td:first-child { text-align: left; }
+  table.rez thead th { font-weight: 600; color: var(--tekst2); font-size: .82rem; vertical-align: bottom; }
+  table.rez thead tr.grupe th { border-bottom: 0; color: var(--tekst); text-align: center; padding-bottom: 0; }
+  table.rez td.naj { font-weight: 700; color: var(--plava-tm); }
+  .toplinska { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: .88rem; }
+  .toplinska th { font-weight: 550; color: var(--tekst2); font-size: .8rem; padding: 4px; text-align: center; }
+  .toplinska td { text-align: center; padding: 8px 4px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .toplinska td:first-child { text-align: left; background: none; padding-left: 0; white-space: nowrap; }
+  details.pojmovi summary { cursor: pointer; font-weight: 600; }
+  details.pojmovi dl { display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; margin: 12px 0 0; font-size: .92rem; }
+  details.pojmovi dt { font-weight: 600; } details.pojmovi dd { margin: 0; color: var(--tekst2); }
+
+  #savjet { position: fixed; pointer-events: none; background: #1d1d1d; color: #fff; font-size: .82rem; padding: 7px 10px; border-radius: 8px; opacity: 0; transition: opacity .08s; z-index: 50; max-width: 260px; line-height: 1.35; }
+  #savjet img { display: block; width: 110px; height: 140px; object-fit: contain; background: #fff; border-radius: 6px; margin-bottom: 6px; }
+
+  @media (max-width: 1150px) {
+    .hero, .karta-omot, .isprobaj, .rez-grid, .grafovi, .dvije { grid-template-columns: 1fr; }
+    .brojke, .dalje { grid-template-columns: repeat(2, 1fr); }
+    .nalazi3, .koraci, .pristupi { grid-template-columns: 1fr; }
+    .mozaik { display: none; }
+  }
+  @media (max-width: 700px) {
+    .nav, main { padding-left: 16px; padding-right: 16px; }
+    .stupci3 { grid-template-columns: 1fr; }
+    .red { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo" data-idi="pocetna"><span class="ik">◆</span>Preporuke proizvoda</div>
+    <nav class="linkovi" id="linkovi">
+      <button data-p="pocetna" class="aktivan">Početna</button>
+      <button data-p="kako">Kako radi</button>
+      <button data-p="isprobaj">Isprobaj</button>
+      <button data-p="kupci">Stvarni kupci</button>
+      <button data-p="rezultati">Rezultati</button>
+      <button data-p="strucnjaci">Za stručnjake</button>
+    </nav>
+    <div class="razmak"></div>
+    <button class="gumb" id="prez" title="Veća slova i slike (P)">Prezentacija</button>
+  </div>
+</header>
+
+<main>
+<div class="prikaz aktivan" id="p-pocetna">
+  <div class="hero">
+    <div>
+      <h1>Od <span id="h-katalog">100 000</span> proizvoda kupac vidi njih 12. <em>Kojih 12?</em></h1>
+      <p>Sustav preporučivanja iz povijesti kupnji, opisa i fotografija uči što bi se kupcu moglo svidjeti. Ovaj rad uspoređuje devet takvih pristupa na stvarnim podacima triju trgovina i pokazuje koji stvarno rade, gdje griješe i koliko koštaju.</p>
+      <div class="gumbi">
+        <button class="gumb glavni velik" data-idi="isprobaj">Isprobaj sam →</button>
+        <button class="gumb velik" data-idi="kako">Kako to radi</button>
+        <button class="gumb velik" data-idi="rezultati">Što smo otkrili</button>
+      </div>
+    </div>
+    <div class="mozaik" id="mozaik"></div>
+  </div>
+  <div class="brojke">
+    <div class="brojka"><div class="v">3</div><div class="o">stvarna skupa podataka: moda (H&amp;M), videoigre (Amazon) i web-trgovina (RetailRocket)</div></div>
+    <div class="brojka"><div class="v">9</div><div class="o">pristupa uspoređeno pod jednakim uvjetima, od najjednostavnijih do neuronskih mreža</div></div>
+    <div class="brojka"><div class="v" id="h-ratio">2,8×</div><div class="o">bolji rezultat od same popularnosti kod najboljeg modela na H&amp;M-u</div></div>
+    <div class="brojka"><div class="v">&lt; 3 ms</div><div class="o">za listu preporuka jednom kupcu, što je dovoljno brzo za stvarnu trgovinu</div></div>
+  </div>
+  <div class="ploca">
+    <h2>Tri glavna nalaza</h2>
+    <p class="uvodni">Sažetak rezultata, bez formula.</p>
+    <div class="nalazi3">
+      <div class="nalaz"><div class="br">Nalaz 1</div><h3>Jednostavno često pobjeđuje složeno</h3><p>Najtočniji model na modnom skupu jedan je od najstarijih i najmanjih (implicitni ALS, 35 MB). Neuronske mreže nisu automatski bolje, a ponuditi ono što je kupac već kupovao iznenađujuće je teško nadmašiti.</p></div>
+      <div class="nalaz"><div class="br">Nalaz 2</div><h3>Najvažnije je poznavati kupca</h3><p>Kad oko 80 % kupaca nema povijest kupnji, svi modeli im nude isto: najprodavanije proizvode. Razlike među modelima nastaju tek kod kupaca o kojima nešto znamo.</p></div>
+      <div class="nalaz"><div class="br">Nalaz 3</div><h3>Novi proizvodi ostaju najteži</h3><p>Proizvod koji još nitko nije kupio modeli temeljeni na ponašanju ne mogu preporučiti. Pomažu opis i fotografija, ali i tada rijetko. Tu je najveći prostor za napredak.</p></div>
+    </div>
+  </div>
+  <div class="ploca">
+    <h2>Što dalje</h2>
+    <p class="uvodni">Smjerovi u kojima se sustav može razvijati prema stvarnoj primjeni.</p>
+    <div class="dalje">
+      <div><b>Test u stvarnoj trgovini</b><span>A/B test pokazao bi stvarni učinak na prodaju, koji izvanmrežno vrednovanje ne može izmjeriti.</span></div>
+      <div><b>Bolji hladni start</b><span>Spajanje ponašanja kupaca s opisom i fotografijom za nove proizvode i nove kupce.</span></div>
+      <div><b>Redoslijed kupnji</b><span>Sekvencijski modeli koji uzimaju u obzir što je kupac kupio jučer, a ne samo ikada.</span></div>
+      <div><b>Rad u stvarnom vremenu</b><span>Modeli koji odmah uvažavaju novu kupnju već su dovoljno brzi i mali za posluživanje.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="prikaz" id="p-kako">
+  <h2>Kako sustav preporučivanja radi</h2>
+  <p class="uvodni">Svi pristupi u radu dijele istu ideju: kupce i proizvode pretvoriti u točke u zajedničkom prostoru, tako da blizina znači sličnost.</p>
+  <div class="koraci">
+    <div class="korak">
+      <svg viewBox="0 0 240 120" aria-hidden="true">
+        <g transform="translate(44,6)">
+          <text x="-8" y="18" font-size="11" fill="#8d8a83" text-anchor="end">Ana</text><text x="-8" y="44" font-size="11" fill="#8d8a83" text-anchor="end">Ivo</text><text x="-8" y="70" font-size="11" fill="#8d8a83" text-anchor="end">Maja</text><text x="-8" y="96" font-size="11" fill="#8d8a83" text-anchor="end">Luka</text>
+          <g id="mrezica"></g>
+        </g>
+      </svg>
+      <h3><span class="br">1</span>Povijest kupnji</h3>
+      <p>Polazište je tko je što kupio. Svaki redak je kupac, svaki stupac proizvod. Gotovo sva polja su prazna, jer kupac kupi tek nekoliko od desetaka tisuća proizvoda.</p>
+    </div>
+    <div class="korak">
+      <svg viewBox="0 0 240 120" aria-hidden="true">
+        <circle cx="60" cy="44" r="7" fill="#257de0"/><circle cx="78" cy="58" r="7" fill="#257de0"/><circle cx="50" cy="68" r="7" fill="#257de0"/>
+        <circle cx="170" cy="40" r="7" fill="#f47230"/><circle cx="190" cy="55" r="7" fill="#f47230"/><circle cx="165" cy="64" r="7" fill="#f47230"/>
+        <circle cx="120" cy="95" r="7" fill="#00a888"/><circle cx="138" cy="88" r="7" fill="#00a888"/>
+        <text x="64" y="22" font-size="11" fill="#5d5b55" text-anchor="middle">haljine</text><text x="176" y="20" font-size="11" fill="#5d5b55" text-anchor="middle">muški sakoi</text><text x="128" y="116" font-size="11" fill="#5d5b55" text-anchor="middle">dječja odjeća</text>
+      </svg>
+      <h3><span class="br">2</span>Proizvodi postaju točke</h3>
+      <p>Model svakom proizvodu i kupcu pridruži točku (vektor) u prostoru. Proizvodi koje kupuju isti ljudi završe blizu jedan drugoga, čak i ako model nikad nije vidio njihov opis.</p>
+    </div>
+    <div class="korak">
+      <svg viewBox="0 0 240 120" aria-hidden="true">
+        <circle cx="120" cy="60" r="44" fill="none" stroke="#257de0" stroke-dasharray="4 4"/>
+        <circle cx="96" cy="42" r="6" fill="#b3d1f4"/><circle cx="146" cy="50" r="6" fill="#b3d1f4"/><circle cx="108" cy="86" r="6" fill="#b3d1f4"/><circle cx="140" cy="80" r="6" fill="#b3d1f4"/>
+        <circle cx="200" cy="30" r="6" fill="#d8d5ce"/><circle cx="30" cy="96" r="6" fill="#d8d5ce"/><circle cx="210" cy="100" r="6" fill="#d8d5ce"/><circle cx="34" cy="26" r="6" fill="#d8d5ce"/>
+        <path d="M120 50 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#e2620f"/>
+      </svg>
+      <h3><span class="br">3</span>Preporuka su najbliže točke</h3>
+      <p>Kupac je točka izračunata iz onoga što je kupio (zvjezdica). Preporuka je 12 proizvoda najbližih toj točki. Pristupi se razlikuju po tome kako točke računaju.</p>
+    </div>
+  </div>
+  <div class="ploca">
+    <div class="naslov-reda">
+      <div><h2>Karta proizvoda</h2><p class="uvodni" style="margin:0">2 400 najprodavanijih proizvoda H&amp;M-a. Prijeđi mišem preko točke za fotografiju, a klikni za najbliže susjede.</p></div>
+      <div class="segm" id="karta-nacin"><button data-k="k1" class="aktivan">Po ponašanju kupaca</button><button data-k="k2">Po izgledu (fotografija)</button></div>
+    </div>
+    <div class="karta-omot">
+      <div>
+        <canvas id="karta"></canvas>
+        <div class="cipovi" id="karta-skupine" style="margin-top:12px"></div>
+      </div>
+      <div class="bocno" id="karta-bocno"></div>
+    </div>
+  </div>
+  <div class="ploca">
+    <h2>Pristupi koji se uspoređuju</h2>
+    <p class="uvodni">Devet modela iz rada, grupiranih po ideji na kojoj počivaju.</p>
+    <div class="pristupi">
+      <div class="pristup"><div class="ik">🔥</div><b>Najprodavanije</b><p>Svima isto: proizvodi koji se zadnjih dana najviše kupuju. Polazna točka koju svaki model mora nadmašiti.</p><div class="modeli-tag">Popularnost</div></div>
+      <div class="pristup"><div class="ik">🔁</div><b>Već kupljeno</b><p>Ponuditi ono što je kupac već kupovao ili gledao. Zvuči previše jednostavno, a u modi i web-trgovini je vrlo jako.</p><div class="modeli-tag">Ponovljene kupnje</div></div>
+      <div class="pristup"><div class="ik">👥</div><b>Kupci sličnog ukusa</b><p>Iz tablice kupnji izdvaja skrivene obrasce ukusa: tko kupuje ovo, kupuje i ono.</p><div class="modeli-tag">PureSVD · implicitni ALS · EASE</div></div>
+      <div class="pristup"><div class="ik">🕸️</div><b>Mreža kupnji</b><p>Kupce i proizvode gleda kao mrežu i širi informaciju preko susjeda, poput „prijatelja prijatelja”.</p><div class="modeli-tag">LightGCN</div></div>
+      <div class="pristup"><div class="ik">🖼️</div><b>Sličan sadržaj</b><p>Preporučuje proizvode slične po opisu i fotografiji. Radi i za proizvod koji još nitko nije kupio.</p><div class="modeli-tag">Sadržajni model (tekst i CLIP)</div></div>
+      <div class="pristup"><div class="ik">🧩</div><b>Sve zajedno</b><p>Spaja povijest kupnji s podacima o kupcu i proizvodu: kategorijom, opisom, fotografijom, vremenom.</p><div class="modeli-tag">LightFM · two-tower neuronska mreža</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="prikaz" id="p-isprobaj">
+  <h2>Isprobaj sam</h2>
+  <p class="uvodni">Klikni nekoliko proizvoda koji ti se sviđaju, kao da si ih kupio. Desno odmah vidiš što bi ti preporučila tri različita pristupa.</p>
+  <div class="isprobaj">
+    <div class="ploca" style="margin:0">
+      <input class="trazi" id="trazi" placeholder="Traži, npr. dress, jeans, baby…" aria-label="Traži proizvod">
+      <div class="cipovi" id="kat-skupine" style="margin-bottom:12px"></div>
+      <div class="sitno" style="margin-bottom:6px">Brzi primjeri:</div>
+      <div class="cipovi" id="primjeri" style="margin-bottom:14px"></div>
+      <div class="katalog" id="katalog"></div>
+    </div>
+    <div class="ploca" style="margin:0">
+      <div class="naslov-reda" style="margin-bottom:8px">
+        <div><h3 style="margin:0">Tvoj odabir <span class="sitno" id="kos-broj"></span></h3></div>
+        <button class="gumb" id="ocisti">Očisti</button>
+      </div>
+      <div class="kosarica" id="kosarica"></div>
+      <div id="demo-preporuke"></div>
+      <p class="napomena">Demo radi u pregledniku: za 2 400 najprodavanijih proizvoda H&amp;M-a „Kupci sličnog ukusa” traži proizvode čiji su vektori iz PureSVD-a (naučenog na stvarnim kupnjama, 128 dimenzija) najsličniji onima iz košarice, a „Sličan izgled” isto radi s vektorima fotografija iz modela CLIP. U radu modeli rangiraju cijeli katalog.</p>
+    </div>
+  </div>
+</div>
+
+<div class="prikaz" id="p-kupci">
+  <div class="naslov-reda">
+    <div><h2>Stvarni kupci</h2><p class="uvodni" style="margin:0">Testni kupci koje modeli nisu vidjeli: što su kupili prije, što su stvarno kupili u zadnjem razdoblju i što su im modeli preporučili.</p></div>
+    <div class="segm skup-izbor"></div>
+  </div>
+  <div class="ploca">
+    <div class="naslov-reda" style="margin-bottom:14px">
+      <div class="cipovi" id="skupine"></div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="gumb" id="prethodni" title="Prethodni (←)">←</button>
+        <select class="gumb" id="kupac" aria-label="Kupac"></select>
+        <button class="gumb" id="sljedeci" title="Sljedeći (→)">→</button>
+        <button class="gumb" id="nasumicni" title="Nasumični (R)">Nasumični</button>
+        <span class="sitno" id="brojac"></span>
+      </div>
+    </div>
+    <div id="o-kupcu"></div>
+  </div>
+  <div class="ploca">
+    <div style="margin-bottom:10px"><h3 style="margin:0">Što su modeli preporučili</h3><span class="sitno">uključi ili isključi modele; zeleno je ono što je kupac stvarno kupio</span></div>
+    <div class="cipovi" id="izbor-modela"></div>
+    <div id="modeli"></div>
+    <div class="legenda-k">
+      <span><span class="z" style="background:var(--zelena)">✓</span>pogodak: kupac je to stvarno kupio</span>
+      <span><span class="z" style="background:var(--narancasta)">novo</span>proizvod je nov u katalogu</span>
+      <span><span class="z" style="background:var(--ljubicasta)">ponovno</span>kupac ga je kupio i prije</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> kupci · <kbd>R</kbd> nasumični · <kbd>P</kbd> prezentacija</span>
+    </div>
+  </div>
+</div>
+
+<div class="prikaz" id="p-rezultati">
+  <div class="naslov-reda">
+    <div><h2>Što smo otkrili</h2><p class="uvodni" style="margin:0">Mjera je jednostavna: kod koliko kupaca je barem jedan od 12 preporučenih proizvoda nešto što je kupac stvarno kupio.</p></div>
+    <div class="segm skup-izbor"></div>
+  </div>
+  <div class="ploca">
+    <p class="vijest" id="vijest"></p>
+    <div class="rez-grid">
+      <div>
+        <div class="naslov-reda" style="margin-bottom:8px">
+          <div><h3 style="margin:0">Udio kupaca s barem jednim pogotkom</h3></div>
+          <div class="segm" id="rez-kupci"><button data-r="svi" class="aktivan">Svi kupci</button><button data-r="poznati">Kupci s poviješću</button></div>
+        </div>
+        <div id="graf-pogodak"></div>
+      </div>
+      <div>
+        <h3>Ukratko</h3>
+        <p class="sitno" id="opis-skupa" style="margin-top:0"></p>
+        <ul class="lista-nalaza" id="nalazi"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prikaz" id="p-strucnjaci">
+  <div class="naslov-reda">
+    <div><h2>Za stručnjake</h2><p class="uvodni" style="margin:0">Metrike iz rada na cijelom testnom skupu.</p></div>
+    <div class="segm skup-izbor"></div>
+  </div>
+  <div class="ploca">
+    <details class="pojmovi"><summary>Pojmovi</summary><dl>
+      <dt>Recall@12</dt><dd>udio stvarno kupljenih proizvoda koji su među 12 preporuka</dd>
+      <dt>NDCG@12</dt><dd>kao Recall@12, ali pogodak pri vrhu liste vrijedi više (0–1)</dd>
+      <dt>MAP@12</dt><dd>prosječna preciznost po pozicijama pogodaka</dd>
+      <dt>filtar</dt><dd>kolaborativni modeli uče na kupcima i proizvodima s barem 5 interakcija; ostali kupci dobivaju popularnost</dd>
+      <dt>segmenti</dt><dd>ponovljene kupnje, nove kupnje, kupci i proizvodi s manje od 5 interakcija</dd>
+    </dl></details>
+  </div>
+  <div class="grafovi">
+    <div class="ploca"><h3>NDCG@12</h3><p class="sitno" style="margin-top:0">okomita linija je popularnost</p><div id="graf-ndcg"></div></div>
+    <div class="ploca"><h3>NDCG@12 po dostupnosti povijesti</h3><p class="sitno" style="margin-top:0">gdje nastaju razlike među modelima</p><div id="graf-povijest"></div>
+      <div class="legenda"><span><i style="background:var(--narancasta)"></i>bez povijesti</span><span><i style="background:var(--plava)"></i>s poviješću nad proizvodima iz filtra</span></div></div>
+  </div>
+  <div class="ploca"><h3>Recall@12 po segmentima</h3><p class="sitno" style="margin-top:0">boja u odnosu na najbolji model u retku; podebljano je najbolje</p><div class="tablica-omot" id="toplinska"></div></div>
+  <div class="ploca"><h3>Sve metrike</h3><p class="sitno" style="margin-top:0">podebljano je najbolje u stupcu</p><div class="tablica-omot" id="ukupno"></div><p class="napomena" id="napomena-rez"></p></div>
+</div>
+</main>
+<div id="savjet" role="tooltip"></div>
+
+<script src="podaci.js"></script>
+<script src="demo.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 4) => x == null || isNaN(x) ? "–" : x.toFixed(d).replace(".", ",");
+const pct = (x, d = 0) => (100 * x).toFixed(d).replace(".", ",") + " %";
+const broj = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const IMA_DEMO = typeof DEMO !== "undefined";
+
+const KRATKO = {popularnost: "Popularnost", ponovljene: "Ponovljene kupnje", puresvd: "PureSVD", als: "Implicitni ALS", ease: "EASE",
+                lightgcn: "LightGCN", sadrzajni: "Sadržajni model", lightfm: "LightFM", twotower: "Two-tower"};
+const OBITELJ = {popularnost: "najprodavanije", ponovljene: "već kupljeno", puresvd: "slični kupci", als: "slični kupci", ease: "slični kupci",
+                 lightgcn: "mreža kupnji", sadrzajni: "sličan sadržaj", lightfm: "sve zajedno", twotower: "sve zajedno"};
+const OPIS = {
+  hm: {opis: "Modna trgovina: kupnje u trgovinama i na webu kroz zadnjih šest mjeseci, uz opise i fotografije artikala.",
+       nalazi: ["Većinu kupaca poznajemo, pa se modeli jasno razlikuju i svi su bolji od popularnosti.",
+                "Najbolji je implicitni ALS, jednostavan i vrlo malen model.",
+                "Kupcima koji ponovno kupuju isti artikl jednostavno ponavljanje pogađa gotovo uvijek.",
+                "Podaci o kupcu (dob, članstvo) sami ne govore dovoljno o tome što će kupiti: modeli koji se na njih oslanjaju kod novih kupaca lošiji su od popularnosti."]},
+  amazon: {opis: "Recenzije videoigara na Amazonu, gdje recenzija zamjenjuje kupnju.",
+           nalazi: ["Tri od četiri testna kupca nemaju nijednu raniju recenziju, pa svi dobivaju najprodavanije igre.",
+                    "Zato su razlike među modelima vrlo male.",
+                    "Najbolja je two-tower neuronska mreža, koja spaja osobni ukus s popularnošću.",
+                    "Igre se ne kupuju dvaput, pa „već kupljeno” ovdje nema smisla."]},
+  retailrocket: {opis: "Web-trgovina: pregledi, dodavanja u košaricu i kupnje kroz četiri i pol mjeseca.",
+                 nalazi: ["Najbolje je ponuditi ono što je kupac već pregledao: velik dio kupnji su proizvodi koje je kupac prije gledao.",
+                          "Od naučenih modela najbolji su LightFM i LightGCN.",
+                          "Testni skup je malen, pa su rezultati manje pouzdani nego na drugim skupovima.",
+                          "Nema opisa ni fotografija, pa modeli koji se na njih oslanjaju nemaju prednost."]},
+};
+const SEG = {ponovljene: "ponovljene kupnje", nove: "nove kupnje", kupci_malo: "kupci s < 5 interakcija", proizvodi_malo: "proizvodi s < 5 interakcija"};
+const SKUPINE = {"zanimljivi": "zanimljivi primjeri", "svi": "svi", "nasumični": "nasumični", "malo interakcija": "malo interakcija",
+                 "novi proizvodi": "novi proizvodi", "ponovljene kupnje": "ponovljene kupnje"};
+const BOJE_SKUPINA = ["--s1", "--s2", "--s3", "--s4", "--s5"].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+
+let prikaz = "pocetna", skup = Object.keys(PODACI)[0];
+const ime = m => KRATKO[m.kljuc] || m.ime;
+const D = () => PODACI[skup];
+const model = k => D().modeli.find(m => m.kljuc === k);
+const najbolji = () => D().modeli.reduce((a, b) => b.ukupno["ndcg@12"] > a.ukupno["ndcg@12"] ? b : a);
+const prez = () => document.body.classList.contains("prez");
+
+/* ---------- savjet ---------- */
+const savjet = $("savjet");
+function pokazi(e, html) { savjet.innerHTML = html; savjet.style.opacity = 1; pomakni(e); }
+function pomakni(e) { const w = savjet.offsetWidth, h = savjet.offsetHeight;
+  savjet.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px";
+  savjet.style.top = (e.clientY + 14 + h > innerHeight ? e.clientY - h - 10 : e.clientY + 14) + "px"; }
+function sakrij() { savjet.style.opacity = 0; }
+document.addEventListener("mousemove", e => { if (savjet.style.opacity === "1") pomakni(e); });
+function vezi(k) { k.querySelectorAll("[data-savjet]").forEach(el => {
+  el.addEventListener("mouseenter", e => pokazi(e, el.dataset.savjet)); el.addEventListener("mouseleave", sakrij); }); }
+
+/* =============== POČETNA =============== */
+function pocetna() {
+  if (IMA_DEMO) {
+    $("h-katalog").textContent = broj(DEMO.n_katalog);
+    const izbor = [0, 3, 7, 12, 20, 33, 41, 58, 77, 90, 104, 131, 150, 171, 199].map(i => DEMO.proizvodi[i]).filter(Boolean);
+    $("mozaik").innerHTML = izbor.map((p, i) => `<div class="${[1, 6, 12].includes(i) ? "ist" : ""}" style="background-image:url('${esc(p.slika)}')"></div>`).join("");
+  }
+  if (PODACI.hm) {
+    const d = PODACI.hm, pop = d.modeli.find(m => m.kljuc === "popularnost"), naj = d.modeli.reduce((a, b) => b.ukupno["ndcg@12"] > a.ukupno["ndcg@12"] ? b : a);
+    $("h-ratio").textContent = fmt(naj.ukupno["ndcg@12"] / pop.ukupno["ndcg@12"], 1) + "×";
+  }
+}
+
+/* =============== KAKO RADI: karta =============== */
+let SVD, CLIP, SVDn;
+function dekodiraj() {
+  const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+  SVD = new Float32Array(b(DEMO.svd)); CLIP = new Int8Array(b(DEMO.clip));
+  const d = DEMO.d; SVDn = new Float32Array(SVD.length);
+  for (let i = 0; i < DEMO.n; i++) { let s = 0; for (let j = 0; j < d; j++) s += SVD[i * d + j] ** 2; s = Math.sqrt(s) || 1;
+    for (let j = 0; j < d; j++) SVDn[i * d + j] = SVD[i * d + j] / s; }
+}
+function susjedi(i, prostor, k = 6) {
+  const n = DEMO.n, oc = new Float32Array(n);
+  if (prostor === "k1") { const d = DEMO.d; for (let a = 0; a < n; a++) { let s = 0; for (let j = 0; j < d; j++) s += SVDn[a * d + j] * SVDn[i * d + j]; oc[a] = s; } }
+  else { for (let a = 0; a < n; a++) { let s = 0; for (let j = 0; j < 512; j++) s += CLIP[a * 512 + j] * CLIP[i * 512 + j]; oc[a] = s; } }
+  oc[i] = -Infinity;
+  return [...oc.keys()].sort((a, b) => oc[b] - oc[a]).slice(0, k);
+}
+const K = {nacin: "k1", poz: null, od: null, cilj: null, t0: 0, odabran: null, hover: -1, skupine: new Set(), sus: []};
+function kartaPolozaj() {
+  const c = $("karta"), w = c.clientWidth, h = c.clientHeight, pad = 18;
+  const s = Math.min((w - 2 * pad) / 1000, (h - 2 * pad) / 1000), ox = (w - 1000 * s) / 2, oy = (h - 1000 * s) / 2;
+  return DEMO.proizvodi.map(p => [ox + p[K.nacin][0] * s, oy + (1000 - p[K.nacin][1]) * s]);
+}
+function kartaPostavi(nacin, animiraj = true) {
+  K.nacin = nacin;
+  const novo = kartaPolozaj();
+  if (K.odabran != null) { K.sus = susjedi(K.odabran, K.nacin); bocno(); }
+  if (!K.poz || !animiraj) { K.poz = novo; crtajKartu(); return; }
+  K.od = K.poz.map(p => p.slice()); K.cilj = novo; K.t0 = performance.now();
+  requestAnimationFrame(animacija);
+}
+function animacija(t) {
+  const u = Math.min(1, (t - K.t0) / 750), e = u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+  K.poz = K.od.map((p, i) => [p[0] + (K.cilj[i][0] - p[0]) * e, p[1] + (K.cilj[i][1] - p[1]) * e]);
+  crtajKartu(); if (u < 1) requestAnimationFrame(animacija);
+}
+function crtajKartu() {
+  const c = $("karta"), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (!w || !K.poz) return;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const sk = DEMO.skupine, pr = DEMO.proizvodi, r = prez() ? 4.2 : 3.4, aktivne = K.skupine.size ? K.skupine : null;
+  pr.forEach((p, i) => {
+    const ugaseno = aktivne && !aktivne.has(p.skupina);
+    g.globalAlpha = ugaseno ? 0.08 : (K.odabran != null ? 0.35 : 0.8);
+    g.fillStyle = BOJE_SKUPINA[sk.indexOf(p.skupina)] || "#999";
+    g.beginPath(); g.arc(K.poz[i][0], K.poz[i][1], r, 0, 7); g.fill();
+  });
+  g.globalAlpha = 1;
+  if (K.odabran != null) {
+    const [x0, y0] = K.poz[K.odabran];
+    g.strokeStyle = "#1a1a1a"; g.lineWidth = 1.2;
+    K.sus.forEach(j => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(K.poz[j][0], K.poz[j][1]); g.stroke(); });
+    K.sus.forEach(j => { g.fillStyle = BOJE_SKUPINA[sk.indexOf(pr[j].skupina)]; g.beginPath(); g.arc(K.poz[j][0], K.poz[j][1], r + 2, 0, 7); g.fill();
+      g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke(); });
+    g.fillStyle = "#1a1a1a"; g.beginPath(); g.arc(x0, y0, r + 4, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.stroke();
+  }
+  if (K.hover >= 0) { const [x, y] = K.poz[K.hover]; g.strokeStyle = "#1a1a1a"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 3, 0, 7); g.stroke(); }
+}
+function najbliziTocki(e) {
+  const b = $("karta").getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  let naj = -1, nd = 100; const aktivne = K.skupine.size ? K.skupine : null;
+  K.poz.forEach((p, i) => { if (aktivne && !aktivne.has(DEMO.proizvodi[i].skupina)) return;
+    const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < nd) { nd = d; naj = i; } });
+  return naj;
+}
+function bocno() {
+  const el = $("karta-bocno"), pr = DEMO.proizvodi;
+  if (K.odabran == null) {
+    el.innerHTML = `<h3>Što karta pokazuje</h3>
+      <p class="sitno" style="font-size:.95rem">Svaka točka je jedan proizvod, obojen po odjelu. <b>Po ponašanju kupaca</b> točke su blizu kad proizvode kupuju isti ljudi. Model nikad nije vidio ni fotografiju ni kategoriju, a ipak su najbliži susjedi proizvoda dvostruko češće iz istog odjela nego nasumično odabrani proizvodi (45 % prema 23 %). Susjedi su često proizvodi koji se nose zajedno: uz hlače sako, uz majicu kardigan.</p>
+      <p class="sitno" style="font-size:.95rem"><b>Po izgledu</b> blizina znači sličnu fotografiju: u 83 % slučajeva najbliži susjedi su ista vrsta proizvoda, haljine uz haljine, hlače uz hlače.</p>
+      <p class="sitno" style="font-size:.95rem">Klikni bilo koju točku i usporedi njezine susjede u oba načina.</p>`;
+    return;
+  }
+  const p = pr[K.odabran], s1 = susjedi(K.odabran, "k1"), s2 = susjedi(K.odabran, "k2");
+  const mreza = s => s.map(j => `<div style="background-image:url('${esc(pr[j].slika)}')" data-i="${j}" data-savjet="${esc(pr[j].ime)}<br><span style='opacity:.7'>${esc(pr[j].vrsta)}</span>"></div>`).join("");
+  el.innerHTML = `<div class="odabran"><div class="sl" style="background-image:url('${esc(p.slika)}')"></div>
+      <div><b>${esc(p.ime)}</b><div class="sitno">${esc(p.vrsta)} · ${esc(p.boja)}<br>${esc(p.skupina)}</div></div></div>
+    <h3>Kupci ovoga kupuju i…</h3><div class="sitno">najbliži po ponašanju kupaca</div><div class="mreza6">${mreza(s1)}</div>
+    <h3>Najsličnije izgledom</h3><div class="sitno">najbliži po fotografiji</div><div class="mreza6">${mreza(s2)}</div>
+    <button class="gumb" id="karta-ponisti">Poništi odabir</button>`;
+  el.querySelectorAll(".mreza6 div").forEach(d => d.onclick = () => odaberi(+d.dataset.i));
+  vezi(el); $("karta-ponisti").onclick = () => { K.odabran = null; K.sus = []; bocno(); crtajKartu(); };
+}
+function odaberi(i) { K.odabran = i; K.sus = susjedi(i, K.nacin); sakrij(); bocno(); crtajKartu(); }
+function kartaInit() {
+  if (!IMA_DEMO) { $("karta").replaceWith(Object.assign(document.createElement("p"), {className: "sitno", textContent: "Demo podaci nisu izgrađeni (skripte/demo_podaci.py)."})); return; }
+  const c = $("karta");
+  c.addEventListener("mousemove", e => { const i = najbliziTocki(e); if (i !== K.hover) { K.hover = i; crtajKartu(); }
+    if (i >= 0) { const p = DEMO.proizvodi[i]; pokazi(e, `<img src="${esc(p.slika)}" alt=""><b>${esc(p.ime)}</b><br><span style="opacity:.75">${esc(p.vrsta)} · ${esc(p.skupina)}</span>`); } else sakrij(); });
+  c.addEventListener("mouseleave", () => { K.hover = -1; sakrij(); crtajKartu(); });
+  c.addEventListener("click", e => { const i = najbliziTocki(e); if (i >= 0) odaberi(i); });
+  document.querySelectorAll("#karta-nacin button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#karta-nacin button").forEach(x => x.classList.toggle("aktivan", x === b)); kartaPostavi(b.dataset.k); });
+  const broji = {}; DEMO.proizvodi.forEach(p => broji[p.skupina] = (broji[p.skupina] || 0) + 1);
+  $("karta-skupine").innerHTML = DEMO.skupine.map((s, i) => `<button class="cip" data-s="${esc(s)}"><span class="tocka" style="background:${BOJE_SKUPINA[i]}"></span>${esc(s)}<span class="n">${broji[s] || 0}</span></button>`).join("")
+    + `<span class="sitno" style="align-self:center">klikni odjel da ga istakneš</span>`;
+  $("karta-skupine").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const s = b.dataset.s; K.skupine.has(s) ? K.skupine.delete(s) : K.skupine.add(s);
+    $("karta-skupine").querySelectorAll("button").forEach(x => x.classList.toggle("ugaseno", K.skupine.size > 0 && !K.skupine.has(x.dataset.s)));
+    crtajKartu(); });
+  addEventListener("resize", () => { if (prikaz === "kako") kartaPostavi(K.nacin, false); });
+  bocno();
+}
+function mrezica() {
+  const pune = new Set(["0,1", "0,4", "0,8", "1,2", "1,6", "2,0", "2,4", "2,9", "3,3", "3,7", "3,8"]);
+  let s = ""; for (let r = 0; r < 4; r++) for (let c = 0; c < 12; c++)
+    s += `<rect x="${c * 15}" y="${r * 26 + 6}" width="12" height="18" rx="3" fill="${pune.has(r + "," + c) ? "#257de0" : "#ecebe5"}"/>`;
+  $("mrezica").innerHTML = s;
+}
+
+/* =============== ISPROBAJ =============== */
+const I = {kosarica: [], skupina: null, upit: "", prikazano: 90};
+const PRIMJERI = [
+  {ime: "👶 Mlada mama", skupina: "Djeca", rijeci: ["body", "romper", "sleep", "baby"]},
+  {ime: "👔 Posao (muški)", skupina: "Muškarci", rijeci: ["blazer", "shirt", "trousers", "suit"]},
+  {ime: "🏖️ Ljeto", skupina: null, rijeci: ["swim", "bikini", "shorts", "sandal"]},
+  {ime: "🏃 Sport", skupina: "Sport", rijeci: ["tights", "top", "bra", "jacket"]},
+  {ime: "✨ Večernji izlazak", skupina: "Žene", rijeci: ["dress", "heels", "earring", "bag"]},
+];
+function filtriraniKatalog() {
+  const q = I.upit.trim().toLowerCase();
+  return DEMO.proizvodi.map((p, i) => i).filter(i => { const p = DEMO.proizvodi[i];
+    return (!I.skupina || p.skupina === I.skupina) && (!q || (p.ime + " " + p.vrsta + " " + p.boja).toLowerCase().includes(q)); });
+}
+function katalog() {
+  const sve = filtriraniKatalog(), vid = sve.slice(0, I.prikazano), kos = new Set(I.kosarica);
+  $("katalog").innerHTML = vid.map(i => { const p = DEMO.proizvodi[i];
+    return `<div class="proizvod${kos.has(i) ? " u-kosarici" : ""}" data-i="${i}" title="${esc(p.ime + " — " + p.vrsta)}"><div class="sl" style="background-image:url('${esc(p.slika)}')"></div><div class="im">${esc(p.ime)}</div></div>`; }).join("")
+    + (sve.length > vid.length ? `<button class="gumb" id="jos" style="grid-column:1/-1">Prikaži još (${broj(sve.length - vid.length)})</button>` : "")
+    + (!sve.length ? `<p class="sitno" style="grid-column:1/-1">Nema proizvoda za taj upit.</p>` : "");
+  $("katalog").querySelectorAll(".proizvod").forEach(el => el.onclick = () => prebaci(+el.dataset.i));
+  if ($("jos")) $("jos").onclick = () => { I.prikazano += 120; katalog(); };
+}
+function prebaci(i) { const k = I.kosarica.indexOf(i); k >= 0 ? I.kosarica.splice(k, 1) : I.kosarica.push(i); katalog(); demo(); }
+function rangiraj(oc, u, k = 8) { const n = oc.length; for (const i of u) oc[i] = -Infinity; return [...Array(n).keys()].sort((a, b) => oc[b] - oc[a]).slice(0, k); }
+function demoPreporuke() {
+  const n = DEMO.n, d = DEMO.d, kos = I.kosarica, u = new Set(kos);
+  const pop = rangiraj(Float32Array.from(DEMO.proizvodi, p => p.pop), u).map(i => ({i}));
+  const z = new Float32Array(d); kos.forEach(i => { for (let j = 0; j < d; j++) z[j] += SVDn[i * d + j]; });
+  const o1 = new Float32Array(n); for (let a = 0; a < n; a++) { let s = 0; for (let j = 0; j < d; j++) s += SVDn[a * d + j] * z[j]; o1[a] = s; }
+  const svd = rangiraj(o1, u).map(a => { let zb = kos[0], m = -Infinity;
+    kos.forEach(i => { let s = 0; for (let j = 0; j < d; j++) s += SVDn[a * d + j] * SVDn[i * d + j]; if (s > m) { m = s; zb = i; } }); return {i: a, zbog: zb}; });
+  const c = new Float32Array(512); kos.forEach(i => { for (let j = 0; j < 512; j++) c[j] += CLIP[i * 512 + j]; });
+  const o2 = new Float32Array(n); for (let a = 0; a < n; a++) { let s = 0; for (let j = 0; j < 512; j++) s += CLIP[a * 512 + j] * c[j]; o2[a] = s; }
+  const clip = rangiraj(o2, u).map(a => { let zb = kos[0], m = -Infinity;
+    kos.forEach(i => { let s = 0; for (let j = 0; j < 512; j++) s += CLIP[a * 512 + j] * CLIP[i * 512 + j]; if (s > m) { m = s; zb = i; } }); return {i: a, zbog: zb}; });
+  return {pop, svd, clip};
+}
+function demo() {
+  const pr = DEMO.proizvodi;
+  $("kos-broj").textContent = I.kosarica.length ? `(${I.kosarica.length})` : "";
+  $("kosarica").innerHTML = I.kosarica.length
+    ? I.kosarica.map(i => `<div class="st" data-i="${i}" title="${esc(pr[i].ime)} (klikni za uklanjanje)" style="background-image:url('${esc(pr[i].slika)}')"></div>`).join("")
+    : `<span class="sitno">Još ništa nije odabrano. Klikni proizvode lijevo ili odaberi brzi primjer.</span>`;
+  $("kosarica").querySelectorAll(".st").forEach(el => el.onclick = () => prebaci(+el.dataset.i));
+  if (!I.kosarica.length) {
+    $("demo-preporuke").innerHTML = `<div class="prazno-veliko"><b>Preporuke će se pojaviti ovdje</b>Odaberi barem jedan proizvod. Zanimljivo je usporediti stupce: „Kupci sličnog ukusa” često nudi proizvode koji se nadopunjuju, a „Sličan izgled” proizvode koji su odabranima nalik.</div>`;
+    return;
+  }
+  const r = demoPreporuke();
+  const stupac = (ik, boja, naslov, opis, lista) => `<div class="stupac3"><div class="gl"><span class="ik" style="background:${boja}">${ik}</span><h3>${naslov}</h3></div>
+    <div class="opis">${opis}</div><div class="prep2">${lista.map(x => { const p = pr[x.i];
+      return `<div class="p" title="${esc(p.ime + " — " + p.vrsta)}"><div class="sl" style="background-image:url('${esc(p.slika)}')"></div><div class="im">${esc(p.ime)}</div>
+        ${x.zbog != null ? `<div class="zbog"><i style="background-image:url('${esc(pr[x.zbog].slika)}')"></i>zbog ovoga</div>` : '<div class="zbog"></div>'}</div>`; }).join("")}</div></div>`;
+  $("demo-preporuke").innerHTML = `<div class="stupci3">
+    ${stupac("🔥", "#fdebdc", "Najprodavanije", "Svima isto, ne ovisi o tvom odabiru.", r.pop)}
+    ${stupac("👥", "#e7f0fc", "Kupci sličnog ukusa kupuju i…", `Iz stvarnih kupnji ${broj(Math.round(DEMO.n_kupaca / 1000))} tisuća kupaca (PureSVD).`, r.svd)}
+    ${stupac("🖼️", "#e4f4e7", "Sličan izgled", "Najsličnije fotografije (CLIP). Radi i za nove proizvode.", r.clip)}</div>`;
+}
+function isprobajInit() {
+  if (!IMA_DEMO) { $("p-isprobaj").insertAdjacentHTML("beforeend", '<p class="sitno">Demo podaci nisu izgrađeni (skripte/demo_podaci.py).</p>'); return; }
+  $("kat-skupine").innerHTML = [`<button class="cip aktivan" data-s="">sve</button>`, ...DEMO.skupine.map(s => `<button class="cip" data-s="${esc(s)}">${esc(s)}</button>`)].join("");
+  $("kat-skupine").querySelectorAll("button").forEach(b => b.onclick = () => { I.skupina = b.dataset.s || null; I.prikazano = 90;
+    $("kat-skupine").querySelectorAll("button").forEach(x => x.classList.toggle("aktivan", x === b)); katalog(); });
+  $("primjeri").innerHTML = PRIMJERI.map((p, i) => `<button class="cip" data-i="${i}">${p.ime}</button>`).join("");
+  $("primjeri").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const pr = PRIMJERI[+b.dataset.i], uzeti = [];
+    pr.rijeci.forEach(w => { const i = DEMO.proizvodi.findIndex((p, k) => !uzeti.includes(k) && (!pr.skupina || p.skupina === pr.skupina)
+      && (p.ime + " " + p.vrsta).toLowerCase().includes(w)); if (i >= 0) uzeti.push(i); });
+    I.kosarica = uzeti; katalog(); demo(); });
+  $("trazi").oninput = e => { I.upit = e.target.value; I.prikazano = 90; katalog(); };
+  $("ocisti").onclick = () => { I.kosarica = []; katalog(); demo(); };
+  katalog(); demo();
+}
+
+/* =============== STVARNI KUPCI =============== */
+const S = {skupina: "zanimljivi", kupci: [], indeks: 0, odabrani: {}};
+function zanimljiv(k) {
+  const v = D().modeli.map(m => [m.kljuc, k.metrike[m.kljuc].ndcg]);
+  const pop = k.metrike.popularnost ? k.metrike.popularnost.ndcg : 0, maks = Math.max(...v.map(x => x[1]));
+  return maks > 0 && maks > pop && v.some(([m, x]) => m !== "popularnost" && x === 0) && k.istina.length <= 12;
+}
+function proizvod(i) { return D().proizvodi[String(i)] || {ime: "Proizvod " + i, opis: "", slika: null}; }
+function kartica(i, {pogodak = false, rb = null, ponovno = false} = {}) {
+  const p = proizvod(i), opis = esc(p.ime + (p.opis ? " — " + p.opis : ""));
+  return `<div class="kartica${pogodak ? " pogodak" : ""}" title="${opis}">${rb != null ? `<span class="rb">${rb}</span>` : ""}
+    ${pogodak ? '<span class="znak p">✓</span>' : ponovno ? '<span class="znak r">ponovno</span>' : ""}${p.novi ? '<span class="znak n">novo</span>' : ""}
+    <div class="slika" style="${p.slika ? `background-image:url('${esc(p.slika)}')` : ""}">${p.slika ? "" : "bez fotografije"}</div><div class="ime">${esc(p.ime)}</div></div>`;
+}
+function kupciSkupine() {
+  const d = D(), n = {svi: d.kupci.length, zanimljivi: d.kupci.filter(zanimljiv).length};
+  d.kupci.forEach(k => k.skupine.forEach(g => n[g] = (n[g] || 0) + 1));
+  const redom = Object.keys(SKUPINE).filter(g => n[g]);
+  if (!redom.includes(S.skupina)) S.skupina = redom[0];
+  $("skupine").innerHTML = redom.map(g => `<button class="cip${g === S.skupina ? " aktivan" : ""}" data-g="${g}">${SKUPINE[g]}<span class="n">${n[g]}</span></button>`).join("");
+  $("skupine").querySelectorAll("button").forEach(b => b.onclick = () => { S.skupina = b.dataset.g; kupciSkupine(); kupciFiltriraj(); });
+}
+function kupciFiltriraj() {
+  S.kupci = D().kupci.filter(k => S.skupina === "svi" || (S.skupina === "zanimljivi" ? zanimljiv(k) : k.skupine.includes(S.skupina)));
+  $("kupac").innerHTML = S.kupci.map((k, i) => `<option value="${i}">Kupac ${k.id}</option>`).join("");
+  S.indeks = 0; kupac();
+}
+function izborModela() {
+  if (!S.odabrani[skup]) S.odabrani[skup] = new Set(["popularnost", najbolji().kljuc, "twotower"].filter((m, i, a) => model(m) && a.indexOf(m) === i));
+  const sel = S.odabrani[skup];
+  $("izbor-modela").innerHTML = D().modeli.map(m => `<button class="cip${sel.has(m.kljuc) ? " aktivan" : ""}" data-m="${m.kljuc}">${esc(ime(m))}</button>`).join("");
+  $("izbor-modela").querySelectorAll("button").forEach(b => b.onclick = () => { sel.has(b.dataset.m) ? sel.delete(b.dataset.m) : sel.add(b.dataset.m); izborModela(); preporuke(); });
+}
+function kupac() {
+  if (!S.kupci.length) { $("o-kupcu").innerHTML = '<p class="sitno">Nema kupaca u ovoj skupini.</p>'; $("modeli").innerHTML = ""; $("brojac").textContent = ""; return; }
+  $("kupac").value = S.indeks; $("brojac").textContent = `${S.indeks + 1} / ${S.kupci.length}`;
+  const k = S.kupci[S.indeks], d = D(), ist = new Set(k.istina), pov = new Set(k.povijest);
+  const pog = d.modeli.map(m => [m, k.preporuke[m.kljuc].filter(i => ist.has(i)).length]), maxN = Math.max(...pog.map(x => x[1]));
+  const naj = pog.filter(x => x[1] === maxN && maxN > 0).map(x => ime(x[0]));
+  const ponovljeno = k.istina.filter(i => pov.has(i)).length, novih = k.istina.filter(i => proizvod(i).novi).length;
+  const st = !k.povijest.length ? '<span class="oznaka">nov kupac, bez povijesti</span>' : k.u_filtru === false ? '<span class="oznaka">povijest samo s rijetkim proizvodima</span>' : '<span class="oznaka plava">poznat kupac</span>';
+  let prica = `Kupio je <b>${k.istina.length}</b> ${k.istina.length === 1 ? "proizvod" : "proizvoda"}`;
+  if (ponovljeno) prica += `, od toga <b>${ponovljeno}</b> ponovno`;
+  if (novih) prica += `; ${novih === 1 ? "jedan je potpuno nov" : `<b>${novih}</b> su potpuno novi`} u katalogu`;
+  prica += ". " + (maxN > 0 ? `Najviše pogodaka (${maxN}): <b>${naj.join(", ")}</b>.` : "Nijedan model nije pogodio nijednu kupnju.");
+  if (!k.povijest.length) prica += " O kupcu ne znamo ništa, pa mu većina modela nudi najprodavanije proizvode.";
+  $("o-kupcu").innerHTML = `<div class="kupac-glava"><span class="id">Kupac ${k.id}</span><span class="sitno">${k.broj_interakcija} ranijih ${skup === "amazon" ? "recenzija" : "interakcija"}</span>${st}</div>
+    <p class="prica">${prica}</p>
+    <div class="dvije"><div><h4>Prije <small>zadnji proizvodi iz povijesti</small></h4><div class="niz">${k.povijest.length ? k.povijest.map(i => kartica(i, {ponovno: ist.has(i)})).join("") : '<span class="sitno">Kupac nema povijest.</span>'}</div></div>
+      <div><h4>Stvarno kupljeno <small>u testnom razdoblju</small></h4><div class="niz">${k.istina.map(i => kartica(i, {ponovno: pov.has(i)})).join("")}</div></div></div>`;
+  preporuke();
+}
+function preporuke() {
+  if (!S.kupci.length) return;
+  const k = S.kupci[S.indeks], ist = new Set(k.istina), ms = D().modeli.filter(m => S.odabrani[skup].has(m.kljuc));
+  if (!ms.length) { $("modeli").innerHTML = '<p class="sitno" style="margin-top:14px">Odaberi barem jedan model.</p>'; return; }
+  $("modeli").innerHTML = ms.map(m => { const prep = k.preporuke[m.kljuc], n = prep.filter(i => ist.has(i)).length;
+    return `<div class="red"><div><b>${esc(ime(m))}</b><br><span class="vrsta">${OBITELJ[m.kljuc] || ""}</span>
+      <div class="pogoci${n ? "" : " nula"}">${n} od ${k.istina.length}</div><div class="sitno">pogođenih kupnji</div></div>
+      <div class="niz">${prep.map((i, r) => kartica(i, {pogodak: ist.has(i), rb: r + 1})).join("")}</div></div>`; }).join("");
+}
+
+/* =============== REZULTATI =============== */
+let rezKupci = "svi";
+function rezultati() {
+  const d = D(), o = OPIS[skup] || {opis: "", nalazi: []}, kl = rezKupci === "svi" ? "pogodak" : "pogodak_povijest";
+  const ima = d.modeli.every(m => m[kl] != null), vr = m => ima ? m[kl] : m.ukupno["recall@12"];
+  const ms = [...d.modeli].sort((a, b) => vr(b) - vr(a)), naj = ms[0], pop = model("popularnost");
+  $("vijest").innerHTML = ima
+    ? `Na skupu ${esc(d.ime)} najbolji je <b>${esc(ime(naj))}</b>: barem jednu stvarnu kupnju pogodi kod <b>${pct(vr(naj), 1)}</b> ${rezKupci === "svi" ? "kupaca" : "kupaca s poviješću"}, a sama popularnost kod ${pct(vr(pop), 1)}.`
+    : `Na skupu ${esc(d.ime)} najbolji je <b>${esc(ime(naj))}</b>.`;
+  $("opis-skupa").textContent = o.opis;
+  $("nalazi").innerHTML = o.nalazi.map(t => `<li>${esc(t)}</li>`).join("");
+  const v = prez() ? 42 : 36, L = prez() ? 200 : 170, W = 620, sir = W - L - 70, maks = vr(naj) * 1.05, x = t => L + t / maks * sir;
+  let s = `<svg viewBox="0 0 ${W} ${ms.length * v + 8}" width="100%" role="img" aria-label="Udio kupaca s barem jednim pogotkom">`;
+  ms.forEach((m, i) => { const t = vr(m), y = i * v + 4, w = Math.max(6, x(t) - L);
+    s += `<g class="meta" data-savjet="<b>${esc(ime(m))}</b> (${OBITELJ[m.kljuc] || ""})<br>barem jedan pogodak: ${pct(t, 1)}<br>NDCG@12 ${fmt(m.ukupno["ndcg@12"])}">
+      <rect x="0" y="${y - 2}" width="${W}" height="${v}" fill="transparent"/>
+      <text class="ime-m" x="${L - 12}" y="${y + v / 2 - 7}" text-anchor="end" dominant-baseline="middle">${esc(ime(m))}</text>
+      <text class="obit" x="${L - 12}" y="${y + v / 2 + 8}" text-anchor="end" dominant-baseline="middle">${OBITELJ[m.kljuc] || ""}</text>
+      <path class="tr${m === naj ? " naj" : m.kljuc === "popularnost" ? " pop" : ""}" d="M${L} ${y + 5} h${w - 5} a5 5 0 0 1 5 5 v${v - 20} a5 5 0 0 1 -5 5 h${-(w - 5)} z"/>
+      <text class="vr" x="${L + w + 8}" y="${y + v / 2}" dominant-baseline="middle">${pct(t, 1)}</text></g>`; });
+  $("graf-pogodak").innerHTML = s + "</svg>" + (ima ? "" : '<p class="napomena">Za ovu mjeru treba ponovno izgraditi aplikaciju; prikazan je Recall@12.</p>');
+  vezi($("graf-pogodak"));
+}
+
+/* =============== ZA STRUČNJAKE =============== */
+function strucnjaci() { grafNdcg(); grafPovijest(); toplinska(); tablica(); }
+function grafNdcg() {
+  const d = D(), ms = [...d.modeli].sort((a, b) => b.ukupno["ndcg@12"] - a.ukupno["ndcg@12"]), pop = model("popularnost").ukupno["ndcg@12"];
+  const v = 28, L = 140, W = 560, sir = W - L - 70, maks = ms[0].ukupno["ndcg@12"] * 1.05, x = t => L + t / maks * sir;
+  let s = `<svg viewBox="0 0 ${W} ${ms.length * v + 30}" width="100%">`;
+  ms.forEach((m, i) => { const t = m.ukupno["ndcg@12"], y = i * v + 4, w = x(t) - L;
+    s += `<g class="meta" data-savjet="<b>${esc(ime(m))}</b><br>NDCG@12 ${fmt(t)}<br>Recall@12 ${fmt(m.ukupno["recall@12"])}"><rect x="0" y="${y - 2}" width="${W}" height="${v}" fill="transparent"/>
+      <text class="ime-m" x="${L - 10}" y="${y + v / 2}" text-anchor="end" dominant-baseline="middle">${esc(ime(m))}</text>
+      <path class="tr${i === 0 ? " naj" : ""}" d="M${L} ${y + 4} h${w - 4} a4 4 0 0 1 4 4 v${v - 16} a4 4 0 0 1 -4 4 h${-(w - 4)} z"/>
+      <text class="vr" x="${x(t) + 6}" y="${y + v / 2}" dominant-baseline="middle">${fmt(t)}</text></g>`; });
+  s += `<line x1="${x(pop)}" x2="${x(pop)}" y1="0" y2="${ms.length * v + 4}" stroke="#8d8a83" stroke-dasharray="4 3"/><text class="os" x="${x(pop)}" y="${ms.length * v + 20}" text-anchor="middle">popularnost</text></svg>`;
+  $("graf-ndcg").innerHTML = s; vezi($("graf-ndcg"));
+}
+function grafPovijest() {
+  const ms = D().modeli.filter(m => m.povijest);
+  if (!ms.length) { $("graf-povijest").innerHTML = '<p class="sitno">Nije dostupno.</p>'; return; }
+  const v = 28, L = 140, W = 560, sir = W - L - 30, maks = Math.max(...ms.flatMap(m => [m.povijest.bez, m.povijest.filtar])) * 1.08, x = t => L + t / maks * sir;
+  const korak = maks > 0.1 ? 0.05 : maks > 0.04 ? 0.01 : 0.005;
+  let s = `<svg viewBox="0 0 ${W} ${ms.length * v + 30}" width="100%">`;
+  for (let t = 0; t <= maks; t += korak) s += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${ms.length * v}" stroke="#ecebe5"/><text class="os" x="${x(t)}" y="${ms.length * v + 18}" text-anchor="middle">${fmt(t, korak < 0.01 ? 3 : 2)}</text>`;
+  ms.forEach((m, i) => { const y = i * v + v / 2, a = m.povijest.bez, b = m.povijest.filtar;
+    s += `<g data-savjet="<b>${esc(ime(m))}</b><br>bez povijesti ${fmt(a)}<br>s poviješću ${fmt(b)}"><rect x="0" y="${y - v / 2}" width="${W}" height="${v}" fill="transparent"/>
+      <text class="ime-m" x="${L - 10}" y="${y}" text-anchor="end" dominant-baseline="middle">${esc(ime(m))}</text>
+      <line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="#d3d0c8" stroke-width="2"/>
+      <circle cx="${x(a)}" cy="${y}" r="6" fill="var(--narancasta)" stroke="#fff" stroke-width="2"/><circle cx="${x(b)}" cy="${y}" r="6" fill="var(--plava)" stroke="#fff" stroke-width="2"/></g>`; });
+  $("graf-povijest").innerHTML = s + "</svg>"; vezi($("graf-povijest"));
+}
+const plava = t => { const a = [240, 246, 253], b = [26, 95, 174]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t))})`; };
+function toplinska() {
+  const d = D(), segs = Object.keys(SEG).filter(s => d.modeli.some(m => m.segmenti[s] != null));
+  let h = `<table class="toplinska"><thead><tr><th></th>${d.modeli.map(m => `<th>${esc(ime(m))}</th>`).join("")}</tr></thead><tbody>`;
+  for (const s of segs) { const v = d.modeli.map(m => m.segmenti[s]), mx = Math.max(...v.filter(x => x != null));
+    h += `<tr><td>${SEG[s]}</td>` + v.map((x, j) => { if (x == null) return `<td style="color:var(--tekst3)">–</td>`; const t = mx > 0 ? x / mx : 0;
+      return `<td style="background:${plava(t * .95)};color:${t > .55 ? "#fff" : "var(--tekst)"};${x === mx && mx > 0 ? "font-weight:700" : ""}" data-savjet="<b>${esc(ime(d.modeli[j]))}</b> · ${SEG[s]}<br>Recall@12 ${fmt(x)}">${fmt(x, x >= .0995 ? 3 : 4)}</td>`; }).join("") + "</tr>"; }
+  $("toplinska").innerHTML = h + "</tbody></table>"; vezi($("toplinska"));
+}
+function tablica() {
+  const d = D(), segs = Object.keys(SEG).filter(s => d.modeli.some(m => m.segmenti[s] != null)), imaP = d.modeli.some(m => m.povijest);
+  const st = [...["recall@12", "ndcg@12", "map@12", "recall@50", "ndcg@50"].map(k => ({g: "ukupno", n: k.replace("recall", "Recall").replace("ndcg", "NDCG").replace("map", "MAP"), v: m => m.ukupno[k]})),
+    ...(d.modeli.some(m => m.pogodak != null) ? [{g: "ukupno", n: "≥ 1 pogodak", v: m => m.pogodak}] : []),
+    ...(imaP ? [{g: "NDCG@12 po povijesti", n: "bez", v: m => m.povijest?.bez}, {g: "NDCG@12 po povijesti", n: "s poviješću", v: m => m.povijest?.filtar}] : []),
+    ...segs.map(s => ({g: "Recall@12 po segmentima", n: SEG[s], v: m => m.segmenti[s]}))];
+  const maks = st.map(c => { const v = d.modeli.map(m => c.v(m) ?? -1), mx = Math.max(...v); return v.filter(x => x === mx).length > 2 ? null : mx; });
+  const gr = []; st.forEach(c => { const z = gr[gr.length - 1]; z && z.g === c.g ? z.n++ : gr.push({g: c.g, n: 1}); });
+  $("ukupno").innerHTML = `<table class="rez"><thead><tr class="grupe"><th></th>${gr.map(g => `<th colspan="${g.n}">${g.g}</th>`).join("")}</tr>
+    <tr><th>Model</th>${st.map(c => `<th>${c.n}</th>`).join("")}</tr></thead><tbody>
+    ${d.modeli.map(m => `<tr><td>${esc(ime(m))}</td>${st.map((c, j) => { const v = c.v(m); return `<td class="${v != null && v === maks[j] ? "naj" : ""}">${fmt(v)}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+  $("napomena-rez").textContent = `Testnih kupaca: ${broj(d.modeli[0].ukupno.kupaca)}. „≥ 1 pogodak” je udio kupaca s barem jednim pogotkom u top-12.`;
+}
+
+/* =============== upravljanje =============== */
+function postaviSkup(s) {
+  skup = s;
+  document.querySelectorAll(".skup-izbor button").forEach(b => b.classList.toggle("aktivan", b.dataset.s === s));
+  kupciSkupine(); izborModela(); kupciFiltriraj(); rezultati(); strucnjaci();
+}
+function postaviPrikaz(p) {
+  prikaz = p;
+  document.querySelectorAll("#linkovi button").forEach(b => b.classList.toggle("aktivan", b.dataset.p === p));
+  document.querySelectorAll(".prikaz").forEach(el => el.classList.toggle("aktivan", el.id === "p-" + p));
+  if (p === "kako" && IMA_DEMO) requestAnimationFrame(() => kartaPostavi(K.nacin, false));
+  if (history.replaceState) history.replaceState(null, "", "#" + p + (["kupci", "rezultati", "strucnjaci"].includes(p) ? "/" + skup : "") + (prez() ? (["kupci", "rezultati", "strucnjaci"].includes(p) ? "" : "/") + "/prez" : ""));
+  scrollTo({top: 0});
+}
+document.querySelectorAll(".skup-izbor").forEach(el => {
+  el.innerHTML = Object.entries(PODACI).map(([s, d]) => `<button data-s="${s}">${esc(d.ime.replace(/ \(.*\)/, ""))}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { postaviSkup(b.dataset.s); postaviPrikaz(prikaz); });
+});
+document.querySelectorAll("#linkovi button").forEach(b => b.onclick = () => postaviPrikaz(b.dataset.p));
+document.querySelectorAll("[data-idi]").forEach(b => b.onclick = () => postaviPrikaz(b.dataset.idi));
+document.querySelectorAll("#rez-kupci button").forEach(b => b.onclick = () => { rezKupci = b.dataset.r;
+  document.querySelectorAll("#rez-kupci button").forEach(x => x.classList.toggle("aktivan", x === b)); rezultati(); });
+$("kupac").onchange = e => { S.indeks = +e.target.value; kupac(); };
+$("prethodni").onclick = () => { S.indeks = (S.indeks - 1 + S.kupci.length) % S.kupci.length; kupac(); };
+$("sljedeci").onclick = () => { S.indeks = (S.indeks + 1) % S.kupci.length; kupac(); };
+$("nasumicni").onclick = () => { S.indeks = Math.floor(Math.random() * S.kupci.length); kupac(); };
+$("prez").onclick = () => { document.body.classList.toggle("prez"); $("prez").classList.toggle("aktivan");
+  rezultati(); if (prikaz === "kako" && IMA_DEMO) kartaPostavi(K.nacin, false); };
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "p") $("prez").click();
+  else if (prikaz === "kupci" && k === "arrowleft") $("prethodni").click();
+  else if (prikaz === "kupci" && k === "arrowright") $("sljedeci").click();
+  else if (prikaz === "kupci" && k === "r") $("nasumicni").click();
+});
+
+if (IMA_DEMO) dekodiraj();
+mrezica(); pocetna(); kartaInit(); isprobajInit();
+postaviSkup(skup);
+// adresa: #prikaz/skup/prez (npr. #isprobaj//prez ili #kupci/hm/prez)
+(function () {
+  const [p, s, z] = location.hash.slice(1).split("/");
+  if (s && PODACI[s]) postaviSkup(s);
+  if (z === "prez") $("prez").click();
+  postaviPrikaz(["pocetna", "kako", "isprobaj", "kupci", "rezultati", "strucnjaci"].includes(p) ? p : "pocetna");
+})();
+</script>
+</body>
+</html>

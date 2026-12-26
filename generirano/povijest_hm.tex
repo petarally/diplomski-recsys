@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering\small
+\caption{NDCG@12 po dostupnosti povijesti kupca i pokrivenost kataloga, H\&M. Kupci bez povijesti nad filtriranim proizvodima kod kolaborativnih modela dobivaju popularnost zadnjih 30 dana; u zagradi je udio od 68\,984 testnih kupaca. Pokrivenost je broj različitih proizvoda (od 51\,375 kandidata) u svim top-12 listama.}
+\label{tab:povijest_hm}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Model & bez povijesti (18\,\%) & samo izvan filtra (0\,\%) & s poviješću u filtru (82\,\%) & pokrivenost \\
+\midrule
+Popularnost & 0{,}0142 & 0{,}0332 & 0{,}0140 & 12 \\
+Ponovljene kupnje & 0{,}0115 & 0{,}1142 & 0{,}0389 & 30\,863 \\
+PureSVD & 0{,}0115 & 0{,}0403 & 0{,}0324 & 2\,490 \\
+implicitni ALS & 0{,}0115 & 0{,}0403 & 0{,}0460 & 7\,224 \\
+EASE & 0{,}0115 & 0{,}0403 & 0{,}0286 & 17\,104 \\
+LightGCN & 0{,}0115 & 0{,}0403 & 0{,}0429 & 17\,814 \\
+Sadržajni model & 0{,}0115 & 0{,}0769 & 0{,}0298 & 36\,074 \\
+LightFM & 0{,}0062 & 0{,}0000 & 0{,}0386 & 26\,092 \\
+Two-tower & 0{,}0006 & 0{,}0000 & 0{,}0345 & 10\,781 \\
+\bottomrule
+\end{tabular}}
+\end{table}

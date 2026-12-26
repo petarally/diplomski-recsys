@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering\small
+\caption{Učinkovitost modela, H\&M: vrijeme učenja, latencija jednog upita (ms, p50 / p95; točno rangiranje svih kandidata na grafičkoj kartici i HNSW na procesoru), veličina modela i preklapanje HNSW liste s točnom top-12 listom}
+\label{tab:ucinkovitost_hm}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Model & učenje (s) & točno (ms) & HNSW (ms) & model (MB) & indeks (MB) & preklapanje \\
+\midrule
+Popularnost & 0 & 0{,}4 / 0{,}8 & -- & 1 & -- & -- \\
+PureSVD & 90 & 1{,}2 / 1{,}7 & 1{,}37 / 3{,}84 & 70 & 78 & 0{,}99 \\
+implicitni ALS & 130 & 2{,}6 / 3{,}8 & 2{,}80 / 5{,}75 & 35 & 44 & 1{,}00 \\
+EASE & 143 & 13{,}5 / 15{,}0 & -- & 4\,734 & -- & -- \\
+Sadržajni model & 1 & 1{,}7 / 1{,}8 & -- & 716 & -- & -- \\
+LightFM & 687 & 1{,}2 / 2{,}6 & 1{,}50 / 4{,}30 & 1\,020 & 64 & 0{,}73 \\
+Two-tower & 476 & 2{,}1 / 2{,}6 & 1{,}82 / 3{,}68 & 1\,102 & 64 & 1{,}00 \\
+LightGCN & 673 & 1{,}1 / 1{,}4 & 0{,}74 / 1{,}48 & 472 & 44 & 0{,}97 \\
+\bottomrule
+\end{tabular}}
+\end{table}

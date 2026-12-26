@@ -1,1 +1,56 @@
-\section{Poglavlje 2}
+\section{Sustavi preporučivanja u maloprodaji}
+\label{ch:problem}
+
+\subsection{Formulacija problema i notacija}
+
+Neka je $\U$ skup kupaca, $|\U|=m$, i $\I$ skup proizvoda, $|\I|=n$. Povijest interakcija je skup četvorki
+\[
+\D = \{(u,i,e,t)\},
+\]
+gdje je $u\in\U$, $i\in\I$, $e$ vrsta događaja i $t$ vrijeme. Iz $\D$ se za zadani trenutak $T$ gradi matrica interakcija $R\in\R^{m\times n}$ koristeći samo događaje s $t<T$. U najjednostavnijem, binarnom slučaju je $r_{ui}=1$ ako je kupac $u$ barem jednom kupio proizvod $i$, a $r_{ui}=0$ inače. S $\I_u=\{i : r_{ui}>0\}$ označava se povijest kupca, a s $\U_i=\{u : r_{ui}>0\}$ skup kupaca proizvoda.
+
+Zadatak \emph{top-$K$ preporučivanja} jest za svakog kupca vratiti uređenu listu od $K$ proizvoda
+\[
+\pi_u = \operatorname{top}_K \{\, s(u,i) : i\in\mathcal{C}_u \,\},
+\]
+gdje je $s$ funkcija relevantnosti, a $\mathcal{C}_u\subseteq\I$ skup kandidata. Cilj je da lista sadrži što više proizvoda koje će kupac kupiti nakon trenutka $T$, i to što bliže vrhu. U maloprodaji se ranije kupljeni proizvodi u pravilu ne isključuju iz kandidata.
+
+\begin{table}[ht]
+\centering
+\caption{Osnovne oznake}
+\begin{tabular}{ll}
+\toprule
+Oznaka & Značenje \\
+\midrule
+$m$, $n$ & broj kupaca i broj proizvoda \\
+$R\in\R^{m\times n}$ & matrica interakcija \\
+$r_u$ & $u$-ti redak matrice $R$ zapisan kao stupac \\
+$d$ & dimenzija embeddinga \\
+$z_u, z_i\in\R^d$ & embeddinzi kupca i proizvoda \\
+$s(u,i)$ & procijenjena relevantnost \\
+$K$ & duljina liste preporuka \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Implicitne povratne informacije i vrste interakcija}
+
+Eksplicitne povratne informacije, primjerice ocjene, izravno izražavaju mišljenje korisnika. U maloprodaji prevladavaju \emph{implicitne} informacije: pregledi, dodavanja u košaricu i kupnje~\cite{hu2008collaborative}. One imaju tri važna svojstva.
+
+\begin{itemize}
+\item \textbf{Nema pouzdanih negativnih primjera.} Izostanak kupnje ne znači da se proizvod kupcu ne sviđa; vjerojatnije je da za njega nije ni čuo.
+\item \textbf{Signal je šuman.} Kupnja može biti dar ili promašaj koji kupac kasnije vrati.
+\item \textbf{Vrijednost izražava pouzdanost, a ne ocjenu.} Deset kupnji istog artikla daje sigurniji dokaz interesa nego jedan pregled.
+\end{itemize}
+
+Vrste događaja čine lijevak: pregleda je mnogo više nego dodavanja u košaricu, a njih više nego kupnji. U skupu RetailRocket omjer je približno $2\,664\,312 : 69\,332 : 22\,457$. Jača vrsta događaja rjeđa je, ali informativnija, što motivira ponderiranje opisano u odjeljku~\ref{sec:jacina}.
+
+\subsection{Ponovljene kupnje i problem hladnog starta}
+
+\begin{definicija}
+Testna kupnja $(u,i)$ je \emph{ponovljena} ako je $i\in\I_u$ u skupu za učenje, a inače je \emph{nova}.
+\end{definicija}
+
+Potrošna roba i osnovni odjevni predmeti često se kupuju više puta. Zato jednostavan model koji kupcu nudi ono što je već kupio postiže visoke rezultate na ponovljenim kupnjama, ali po definiciji nijednu novu kupnju ne može pogoditi. Zbirna metrika stoga može prikriti bitne razlike među modelima.
+
+\emph{Hladni start} nastaje kad za kupca ili proizvod nema dovoljno interakcija. Kolaborativne metode embedding uče isključivo iz interakcija, pa za novi proizvod nemaju informaciju: odgovarajući stupac matrice $R$ jednak je nuli. Sezonske kolekcije u modnoj maloprodaji čine taj problem stalnim. Ublažava se sadržajnim značajkama: ako se $z_i$ dobiva kao $g(x_i)$, gdje su $x_i$ atributi, opis ili fotografija, embedding postoji i prije prve prodaje. Time se bavi poglavlje~\ref{ch:hibridni}.

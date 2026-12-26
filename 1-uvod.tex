@@ -1,1 +1,20 @@
 \section{Uvod}
+
+Trgovine s velikim asortimanom nude više proizvoda nego što ih ijedan kupac može pregledati. Sustav preporučivanja za svakog kupca iz tog skupa izdvaja mali broj proizvoda koji će ga vjerojatno zanimati. Kvaliteta te liste utječe na to što će kupac vidjeti, pa time i na to što će kupiti.
+
+Velik dio suvremenih sustava počiva na istoj ideji: kupcu $u$ i proizvodu $i$ pridruže se vektori $z_u, z_i \in \R^d$, a relevantnost se mjeri skalarnim umnoškom $s(u,i)=z_u\T z_i$. Pristupi se razlikuju po tome kako te vektore dobivaju. Matrična faktorizacija računa ih iz matrice interakcija~\cite{koren2009matrix}, grafovske neuronske mreže propagiraju ih po grafu kupaca i proizvoda~\cite{he2020lightgcn}, a two-tower modeli dobivaju ih kao izlaz dviju neuronskih mreža koje mogu primiti proizvoljne značajke~\cite{yi2019sampling}.
+
+Noviji i složeniji modeli nisu nužno bolji. Ferrari Dacrema i suradnici pokazali su da niz neuronskih metoda nije nadmašio dobro podešene jednostavne metode, a mnoge rezultate nije bilo moguće reproducirati~\cite{dacrema2019progress}. Zato su u ovom radu jaki osnovni modeli, ista podjela podataka i jednako pažljivo podešavanje hiperparametara uvjet smislene usporedbe.
+
+\subsection*{Istraživačka pitanja}
+
+\begin{enumerate}
+\item Kako se pristupi temeljeni na matrici interakcija, grafu, sadržaju i kombinaciji povijesti i značajki međusobno odnose prema točnosti preporuka u maloprodaji?
+\item Koliko metapodaci, tekst, slike i vremenske značajke pridonose two-tower modelu i koji se dio poboljšanja može pripisati podacima, a ne arhitekturi?
+\item Kako se modeli ponašaju na novim kupnjama i kod kupaca i proizvoda s malo interakcija?
+\item Kakav je odnos točnosti, latencije, memorijskih zahtjeva i troška osvježavanja?
+\end{enumerate}
+
+\subsection*{Struktura rada}
+
+U poglavlju~\ref{ch:problem} formalizira se problem i uvodi notacija. Poglavlje~\ref{ch:mf} obrađuje matričnu faktorizaciju i srodne linearne modele, poglavlje~\ref{ch:graf} grafovske pristupe, a poglavlje~\ref{ch:hibridni} hibridne modele i dodatne značajke. Poglavlje~\ref{ch:rt} bavi se preporučivanjem u stvarnom vremenu. Eksperimentalni postav opisan je u poglavlju~\ref{ch:postav}, rezultati u poglavlju~\ref{ch:rezultati}, a poglavlje~\ref{ch:zakljucak} donosi zaključak.

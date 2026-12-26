@@ -1,1 +1,107 @@
-\section{Poglavlje 3}
+\section{Matrična faktorizacija}
+\label{ch:mf}
+
+Matrična faktorizacija aproksimira matricu interakcija umnoškom $R\approx XY\T$, gdje su $X\in\R^{m\times d}$, $Y\in\R^{n\times d}$ i $d\ll\min(m,n)$. Redci matrica $X$ i $Y$ embeddinzi su kupaca i proizvoda~\cite{koren2009matrix}, a predviđena relevantnost para je skalarni umnožak odgovarajućih redaka (slika~\ref{fig:faktorizacija}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=4.2mm,y=4.2mm,font=\small]
+% R: 8 x 10, rijetka
+\foreach \r/\c in {0/1,0/6,1/3,1/4,2/0,2/8,3/2,3/5,3/9,4/1,4/7,5/4,6/0,6/6,7/3,7/9}
+  \fill[blue!35] (\c,-\r) rectangle ++(1,-1);
+\fill[orange!70] (6,-5) rectangle ++(1,-1);
+\draw[step=1,gray!40,very thin] (0,0) grid (10,-8);
+\draw[thick] (0,0) rectangle (10,-8);
+\draw[orange!80!black,thick] (0,-5) rectangle (10,-6);
+\draw[orange!80!black,thick] (6,0) rectangle (7,-8);
+\node[above] at (5,0) {$R$ \ ($m\times n$)};
+\node[left] at (0,-5.5) {$u$};
+\node[below] at (6.5,-8) {$i$};
+\node at (11.5,-4) {$\approx$};
+% X: 8 x 3
+\begin{scope}[shift={(13,0)}]
+\fill[blue!12] (0,0) rectangle (3,-8);
+\fill[orange!45] (0,-5) rectangle (3,-6);
+\draw[step=1,gray!40,very thin] (0,0) grid (3,-8);
+\draw[thick] (0,0) rectangle (3,-8);
+\node[above] at (1.5,0) {$X$ \ ($m\times d$)};
+\node[right] at (3,-5.5) {$z_u$};
+\end{scope}
+\node at (18,-4) {$\times$};
+% Y^T: 3 x 10
+\begin{scope}[shift={(19.5,-2.5)}]
+\fill[blue!12] (0,0) rectangle (10,-3);
+\fill[orange!45] (6,0) rectangle (7,-3);
+\draw[step=1,gray!40,very thin] (0,0) grid (10,-3);
+\draw[thick] (0,0) rectangle (10,-3);
+\node[above] at (5,0) {$Y\T$ \ ($d\times n$)};
+\node[below] at (6.5,-3) {$z_i$};
+\end{scope}
+\end{tikzpicture}
+\caption{Matrična faktorizacija. Plava polja su poznate interakcije, a ostala polja matrice $R$ nepoznata su ili jednaka nuli. Ocjena para $(u,i)$, označenog narančasto, jest skalarni umnožak retka $z_u$ matrice $X$ i stupca $z_i$ matrice $Y\T$, pa model daje ocjenu i parovima koji u $R$ nemaju interakciju.}
+\label{fig:faktorizacija}
+\end{figure}
+
+\subsection{Singularna dekompozicija i Eckart--Youngov teorem}
+
+Svaka se matrica može rastaviti na zbroj jednostavnih dijelova poredanih po važnosti. To je \emph{singularna dekompozicija} (SVD):
+\[
+R = U\Sigma V\T .
+\]
+Stupci matrica $U$ i $V$ opisuju skrivene obrasce kupaca i proizvoda, a dijagonalna matrica $\Sigma$ sadrži njihove težine (singularne vrijednosti), od najveće prema najmanjoj. Ako se zadrži samo $k$ najvećih, dobiva se matrica $R_k$.
+
+Eckart--Youngov teorem~\cite{eckart1936approximation} kaže da je $R_k$ najbolja aproksimacija ranga $k$: nijedna druga matrica tog ranga nema manju ukupnu kvadratnu pogrešku. Ograničenje za preporučivanje jest to što se pogreška mjeri na \emph{svim} elementima, pa se nepoznate interakcije tretiraju kao nule.
+
+\subsection{PureSVD}
+
+Cremonesi i suradnici predložili su da se nedostajuće vrijednosti popune nulama i izračuna SVD s $k$ komponenti~\cite{cremonesi2010performance}. Embedding proizvoda $z_i$ tada je $i$-ti redak matrice $V_k$, a embedding kupca
+\[
+z_u = V_k\T r_u ,
+\]
+to jest zbroj embeddinga proizvoda koje je kupio. Zato se za novu ili promijenjenu povijest $z_u$ računa bez ponovnog učenja.
+
+\subsection{Implicitni ALS}
+
+Hu, Koren i Volinsky~\cite{hu2008collaborative} razdvajaju dvije veličine. \emph{Preferencija} $p_{ui}$ jednaka je 1 ako je kupac kupio proizvod, a 0 inače. \emph{Pouzdanost} $c_{ui}=1+\alpha r_{ui}$ kaže koliko tom podatku vjerujemo. Traže se vektori koji minimiziraju
+\begin{equation}
+\sum_{u,i} c_{ui}\left(p_{ui}-z_u\T z_i\right)^2 + \lambda\Big(\sum_u\norm{z_u}^2+\sum_i\norm{z_i}^2\Big),
+\label{eq:ials}
+\end{equation}
+gdje drugi član (regularizacija) sprječava prevelike vrijednosti.
+
+Istodobna optimizacija svih vektora teška je, ali ako se vektori proizvoda drže fiksnima, za svakog kupca ostaje obična ponderirana linearna regresija s izravnim rješenjem. Isto vrijedi obratno. Algoritam zato naizmjence računa jedne pa druge (algoritam~\ref{alg:als}).
+
+\begin{algorithm}[ht]
+\caption{Implicitni ALS}
+\label{alg:als}
+\begin{algorithmic}[1]
+\State slučajno postavi vektore proizvoda $z_i$
+\Repeat
+  \State uz fiksne $z_i$ izračunaj najbolji $z_u$ za svakog kupca
+  \State uz fiksne $z_u$ izračunaj najbolji $z_i$ za svaki proizvod
+\Until{dosegnut je zadani broj iteracija}
+\end{algorithmic}
+\end{algorithm}
+
+Pogreška se ni u jednom koraku ne povećava. Izračun je učinkovit jer se posebno moraju obraditi samo kupljeni proizvodi~\cite{hu2008collaborative}, a kupci se mogu računati paralelno.
+
+\subsection{BPR i EASE}
+
+\subsubsection{Bayesovsko personalizirano rangiranje}
+
+BPR~\cite{rendle2009bpr} ne pogađa vrijednosti matrice, nego uči poredak: kupljeni proizvod $i$ treba dobiti veću ocjenu od nekupljenog proizvoda $j$. Za takve trojke $(u,i,j)$ maksimizira se
+\begin{equation}
+\sum_{(u,i,j)} \ln\sigma\big(s(u,i)-s(u,j)\big) - \lambda\norm{\Theta}^2 ,
+\label{eq:bpr}
+\end{equation}
+gdje logistička funkcija $\sigma$ razliku ocjena pretvara u broj između 0 i 1, a $\Theta$ su parametri modela.
+
+\subsubsection{EASE}
+
+EASE~\cite{steck2019ease} uči matricu $B$ koja za svaki par proizvoda kaže koliko kupnja jednoga upućuje na drugi. Traži se $B$ takav da umnožak $RB$ što bolje rekonstruira $R$:
+\[
+\min_B \norm{R-RB}^2+\lambda\norm{B}^2, \qquad \text{uz } B_{ii}=0 .
+\]
+Uvjet $B_{ii}=0$ sprječava trivijalno rješenje u kojem svaki proizvod objašnjava sam sebe. Rješenje se dobiva izravno, jednim invertiranjem matrice dimenzije $n\times n$~\cite{steck2019ease}, bez iterativnog učenja.
+
+Model ima samo jedan hiperparametar, ali memorija raste s kvadratom broja proizvoda. Za $105\,542$ artikla iz skupa H\&M gusta matrica zauzima oko $89$~GB, pa se EASE primjenjuje samo na najčešće artikle.

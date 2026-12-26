@@ -1,0 +1,41 @@
+\section{Programski kod i reproduciranje eksperimenata}
+
+Kod, rezultati i izvorni tekst rada nalaze se u repozitoriju \url{https://github.com/petarally/diplomski-recsys}.
+
+\subsection*{Organizacija koda}
+\begin{verbatim}
+skripte/obrada_skupova.py     ucitavanje, ciscenje i statistike skupova
+skripte/preporuke/podaci.py   kodiranje, kronoloska podjela, tezine, znacajke
+skripte/preporuke/metrike.py  rangiranje, metrike, segmenti, bootstrap
+skripte/preporuke/modeli.py   svi modeli
+skripte/embeddinzi.py         tekstualni i slikovni vektori proizvoda
+skripte/eksperiment.py        pretrazivanje hiperparametara i test
+skripte/tablice_rezultata.py  tablice poglavlja 8
+skripte/ucinkovitost.py       latencija, velicina modela, HNSW
+skripte/aplikacija.py         interaktivni prikaz preporuka
+\end{verbatim}
+
+\subsection*{Podaci}
+Skupovi se preuzimaju u mapu \texttt{podaci/}:
+\begin{itemize}
+\item Amazon Reviews 2023, kategorija Video Games~\cite{hou2024bridging}: \texttt{Video\_Games.csv} i \texttt{meta\_Video\_Games.jsonl};
+\item H\&M~\cite{hmdataset}: \texttt{transactions\_train.csv}, \texttt{articles.csv}, \texttt{customers.csv} i fotografije;
+\item RetailRocket~\cite{retailrocket}: \texttt{events.csv}.
+\end{itemize}
+
+\subsection*{Naredbe}
+Sve se naredbe pokreću iz korijena projekta, u okruženju opisanom u poglavlju~\ref{ch:postav}:
+\begin{verbatim}
+python skripte/obrada_skupova.py
+python skripte/embeddinzi.py --skup amazon --vrsta tekst
+python skripte/embeddinzi.py --skup hm --vrsta tekst
+python skripte/embeddinzi.py --skup hm --vrsta slika
+python skripte/eksperiment.py --skup <skup> --pokusaji 20
+python skripte/eksperiment.py --skup hm --pokusaji 10 \
+    --modeli twotower_A0 twotower_A1 twotower_A2 twotower_A3 twotower_A4
+python skripte/tablice_rezultata.py --skup <skup>
+python skripte/ucinkovitost.py --skup <skup>
+\end{verbatim}
+Oznaka \texttt{<skup>} je \texttt{hm}, \texttt{amazon} ili \texttt{retailrocket}. Za svaki model \texttt{eksperiment.py} sprema sve pokušaje pretraživanja, najbolje hiperparametre, rezultate na testu i vrijeme učenja u \texttt{rezultati/<skup>/<model>.json}. Preporuke i metrike po kupcu sprema u odgovarajuću datoteku \texttt{.npz}. Iz njih se dobivaju tablice i bootstrap intervali.
+
+Granice podjele određene su krajem svakog skupa i duljinom razdoblja iz poglavlja~\ref{ch:postav}. Sjeme generatora slučajnih brojeva je 0 za pretraživanje i za učenje modela.

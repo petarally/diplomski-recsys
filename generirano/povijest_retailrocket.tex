@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering\small
+\caption{NDCG@12 po dostupnosti povijesti kupca i pokrivenost kataloga, RetailRocket. Kupci bez povijesti nad filtriranim proizvodima kod kolaborativnih modela dobivaju popularnost zadnjih 30 dana; u zagradi je udio od 1\,722 testnih kupaca. Pokrivenost je broj različitih proizvoda (od 230\,964 kandidata) u svim top-12 listama.}
+\label{tab:povijest_retailrocket}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Model & bez povijesti (80\,\%) & samo izvan filtra (2\,\%) & s poviješću u filtru (17\,\%) & pokrivenost \\
+\midrule
+Popularnost & 0{,}0116 & 0{,}0000 & 0{,}0119 & 12 \\
+Ponovljene kupnje & 0{,}0116 & 0{,}1667 & 0{,}2560 & 1\,419 \\
+PureSVD & 0{,}0116 & 0{,}0000 & 0{,}0968 & 1\,674 \\
+implicitni ALS & 0{,}0116 & 0{,}0000 & 0{,}1973 & 2\,425 \\
+EASE & 0{,}0116 & 0{,}0000 & 0{,}0945 & 2\,743 \\
+LightGCN & 0{,}0116 & 0{,}0000 & 0{,}2367 & 2\,061 \\
+LightFM & 0{,}0116 & 0{,}0000 & 0{,}2414 & 2\,660 \\
+Two-tower & 0{,}0116 & 0{,}0000 & 0{,}0861 & 1\,656 \\
+\bottomrule
+\end{tabular}}
+\end{table}

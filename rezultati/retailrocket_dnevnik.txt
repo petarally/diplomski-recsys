@@ -1,0 +1,144 @@
+﻿== retailrocket / popularnost
+  popularnost {'dana': 30} NDCG@12=0.01587 (0.2 s)
+  popularnost {'dana': 14} NDCG@12=0.01561 (0.0 s)
+  popularnost {'dana': 7} NDCG@12=0.01447 (0.0 s)
+popularnost: najbolji {'dana': 30}, test NDCG@12=0.01135
+== retailrocket / ponovljene
+  ponovljene {'h': None} NDCG@12=0.04318 (0.0 s)
+  ponovljene {'h': 90} NDCG@12=0.04322 (0.2 s)
+  ponovljene {'h': 30} NDCG@12=0.04366 (0.2 s)
+  ponovljene {'h': 7} NDCG@12=0.04353 (0.2 s)
+ponovljene: najbolji {'h': 30}, test NDCG@12=0.05751
+== retailrocket / puresvd
+  puresvd {'d': 512, 'h': 90} NDCG@12=0.02298 (18.7 s)
+  puresvd {'d': 128, 'h': 30} NDCG@12=0.02006 (4.9 s)
+  puresvd {'d': 64, 'h': 7} NDCG@12=0.01815 (1.8 s)
+  puresvd {'d': 32, 'h': 7} NDCG@12=0.01753 (0.9 s)
+  puresvd {'d': 32, 'h': None} NDCG@12=0.01720 (0.9 s)
+  puresvd {'d': 256, 'h': None} NDCG@12=0.02114 (7.6 s)
+  puresvd {'d': 128, 'h': 90} NDCG@12=0.01956 (4.6 s)
+  puresvd {'d': 256, 'h': 90} NDCG@12=0.02081 (10.0 s)
+  puresvd {'d': 128, 'h': None} NDCG@12=0.01851 (4.8 s)
+  puresvd {'d': 64, 'h': None} NDCG@12=0.01790 (1.9 s)
+  puresvd {'d': 256, 'h': 7} NDCG@12=0.02229 (7.1 s)
+  puresvd {'d': 128, 'h': 7} NDCG@12=0.01963 (4.0 s)
+  puresvd {'d': 512, 'h': 7} NDCG@12=0.02392 (13.4 s)
+  puresvd {'d': 32, 'h': 90} NDCG@12=0.01727 (0.9 s)
+  puresvd {'d': 32, 'h': 30} NDCG@12=0.01756 (0.9 s)
+  puresvd {'d': 64, 'h': 90} NDCG@12=0.01849 (1.8 s)
+  puresvd {'d': 256, 'h': 30} NDCG@12=0.02194 (6.3 s)
+  puresvd {'d': 512, 'h': None} NDCG@12=0.02144 (13.0 s)
+  puresvd {'d': 64, 'h': 30} NDCG@12=0.01831 (1.8 s)
+  puresvd {'d': 512, 'h': 30} NDCG@12=0.02582 (15.9 s)
+puresvd: najbolji {'d': 512, 'h': 30}, test NDCG@12=0.02599
+== retailrocket / als
+  als {'d': 256, 'alfa': 3.4639644598918022, 'lam': 0.001458458566595887, 'h': 90} NDCG@12=0.02933 (23.6 s)
+  als {'d': 32, 'alfa': 42.31949517477535, 'lam': 4.4773630318442335, 'h': 7} NDCG@12=0.02765 (2.0 s)
+  als {'d': 128, 'alfa': 28.773528450070835, 'lam': 0.1494513924888155, 'h': 90} NDCG@12=0.02928 (5683.5 s)
+  als {'d': 128, 'alfa': 42.82596011997102, 'lam': 0.0010255432976732015, 'h': None} NDCG@12=0.02870 (9.5 s)
+  als {'d': 64, 'alfa': 1.167269534333911, 'lam': 0.8291283895033416, 'h': None} NDCG@12=0.02198 (3.8 s)
+  als {'d': 256, 'alfa': 53.25468800563895, 'lam': 0.14650244778091637, 'h': 7} NDCG@12=0.03571 (24.9 s)
+  als {'d': 32, 'alfa': 7.004456498012455, 'lam': 0.0012980119315177804, 'h': 30} NDCG@12=0.02418 (3.0 s)
+  als {'d': 32, 'alfa': 21.94061664763007, 'lam': 0.3879341802770625, 'h': 7} NDCG@12=0.02583 (3.0 s)
+  als {'d': 64, 'alfa': 5.852684435879782, 'lam': 9.74629928019897, 'h': 90} NDCG@12=0.02515 (4.0 s)
+  als {'d': 256, 'alfa': 23.50087156121379, 'lam': 0.39979476683998766, 'h': None} NDCG@12=0.03142 (26.0 s)
+  als {'d': 256, 'alfa': 5.995740775500545, 'lam': 0.003470451824669472, 'h': 90} NDCG@12=0.03072 (26.3 s)
+  als {'d': 128, 'alfa': 11.238507634792622, 'lam': 0.01741676540832516, 'h': 90} NDCG@12=0.02848 (8.2 s)
+  als {'d': 64, 'alfa': 60.11400577322559, 'lam': 5.447209314859794, 'h': 30} NDCG@12=0.02791 (4.0 s)
+  als {'d': 128, 'alfa': 13.901435898886449, 'lam': 0.01938552487550625, 'h': 30} NDCG@12=0.03103 (8.3 s)
+  als {'d': 128, 'alfa': 4.740481444962124, 'lam': 0.036853267721421015, 'h': 90} NDCG@12=0.02816 (8.2 s)
+  als {'d': 64, 'alfa': 2.846526210270597, 'lam': 0.31099154272476176, 'h': None} NDCG@12=0.02395 (4.1 s)
+  als {'d': 32, 'alfa': 46.26880631380497, 'lam': 1.407321199972626, 'h': 7} NDCG@12=0.02811 (3.0 s)
+  als {'d': 64, 'alfa': 56.61981703471363, 'lam': 0.0017150316503695498, 'h': 7} NDCG@12=0.03064 (4.2 s)
+  als {'d': 128, 'alfa': 1.9978318559628796, 'lam': 0.06329326021217657, 'h': 30} NDCG@12=0.02809 (8.3 s)
+  als {'d': 256, 'alfa': 2.892573598871277, 'lam': 0.0016146753089889116, 'h': None} NDCG@12=0.02826 (26.9 s)
+als: najbolji {'d': 256, 'alfa': 53.25468800563895, 'lam': 0.14650244778091637, 'h': 7}, test NDCG@12=0.04331
+== retailrocket / ease
+  ease {'lam': 814.4886973076107, 'h': 90} NDCG@12=0.02352 (543.4 s)
+  ease {'lam': 13.271517125308806, 'h': 30} NDCG@12=0.02674 (514.6 s)
+  ease {'lam': 11.20941392828579, 'h': 7} NDCG@12=0.02533 (506.6 s)
+  ease {'lam': 5473.52028378864, 'h': None} NDCG@12=0.02147 (642.5 s)
+  ease {'lam': 660.5524798050313, 'h': None} NDCG@12=0.02284 (510.0 s)
+  ease {'lam': 427.4398161693906, 'h': 90} NDCG@12=0.02405 (451.2 s)
+  ease {'lam': 6385.828802382964, 'h': 30} NDCG@12=0.02057 (443.4 s)
+  ease {'lam': 10.19096946938244, 'h': None} NDCG@12=0.02653 (442.6 s)
+  ease {'lam': 3734.331170867701, 'h': 90} NDCG@12=0.02185 (450.8 s)
+  ease {'lam': 1545.134676685524, 'h': 7} NDCG@12=0.02117 (446.4 s)
+  ease {'lam': 33.64858933419803, 'h': 7} NDCG@12=0.02457 (11703.7 s)
+  ease {'lam': 421.0984673528852, 'h': None} NDCG@12=0.02323 (439.5 s)
+  ease {'lam': 79.27489429502099, 'h': 30} NDCG@12=0.02597 (445.0 s)
+  ease {'lam': 12.160712284471824, 'h': 30} NDCG@12=0.02707 (444.0 s)
+  ease {'lam': 23.59662167270631, 'h': 7} NDCG@12=0.02483 (448.7 s)
+  ease {'lam': 874.1149231878381, 'h': 90} NDCG@12=0.02335 (450.0 s)
+  ease {'lam': 701.7062333532994, 'h': None} NDCG@12=0.02278 (447.1 s)
+  ease {'lam': 9809.114575979524, 'h': 30} NDCG@12=0.02033 (457.5 s)
+  ease {'lam': 8760.038529257079, 'h': 30} NDCG@12=0.02039 (458.9 s)
+  ease {'lam': 894.0829824479027, 'h': 90} NDCG@12=0.02335 (458.2 s)
+ease: najbolji {'lam': 12.160712284471824, 'h': 30}, test NDCG@12=0.02559
+== retailrocket / lightgcn
+python.exe : C:\Users\HP\Downloads\diplomski\diplomski\skripte\preporuke\modeli.py:225: UserWarning: Sparse invariant c
+hecks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violate
+s the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.
+sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\
+pytorch\aten\src\ATen\Context.cpp:855.)
+At line:1 char:360
++ ... diplomski"; & "C:\Users\HP\miniconda3\envs\diplomski\python.exe" skri ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\HP\Dow...ntext.cpp:855.):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  X = X.tocoo()
+C:\Users\HP\Downloads\diplomski\diplomski\skripte\preporuke\modeli.py:226: UserWarning: Sparse CSR tensor support is in
+ beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://githu
+b.com/pytorch/pytorch/issues. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\SparseCsrT
+ensorImpl.cpp:51.)
+  n_u, n_i = X.shape
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.0003463964459891804, 'lam': 1.3271517125308804e-06, 'h': 7} NDCG@12=0.02771 (80.4 s)
+  lightgcn {'d': 64, 'slojevi': 0, 'lr': 0.006691310059954054, 'lam': 6.605524798050309e-05, 'h': None} NDCG@12=0.03717 (8.6 s)
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.0012225031390095309, 'lam': 0.0006385828802382954, 'h': 30} NDCG@12=0.02882 (79.9 s)
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.005185713905447035, 'lam': 1.2611209081195616e-06, 'h': 7} NDCG@12=0.03406 (79.3 s)
+  lightgcn {'d': 256, 'slojevi': 3, 'lr': 0.00022454905991317253, 'lam': 0.0003886303977238023, 'h': 7} NDCG@12=0.02533 (79.6 s)
+  lightgcn {'d': 128, 'slojevi': 0, 'lr': 0.0007004456498012461, 'lam': 1.2160712284471833e-06, 'h': 30} NDCG@12=0.04136 (14.6 s)
+  lightgcn {'d': 64, 'slojevi': 0, 'lr': 0.002194061664763009, 'lam': 8.741149231878384e-05, 'h': 30} NDCG@12=0.04002 (9.3 s)
+  lightgcn {'d': 128, 'slojevi': 3, 'lr': 0.009872334718899561, 'lam': 0.0008760038529257073, 'h': 30} NDCG@12=0.03122 (45.5 s)
+  lightgcn {'d': 128, 'slojevi': 3, 'lr': 0.001999486851269564, 'lam': 0.00011623587566145861, 'h': 90} NDCG@12=0.02699 (45.6 s)
+  lightgcn {'d': 128, 'slojevi': 4, 'lr': 0.0027731711941435325, 'lam': 3.767584204208895e-05, 'h': 7} NDCG@12=0.02938 (56.3 s)
+  lightgcn {'d': 128, 'slojevi': 1, 'lr': 0.0009368514162695851, 'lam': 0.000466083257958859, 'h': 7} NDCG@12=0.03616 (25.3 s)
+  lightgcn {'d': 256, 'slojevi': 2, 'lr': 0.0013901435898886455, 'lam': 9.23864274086601e-06, 'h': 30} NDCG@12=0.03434 (62.1 s)
+  lightgcn {'d': 256, 'slojevi': 2, 'lr': 0.0004740481444962128, 'lam': 1.4957430776342592e-05, 'h': 30} NDCG@12=0.03196 (62.6 s)
+  lightgcn {'d': 256, 'slojevi': 1, 'lr': 0.0017634952302877421, 'lam': 1.7866769341908822e-06, 'h': 7} NDCG@12=0.03948 (44.9 s)
+  lightgcn {'d': 128, 'slojevi': 4, 'lr': 0.0037514279947409705, 'lam': 5.225265100290892e-06, 'h': None} NDCG@12=0.02734 (54.2 s)
+  lightgcn {'d': 256, 'slojevi': 0, 'lr': 0.0004701474891667912, 'lam': 2.8238290434184978e-06, 'h': 7} NDCG@12=0.04089 (27.4 s)
+  lightgcn {'d': 256, 'slojevi': 2, 'lr': 0.003914249822693206, 'lam': 4.919564137951563e-06, 'h': None} NDCG@12=0.03574 (60.1 s)
+  lightgcn {'d': 64, 'slojevi': 2, 'lr': 0.0002494744587200349, 'lam': 1.87179868078985e-06, 'h': 30} NDCG@12=0.02307 (22.0 s)
+  lightgcn {'d': 128, 'slojevi': 2, 'lr': 0.000395723886409229, 'lam': 0.00010374917068196315, 'h': None} NDCG@12=0.02587 (34.3 s)
+  lightgcn {'d': 64, 'slojevi': 3, 'lr': 0.0005373043250973063, 'lam': 2.072458480638213e-06, 'h': None} NDCG@12=0.02015 (29.0 s)
+lightgcn: najbolji {'d': 128, 'slojevi': 0, 'lr': 0.0007004456498012461, 'lam': 1.2160712284471833e-06, 'h': 30}, test NDCG@12=0.05011
+= =   r e t a i l r o c k e t   /   p o p u l a r n o s t :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   p o n o v l j e n e :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   p u r e s v d :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   a l s :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   e a s e :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   l i g h t g c n :   v e c   g o t o v ,   p r e s k a c e m  
+ p y t h o n . e x e   :   T r a c e b a c k   ( m o s t   r e c e n t   c a l l   l a s t ) :  
+ A t   C : \ U s e r s \ H P \ d o w n l o a d s \ d i p l o m s k i \ d i p l o m s k i \ s k r i p t e \ n a s t a v i . p s 1 : 2 1   c h a r : 5  
+ +           &   $ p y   - W   i g n o r e   s k r i p t e / e k s p e r i m e n t . p y   - - s k u p   $ s k u p   - - m o d e l i   $ m o d   . . .  
+ +           ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  
+         +   C a t e g o r y I n f o                     :   N o t S p e c i f i e d :   ( T r a c e b a c k   ( m o s t   r e c e n t   c a l l   l a s t ) : : S t r i n g )   [ ] ,   R e m o t e E x c e p t i o n  
+         +   F u l l y Q u a l i f i e d E r r o r I d   :   N a t i v e C o m m a n d E r r o r  
+    
+     F i l e   " C : \ U s e r s \ H P \ d o w n l o a d s \ d i p l o m s k i \ d i p l o m s k i \ s k r i p t e \ e k s p e r i m e n t . p y " ,   l i n e   1 7 ,   i n   < m o d u l e >  
+         i m p o r t   t o r c h  
+     F i l e   " C : \ U s e r s \ H P \ m i n i c o n d a 3 \ e n v s \ d i p l o m s k i \ L i b \ s i t e - p a c k a g e s \ t o r c h \ _ _ i n i t _ _ . p y " ,   l i n e   3 0 9 ,   i n   < m o d u l e >  
+         _ l o a d _ d l l _ l i b r a r i e s ( )  
+     F i l e   " C : \ U s e r s \ H P \ m i n i c o n d a 3 \ e n v s \ d i p l o m s k i \ L i b \ s i t e - p a c k a g e s \ t o r c h \ _ _ i n i t _ _ . p y " ,   l i n e   2 9 2 ,   i n   _ l o a d _ d l l _ l i b r a r i e s  
+         r a i s e   e r r  
+ O S E r r o r :   [ W i n E r r o r   4 5 5 1 ]   A n   A p p l i c a t i o n   C o n t r o l   p o l i c y   h a s   b l o c k e d   t h i s   f i l e .   E r r o r   l o a d i n g   " C : \ U s e r s \ H P \ m i n i c o n d a 3 \ e n v  
+ s \ d i p l o m s k i \ L i b \ s i t e - p a c k a g e s \ t o r c h \ l i b \ s h m . d l l "   o r   o n e   o f   i t s   d e p e n d e n c i e s .  
+ = =   r e t a i l r o c k e t   /   p o p u l a r n o s t :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   p o n o v l j e n e :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   p u r e s v d :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   a l s :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   e a s e :   v e c   g o t o v ,   p r e s k a c e m  
+ = =   r e t a i l r o c k e t   /   l i g h t g c n :   v e c   g o t o v ,   p r e s k a c e m  
+ 

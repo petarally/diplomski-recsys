@@ -1,0 +1,92 @@
+﻿obradjujem hm ...
+{
+  "test_dana": 7,
+  "filtar_dogadaji": 30521171,
+  "filtar_kupci": 921770,
+  "filtar_proizvodi": 90891,
+  "ucitano": 31788324,
+  "dogadaji": 31788324,
+  "kupci": 1362281,
+  "proizvodi": 104547,
+  "parovi": 27306439,
+  "gustoca_posto": 0.019172855246088315,
+  "od": "2018-09-20",
+  "do": "2020-09-22",
+  "medijan_po_kupcu": 9.0,
+  "medijan_po_proizvodu": 65.0,
+  "kupci_ispod_praga_posto": 32.05821706388036,
+  "vrste": {
+    "kupnja": 31788324
+  },
+  "test_parovi": 213728,
+  "test_kupci": 68984,
+  "test_ponovljeni_posto": 3.9475407995208864,
+  "test_kupci_malo_posto": 14.071378870462716,
+  "test_proizvodi_novi_posto": 3.70843989769821,
+  "metapodaci": {
+    "opis": 99.60584411892896,
+    "kategorija": 100.0,
+    "dob kupca": 98.84393358503768
+  }
+}
+obradjujem amazon ...
+{
+  "test_dana": 365,
+  "filtar_dogadaji": 755507,
+  "filtar_kupci": 87747,
+  "filtar_proizvodi": 22867,
+  "ucitano": 4555500,
+  "dogadaji": 4555500,
+  "kupci": 2766656,
+  "proizvodi": 137249,
+  "parovi": 4555500,
+  "gustoca_posto": 0.0011996973480987133,
+  "od": "1998-11-17",
+  "do": "2023-09-12",
+  "medijan_po_kupcu": 1.0,
+  "medijan_po_proizvodu": 4.0,
+  "kupci_ispod_praga_posto": 95.8864058271068,
+  "vrste": {
+    "recenzija": 4555500
+  },
+  "test_parovi": 301481,
+  "test_kupci": 230188,
+  "test_ponovljeni_posto": 0.0,
+  "test_kupci_malo_posto": 96.35862859923193,
+  "test_proizvodi_novi_posto": 29.272796553038077,
+  "metapodaci": {
+    "naslov": 99.99344353058594,
+    "opis": 62.31487080112771,
+    "cijena": 45.172617269740435,
+    "slika": 99.896553482578
+  }
+}
+obradjujem retailrocket ...
+{
+  "test_dana": 7,
+  "filtar_dogadaji": 747560,
+  "filtar_kupci": 63111,
+  "filtar_proizvodi": 35009,
+  "ucitano": 2756101,
+  "dogadaji": 2755641,
+  "kupci": 1407580,
+  "proizvodi": 235061,
+  "parovi": 2145179,
+  "gustoca_posto": 0.0006483505297320101,
+  "od": "2015-05-03",
+  "do": "2015-09-18",
+  "medijan_po_kupcu": 1.0,
+  "medijan_po_proizvodu": 3.0,
+  "kupci_ispod_praga_posto": 94.20352662015658,
+  "vrste": {
+    "view": 2664218,
+    "addtocart": 68966,
+    "transaction": 22457
+  },
+  "test_parovi": 93477,
+  "test_kupci": 67930,
+  "test_ponovljeni_posto": 3.10450699102453,
+  "test_kupci_malo_posto": 96.96893861327838,
+  "test_proizvodi_novi_posto": 9.199919161071564,
+  "metapodaci": {}
+}

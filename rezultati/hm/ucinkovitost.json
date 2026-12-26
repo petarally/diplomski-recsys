@@ -1,0 +1,83 @@
+{
+  "popularnost": {
+    "model": "Popularnost",
+    "vrijeme_ucenja_s": 0.25885679999919375,
+    "latencija_p50_ms": 0.40639999861014076,
+    "latencija_p95_ms": 0.8438100008788747,
+    "velicina_mb": 0.7976303100585938
+  },
+  "puresvd": {
+    "model": "PureSVD",
+    "vrijeme_ucenja_s": 90.25049999999828,
+    "latencija_p50_ms": 1.1752999998861924,
+    "latencija_p95_ms": 1.7032750007274438,
+    "velicina_mb": 69.86520385742188,
+    "hnsw_izgradnja_s": 5.125217500000872,
+    "hnsw_p50_ms": 1.374849998683203,
+    "hnsw_p95_ms": 3.8434199997936953,
+    "hnsw_preklapanje_top12": 0.9863333333333333,
+    "hnsw_velicina_mb": 77.94447135925293
+  },
+  "als": {
+    "model": "implicitni ALS",
+    "vrijeme_ucenja_s": 129.66896910000287,
+    "latencija_p50_ms": 2.5835000014922116,
+    "latencija_p95_ms": 3.803179999704298,
+    "velicina_mb": 35.465789794921875,
+    "hnsw_izgradnja_s": 3.313425399999687,
+    "hnsw_p50_ms": 2.7970999999524793,
+    "hnsw_p95_ms": 5.747450000671961,
+    "hnsw_preklapanje_top12": 0.9990833333333332,
+    "hnsw_velicina_mb": 43.54505729675293
+  },
+  "ease": {
+    "model": "EASE",
+    "vrijeme_ucenja_s": 143.36664380000002,
+    "latencija_p50_ms": 13.541500000428641,
+    "latencija_p95_ms": 14.965105001829215,
+    "velicina_mb": 4734.345127105713
+  },
+  "sadrzajni": {
+    "model": "Sadr\u017eajni model",
+    "vrijeme_ucenja_s": 0.7313570000005711,
+    "latencija_p50_ms": 1.6528000014659483,
+    "latencija_p95_ms": 1.8474000004061961,
+    "velicina_mb": 715.5740919113159
+  },
+  "lightfm": {
+    "model": "LightFM",
+    "vrijeme_ucenja_s": 687.256296399999,
+    "latencija_p50_ms": 1.1771999998018146,
+    "latencija_p95_ms": 2.623289998336986,
+    "velicina_mb": 1020.0905561447144,
+    "hnsw_izgradnja_s": 3.3789063000003807,
+    "hnsw_p50_ms": 1.5002499985712348,
+    "hnsw_p95_ms": 4.297955002584783,
+    "hnsw_preklapanje_top12": 0.7283333333333334,
+    "hnsw_velicina_mb": 63.704545974731445
+  },
+  "twotower": {
+    "model": "Two-tower",
+    "vrijeme_ucenja_s": 475.7093232999978,
+    "latencija_p50_ms": 2.1212499996181577,
+    "latencija_p95_ms": 2.5526549996357057,
+    "velicina_mb": 1101.7819089889526,
+    "hnsw_izgradnja_s": 2.7204416999993555,
+    "hnsw_p50_ms": 1.8203500003437512,
+    "hnsw_p95_ms": 3.683820001060665,
+    "hnsw_preklapanje_top12": 0.9991666666666666,
+    "hnsw_velicina_mb": 63.50856590270996
+  },
+  "lightgcn": {
+    "model": "LightGCN",
+    "vrijeme_ucenja_s": 673.2077617000032,
+    "latencija_p50_ms": 1.135200000135228,
+    "latencija_p95_ms": 1.4200299992808139,
+    "velicina_mb": 472.2782897949219,
+    "hnsw_izgradnja_s": 2.384267200002796,
+    "hnsw_p50_ms": 0.7432999991578981,
+    "hnsw_p95_ms": 1.4797850024478973,
+    "hnsw_preklapanje_top12": 0.966,
+    "hnsw_velicina_mb": 43.54505729675293
+  }
+}
