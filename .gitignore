@@ -27,3 +27,6 @@ __pycache__/
 *.lot
 *.synctex.gz
 _minted*/
+
+# radne bilješke (samo lokalno)
+BILJESKE.md
