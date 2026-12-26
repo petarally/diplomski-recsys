@@ -53,6 +53,6 @@ latexmk -pdf main.tex
 
 ## Aplikacija
 
-`aplikacija/index.html` prikazuje rezultate za širu publiku: kako modeli rade (karta proizvoda po ponašanju kupaca i po izgledu), demo u kojem se biraju proizvodi i odmah dobivaju preporuke, preporuke za stvarne testne kupce te sve metrike. Tipka P uključuje način za prezentaciju.
+`aplikacija/index.html` je namijenjena široj publici (obrana, nastava, predstavljanje). Počinje vođenom pričom u sedam koraka (problem, stvaran kupac, tri načina pogađanja, kako model uči sličnost, kako se mjeri uspjeh, nalazi, što dalje), koja se lista gumbom „Dalje” ili strelicama i služi i kao prezentacija (tipka P za veća slova). Uz priču su dijelovi za samostalno istraživanje: demo u kojem se biraju proizvodi i odmah dobivaju preporuke, preporuke za stvarne testne kupce, karta proizvoda, rezultati i sve metrike.
 
 Fotografije proizvoda H&M-a nisu u repozitoriju zbog uvjeta korištenja skupa; stvaraju ih `skripte/aplikacija.py` i `skripte/demo_podaci.py` iz preuzetih podataka. Slike Amazona učitavaju se s interneta.
