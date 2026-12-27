@@ -20,7 +20,7 @@ Matrica $L$ naziva se normalizirani Laplacian i mjeri koliko se vrijednosti susj
 \node[v] (i3) at (4,-0.6) {$i_3$};
 \draw (u1)--(i1) (u1)--(i2) (u2)--(i2) (u2)--(i3) (u3)--(i3);
 \end{tikzpicture}
-\caption{Primjer bipartitnog grafa. Proizvod $i_3$ povezan je s kupcem $u_1$ putem duljine tri: $u_1 - i_2 - u_2 - i_3$.}
+\caption[Primjer bipartitnog grafa]{Primjer bipartitnog grafa. Proizvod $i_3$ povezan je s kupcem $u_1$ putem duljine tri: $u_1 - i_2 - u_2 - i_3$.}
 \label{fig:graf}
 \end{figure}
 
@@ -48,6 +48,6 @@ E=\sum_{k=0}^{K_L}\alpha_kE^{(k)}=\left(\sum_{k=0}^{K_L}\alpha_k\tilde A^k\right
 \end{equation}
 gdje je $K_L$ broj slojeva. Jedini parametri jesu početni embeddinzi $E^{(0)}$, koji se uče kriterijem BPR~\eqref{eq:bpr} uz regularizaciju nad $E^{(0)}$.
 
-\paragraph{Veza s faktorizacijom.} Bez ijednog sloja ($K_L=0$) model je upravo matrična faktorizacija učena BPR kriterijem. Sa slojevima embedding svakog kupca i proizvoda postaje prosjek vlastitog vektora i vektora susjeda na sve većoj udaljenosti, čime se informacija širi grafom.
+Bez ijednog sloja ($K_L=0$) model je upravo matrična faktorizacija učena BPR kriterijem. Sa slojevima embedding svakog kupca i proizvoda postaje prosjek vlastitog vektora i vektora susjeda na sve većoj udaljenosti, čime se informacija širi grafom.
 
 Uz previše slojeva embeddinzi postaju međusobno preslični (\emph{pretjerano zaglađivanje}), pa se obično koristi od jedan do četiri sloja. Slučaj $K_L=0$ u eksperimentima služi kao kontrola kojom se mjeri doprinos same propagacije.

@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering\small
+\caption[Recall@12 po segmentima, H\&M]{Recall@12 po segmentima, H\&M (u zagradi broj kupaca u segmentu)}
+\label{tab:segmenti_hm}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Model & ponovljene (5319) & nove (67\,303) & kupci ($<5$) (22\,558) & proizvodi ($<5$) (8969) \\
+\midrule
+Popularnost & 0{,}0361 & 0{,}0244 & 0{,}0264 & 0 \\
+Ponovljene kupnje & 0{,}8797 & 0{,}0084 & 0{,}0342 & 0{,}0027 \\
+PureSVD & 0{,}5054 & 0{,}0180 & 0{,}0297 & 0 \\
+implicitni ALS & 0{,}7525 & 0{,}0278 & 0{,}0408 & 0 \\
+EASE & 0{,}3964 & 0{,}0263 & 0{,}0272 & 0 \\
+LightGCN & 0{,}7774 & 0{,}0190 & 0{,}0371 & 0 \\
+Sadržajni model & 0{,}4337 & 0{,}0156 & 0{,}0329 & 0{,}0067 \\
+LightFM & 0{,}7605 & 0{,}0127 & 0{,}0274 & 0 \\
+Two-tower & 0{,}4493 & 0{,}0222 & 0{,}0267 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

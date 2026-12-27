@@ -53,11 +53,8 @@ Proizvodi s kojima se uspoređuje nazivaju se negativni primjeri. Kad se uzimaju
 
 Opis proizvoda pretvara se u vektor unaprijed naučenim jezičnim modelom, primjerice varijantom modela Sentence-BERT~\cite{reimers2019sbert} koji se temelji na BERT-u~\cite{devlin2019bert}. Za fotografije dolaze u obzir konvolucijske mreže poput ResNeta~\cite{he2016resnet} ili model CLIP~\cite{radford2021clip}, koji tekst i sliku preslikava u isti prostor.
 
-Te se reprezentacije koriste na dva načina:
-\begin{itemize}
-\item \textbf{Samostalni sadržajni model.} Kupac je prosjek vektora kupljenih proizvoda, $z_u=\frac{1}{|\I_u|}\sum_{i\in\I_u}c_i$, gdje je $c_i$ sadržajni vektor. Model ne uči iz tuđih kupnji, ali radi i za posve nove proizvode.
-\item \textbf{Ulaz u enkoder proizvoda.} Vektor $c_i$ konkatenira se s embeddinzima identifikatora i kategorija i prolazi kroz višeslojni perceptron.
-\end{itemize}
+Te se reprezentacije koriste na dva načina. U samostalnom sadržajnom modelu kupac je prosjek vektora kupljenih proizvoda, $z_u=\frac{1}{|\I_u|}\sum_{i\in\I_u}c_i$, gdje je $c_i$ sadržajni vektor. Takav model ne uči iz tuđih kupnji, ali radi i za posve nove proizvode. Druga je mogućnost da sadržajni vektor bude ulaz u enkoder proizvoda: $c_i$ se tada konkatenira s embeddinzima identifikatora i kategorija i prolazi kroz višeslojni perceptron.
+
 Sadržajni enkoderi u prvoj se fazi drže zamrznutima, a vektori se računaju jednom, što bitno smanjuje trošak učenja. Sličnost koju hvataju ne mora odgovarati kupovnoj: dva vizualno slična artikla mogu biti zamjene, dok se komplementarni artikli često vizualno razlikuju.
 
 \subsection{Jačina i recentnost interakcije}

@@ -20,15 +20,11 @@ import numpy as np
 KORIJEN = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KORIJEN / "skripte" / "preporuke"))
 import podaci  # noqa: E402  (izravno, bez paketa preporuke koji ucitava torch)
-from obrada_skupova import SKUPOVI, broj  # noqa: E402
+from obrada_skupova import SKUPOVI, broj, metrika  # noqa: E402
 
 # isti redoslijed i zapis brojeva kao u tablice_rezultata.py (koji ucitava torch)
 REDOSLIJED = ["popularnost", "ponovljene", "puresvd", "als", "ease", "lightgcn",
               "sadrzajni", "lightfm", "twotower"]
-
-
-def f(x, dec=4):
-    return ("$-$" if round(x, dec) < 0 else "") + broj(abs(x), dec)
 
 
 SKUPINE = [("bez", "bez povijesti"), ("izvan", "samo izvan filtra"), ("filtar", "s poviješću u filtru")]
@@ -55,7 +51,7 @@ def main():
 
     zaglavlje = " & ".join(f"{ime} ({broj(100 * maske[k].mean(), 0)}\\,\\%)" for k, ime in SKUPINE)
     t = ["\\begin{table}[ht]", "\\centering\\small",
-         f"\\caption{{NDCG@12 po dostupnosti povijesti kupca i pokrivenost kataloga, {SKUPOVI[a.skup][0]}. "
+         f"\\caption[Točnost prema povijesti kupca i pokrivenost, {SKUPOVI[a.skup][0]}]{{NDCG@12 po dostupnosti povijesti kupca i pokrivenost kataloga, {SKUPOVI[a.skup][0]}. "
          f"Kupci bez povijesti nad filtriranim proizvodima kod kolaborativnih modela dobivaju popularnost "
          f"zadnjih 30 dana; u zagradi je udio od {broj(n)} testnih kupaca. Pokrivenost je broj "
          f"različitih proizvoda (od {broj(n_kand)} kandidata) u svim top-12 listama.}}",
@@ -70,7 +66,7 @@ def main():
         nd = z["ndcg@12"]
         pokrivenost = len(np.unique(z["preporuke"][:, :12]))
         ime = json.loads((mapa / f"{m}.json").read_text(encoding="utf-8"))["model"]
-        t.append(ime + " & " + " & ".join(f(nd[maske[k]].mean()) if maske[k].any() else "--"
+        t.append(ime + " & " + " & ".join(metrika(nd[maske[k]].mean()) if maske[k].any() else "--"
                                           for k, _ in SKUPINE) + f" & {broj(pokrivenost)} \\\\")
     t += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
     izlaz = KORIJEN / "generirano" / f"povijest_{a.skup}.tex"

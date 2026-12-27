@@ -1,6 +1,6 @@
 \begin{table}[ht]
 \centering\small
-\caption{Točnost modela na testnom skupu RetailRocket; zadnji stupac je razlika NDCG@12 prema popularnosti s 95\,\% bootstrap intervalom}
+\caption[Točnost modela, RetailRocket]{Točnost modela na testnom skupu RetailRocket; zadnji stupac je razlika NDCG@12 prema popularnosti s 95\,\% bootstrap intervalom}
 \label{tab:rezultati_retailrocket}
 \resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
 \toprule
@@ -20,7 +20,7 @@ Two-tower & 0{,}0345 & 0{,}0241 & 0{,}0190 & 0{,}0658 & 0{,}0309 & 0{,}0128 [0{,
 
 \begin{table}[ht]
 \centering\small
-\caption{Razlika NDCG@12 između najboljeg modela (Ponovljene kupnje) i sljedećih po redu, RetailRocket, s 95\,\% bootstrap intervalom}
+\caption[Najbolji model prema sljedećima, RetailRocket]{Razlika NDCG@12 između najboljeg modela (Ponovljene kupnje) i sljedećih po redu, RetailRocket, s 95\,\% bootstrap intervalom}
 \label{tab:parovi_retailrocket}
 \begin{tabular}{lcc}
 \toprule
@@ -31,24 +31,4 @@ LightGCN & 0{,}0501 & 0{,}0074 [0{,}0035; 0{,}0122] \\
 implicitni ALS & 0{,}0433 & 0{,}0142 [0{,}0091; 0{,}0199] \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{table}[ht]
-\centering\small
-\caption{Recall@12 po segmentima, RetailRocket (u zagradi broj kupaca u segmentu)}
-\label{tab:segmenti_retailrocket}
-\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
-\toprule
-Model & ponovljene (124) & nove (1\,636) & kupci ($<5$) (1\,564) & proizvodi ($<5$) (167) \\
-\midrule
-Popularnost & 0{,}0487 & 0{,}0157 & 0{,}0158 & 0{,}0000 \\
-Ponovljene kupnje & 0{,}8473 & 0{,}0151 & 0{,}0471 & 0{,}0419 \\
-PureSVD & 0{,}3252 & 0{,}0184 & 0{,}0247 & 0{,}0000 \\
-implicitni ALS & 0{,}6137 & 0{,}0205 & 0{,}0395 & 0{,}0000 \\
-EASE & 0{,}3684 & 0{,}0201 & 0{,}0212 & 0{,}0000 \\
-LightGCN & 0{,}6706 & 0{,}0184 & 0{,}0427 & 0{,}0000 \\
-LightFM & 0{,}7099 & 0{,}0217 & 0{,}0432 & 0{,}0000 \\
-Two-tower & 0{,}2667 & 0{,}0208 & 0{,}0231 & 0{,}0000 \\
-\bottomrule
-\end{tabular}}
 \end{table}

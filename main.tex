@@ -16,6 +16,7 @@
 
 % Zamijenio \usepackage{cite} s natbib
 \usepackage[numbers,sort&compress]{natbib}
+\setcitestyle{super,open={[},close={]}}  % reference kao eksponent: tekst^[4]
 
 % Poboljšanja za formatiranje bibliografije
 \usepackage{url}
@@ -87,6 +88,9 @@
 \theoremstyle{definition}
 \newtheorem{definicija}[teorem]{Definicija}
 \floatname{algorithm}{Algoritam}
+% naziv tablice uvijek ispod tablice, bez obzira na mjesto naredbe \caption (paket float)
+\floatstyle{plain}
+\restylefloat{table}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\T}{^{\top}}
@@ -100,10 +104,15 @@
 \DeclareMathOperator{\rang}{rang}
 % Oznaka za ono sto jos treba dopuniti; prije predaje ne smije ostati nijedna.
 \newcommand{\dopuniti}[1]{\textcolor{red}{[DOPUNITI: #1]}}
-% generirana slika: \slika[smjestaj]{ime}{opis} -> generirano/slika_<ime>.pdf, oznaka fig:<ime>
-\newcommand{\slika}[3][tbp]{\begin{figure}[#1]\centering
+% generirana slika: \slika[smjestaj]{ime}{kratki naziv za popis slika}{opis} -> generirano/slika_<ime>.pdf, oznaka fig:<ime>
+\newcommand{\slika}[4][tbp]{\begin{figure}[#1]\centering
   \IfFileExists{generirano/slika_#2.pdf}{\includegraphics[width=\textwidth]{generirano/slika_#2}}{\dopuniti{slika #2 (skripte/slike.py)}}
-  \caption{#3}\label{fig:#2}\end{figure}}
+  \caption[#3]{#4}\label{fig:#2}\end{figure}}
+% blaza pravila za smjestaj slika i tablica, da ne ostaju poluprazne stranice
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
 % --- kraj dodanog ---
 \begin{document}
 \input{prva-i-druga-stranica/prva-stranica}
@@ -141,7 +150,7 @@
 \input{7-poglavlje}
 \newpage
 \input{8-poglavlje}
-\newpage
+\clearpage
 \input{X-zakljucak}
 \newpage
 % Dodaj sve reference iz .bib datoteke (bez potrebe za citiranjem)
@@ -163,5 +172,7 @@
 \newpage
 \appendix
 \input{Y-dodatak}
+\clearpage
+\input{Z-dodatak}
 \newpage
 \end{document}

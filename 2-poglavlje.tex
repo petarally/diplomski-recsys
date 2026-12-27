@@ -35,15 +35,13 @@ $K$ & duljina liste preporuka \\
 
 \subsection{Implicitne povratne informacije i vrste interakcija}
 
-Eksplicitne povratne informacije, primjerice ocjene, izravno izražavaju mišljenje korisnika. U maloprodaji prevladavaju \emph{implicitne} informacije: pregledi, dodavanja u košaricu i kupnje~\cite{hu2008collaborative}. One imaju tri važna svojstva.
+Kupac svoje mišljenje o proizvodu može izraziti izravno, primjerice ocjenom. Takve se povratne informacije nazivaju eksplicitnima, a u maloprodaji su rijetke. Mnogo je više \emph{implicitnih} informacija, koje nastaju samim ponašanjem kupca: pregledom proizvoda, dodavanjem u košaricu i kupnjom~\cite{hu2008collaborative}.
 
-\begin{itemize}
-\item \textbf{Nema pouzdanih negativnih primjera.} Izostanak kupnje ne znači da se proizvod kupcu ne sviđa; vjerojatnije je da za njega nije ni čuo.
-\item \textbf{Signal je šuman.} Kupnja može biti dar ili promašaj koji kupac kasnije vrati.
-\item \textbf{Vrijednost izražava pouzdanost, a ne ocjenu.} Deset kupnji istog artikla daje sigurniji dokaz interesa nego jedan pregled.
-\end{itemize}
+Implicitne informacije teže je tumačiti. Kupnja govori da je kupac za proizvod bio zainteresiran, ali izostanak kupnje ne znači da mu se proizvod ne sviđa. Vjerojatnije je da za njega nije ni čuo, pa pouzdanih negativnih primjera nema.
 
-Vrste događaja čine lijevak: pregleda je mnogo više nego dodavanja u košaricu, a njih više nego kupnji. U skupu RetailRocket omjer je približno $2\,664\,312 : 69\,332 : 22\,457$. Jača vrsta događaja rjeđa je, ali informativnija, što motivira ponderiranje opisano u odjeljku~\ref{sec:jacina}.
+Ni sama kupnja nije siguran znak da se proizvod kupcu sviđa, jer može biti dar ili promašaj koji kasnije vrati. Zato se broj interakcija ne tumači kao ocjena, nego kao mjera pouzdanosti: deset kupnji istog artikla sigurniji je dokaz interesa nego jedan pregled.
+
+Vrste događaja razlikuju se i po učestalosti. U skupu RetailRocket na jednu kupnju dolaze otprilike tri dodavanja u košaricu i gotovo 120 pregleda. Što je događaj rjeđi, to više govori o namjeri kupca, pa se u odjeljku~\ref{sec:jacina} događajima pridružuju različite težine.
 
 \subsection{Ponovljene kupnje i problem hladnog starta}
 

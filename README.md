@@ -23,7 +23,7 @@ Gotov rad: [`main.pdf`](main.pdf).
 | Mapa / datoteka | Sadržaj |
 |---|---|
 | `main.tex`, `prva-i-druga-stranica/`, `sazetak.tex` | rad prema predlošku fakulteta |
-| `1-uvod.tex` … `8-poglavlje.tex`, `X-zakljucak.tex`, `Y-dodatak.tex` | poglavlja i dodatak |
+| `1-uvod.tex` … `8-poglavlje.tex`, `X-zakljucak.tex`, `Y-dodatak.tex`, `Z-dodatak.tex` | poglavlja i dodaci |
 | `literatura.bib`, `hrunsrt.bst` | literatura i bibliografski stil (unsrt prilagođen hrvatskom) |
 | `generirano/` | tablice i grafovi koje stvaraju skripte (ne uređivati ručno) |
 | `skripte/preporuke/` | podjela podataka, metrike i modeli |

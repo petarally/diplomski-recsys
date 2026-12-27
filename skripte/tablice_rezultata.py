@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Iz rezultati/<skup>/*.json stvara generirano/rezultati_<skup>.tex (ne uredjivati rucno).
+"""Iz rezultati/<skup>/*.json stvara generirano/rezultati_<skup>.tex, segmenti_<skup>.tex i,
+ako postoje razine A0-A4, ablacija_<skup>.tex (ne uredjivati rucno).
 
   python skripte/tablice_rezultata.py --skup amazon
 """
@@ -10,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from preporuke.metrike import bootstrap   # prvi, jer ucitava torch prije pandasa
-from obrada_skupova import SKUPOVI, broj
+from obrada_skupova import SKUPOVI, broj, metrika
 
 KORIJEN = Path(__file__).resolve().parent.parent
 REDOSLIJED = ["popularnost", "ponovljene", "puresvd", "als", "ease", "lightgcn",
@@ -21,7 +22,13 @@ USPOREDBA = "popularnost"
 def f(x, dec=4):
     if x is None:
         return "--"
-    return ("$-$" if round(x, dec) < 0 else "") + broj(abs(x), dec)
+    return ("$-$" if x < 0 else "") + metrika(abs(x), dec)
+
+
+def zapisi(ime, skup, t):
+    izlaz = KORIJEN / "generirano" / f"{ime}_{skup}.tex"
+    izlaz.write_text("\n".join(t).rstrip() + "\n", encoding="utf-8")
+    print(f"zapisano {izlaz}")
 
 
 def main():
@@ -35,7 +42,7 @@ def main():
     osnova = np.load(mapa / f"{USPOREDBA}.npz") if USPOREDBA in modeli else None
 
     t = ["\\begin{table}[ht]", "\\centering\\small",
-         f"\\caption{{Točnost modela na testnom skupu {ime_skupa}; zadnji stupac je razlika "
+         f"\\caption[Točnost modela, {ime_skupa}]{{Točnost modela na testnom skupu {ime_skupa}; zadnji stupac je razlika "
          f"NDCG@12 prema popularnosti s 95\\,\\% bootstrap intervalom}}",
          f"\\label{{tab:rezultati_{a.skup}}}",
          "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lcccccc}", "\\toprule",
@@ -57,7 +64,7 @@ def main():
         prvi_m = poredak[0]
         a_prvi = np.load(mapa / f"{prvi_m}.npz")["ndcg@12"]
         t += ["\\begin{table}[ht]", "\\centering\\small",
-              f"\\caption{{Razlika NDCG@12 između najboljeg modela ({rez[prvi_m]['model']}) i sljedećih "
+              f"\\caption[Najbolji model prema sljedećima, {ime_skupa}]{{Razlika NDCG@12 između najboljeg modela ({rez[prvi_m]['model']}) i sljedećih "
               f"po redu, {ime_skupa}, s 95\\,\\% bootstrap intervalom}}",
               f"\\label{{tab:parovi_{a.skup}}}",
               "\\begin{tabular}{lcc}", "\\toprule",
@@ -71,16 +78,19 @@ def main():
     seg = [("ponovljene", "ponovljene"), ("nove", "nove"),
            ("kupci_malo", "kupci ($<5$)"), ("proizvodi_malo", "proizvodi ($<5$)")]
     prvi = rez[modeli[0]]["test"]
-    t += ["\\begin{table}[ht]", "\\centering\\small",
-          f"\\caption{{Recall@12 po segmentima, {ime_skupa} (u zagradi broj kupaca u segmentu)}}",
+    zapisi("rezultati", a.skup, t)
+    t = ["\\begin{table}[ht]", "\\centering\\small",
+          f"\\caption[Recall@12 po segmentima, {ime_skupa}]{{Recall@12 po segmentima, {ime_skupa} (u zagradi broj kupaca u segmentu)}}",
           f"\\label{{tab:segmenti_{a.skup}}}",
           "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lcccc}", "\\toprule",
           "Model & " + " & ".join(f"{n} ({broj(prvi[k]['kupaca'])})" for k, n in seg) + " \\\\",
           "\\midrule"]
     for m in modeli:
         s = rez[m]["test"]
-        t.append(rez[m]["model"] + " & " + " & ".join(f(s[k]["recall@12"]) for k, _ in seg) + " \\\\")
+        t.append(rez[m]["model"] + " & " + " & ".join(
+            "--" if s[k]["recall@12"] is None else metrika(s[k]["recall@12"]) for k, _ in seg) + " \\\\")
     t += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+    zapisi("segmenti", a.skup, t)
 
     # ablacija two-tower modela (ako postoje rezultati za razine)
     razine = [("A0", "ID i povijest"), ("A1", "+ metapodaci"), ("A2", "+ tekst"), ("A3", "+ slike"),
@@ -90,9 +100,10 @@ def main():
            for r, n in razine if (mapa / f"twotower_{r}.json").exists()]
     if abl:
         A0 = np.load(mapa / "twotower_A0.npz") if (mapa / "twotower_A0.npz").exists() else None
-        t += ["", "\\begin{table}[ht]", "\\centering\\small",
-              f"\\caption{{Ablacija značajki two-tower modela, {ime_skupa}; razlike NDCG@12 prema A0 i prema "
-              f"prethodnoj razini (kod varijanti bez jedne skupine: prema A4) s 95\\,\\% bootstrap intervalom}}",
+        bez = " (kod varijanti bez jedne skupine: prema A4)" if any(r.startswith("bez") for r, _, _ in abl) else ""
+        t = ["\\begin{table}[ht]", "\\centering\\small",
+              f"\\caption[Ablacija značajki two-tower modela, {ime_skupa}]{{Ablacija značajki two-tower modela, {ime_skupa}; razlike NDCG@12 prema A0 i prema "
+              f"prethodnoj razini{bez} s 95\\,\\% bootstrap intervalom}}",
               f"\\label{{tab:ablacija_{a.skup}}}",
               "\\resizebox{\\textwidth}{!}{\\begin{tabular}{llccccc}", "\\toprule",
               "Razina & Značajke & Recall@12 & NDCG@12 & MAP@12 & $\\Delta$ prema A0 & $\\Delta$ prema prethodnoj \\\\",
@@ -113,10 +124,7 @@ def main():
             t.append(" & ".join([oznaka, n, f(s["recall@12"]), f(s["ndcg@12"]), f(s["map@12"]),
                                  prema_a0, razlika(r, prethodna) if r not in ("A0", "A1") else "--"]) + " \\\\")
         t += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
-
-    izlaz = KORIJEN / "generirano" / f"rezultati_{a.skup}.tex"
-    izlaz.write_text("\n".join(t) + "\n", encoding="utf-8")
-    print(f"zapisano {izlaz}")
+        zapisi("ablacija", a.skup, t)
 
 
 if __name__ == "__main__":

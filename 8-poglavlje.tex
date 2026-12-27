@@ -1,21 +1,20 @@
 \section{Rezultati i rasprava}
 \label{ch:rezultati}
+\suppressfloats[t]  % slika ne smije stajati iznad naslova poglavlja
 
 \subsection{Usporedba modela}
 
-Tablice u ovom odjeljku stvaraju skripte \texttt{tablice\_rezultata.py} i \texttt{analiza\_povijesti.py} iz spremljenih rezultata. Za svaki skup prikazuju se točnost svih modela, razlika između najboljeg modela i sljedećih po redu te točnost po dostupnosti povijesti kupca. Razlike su prosjeci razlika po kupcu, s 95\,\% bootstrap intervalom; razlika se smatra značajnom kad interval ne sadrži nulu.
+Za svaki skup prikazuju se točnost svih modela i razlika između najboljeg modela i sljedećih po redu. Detaljne tablice, s točnošću po dostupnosti povijesti kupca i po segmentima, nalaze se u dodatku~\ref{app:tablice}. Razlike su prosjeci razlika po kupcu, s 95\,\% bootstrap intervalom; razlika se smatra značajnom kad interval ne sadrži nulu.
 
 Na sva tri skupa velik dio testnih kupaca nema povijest nad proizvodima koji su prošli filtar. Kolaborativni modeli tim kupcima preporučuju proizvode najpopularnije u zadnjih 30 dana (poglavlje~\ref{ch:postav}), pa na njima svi postižu jednak rezultat. Razlike među modelima zato nastaju samo na kupcima s poviješću u filtru, što pokazuju tablice~\ref{tab:povijest_amazon}, \ref{tab:povijest_retailrocket} i~\ref{tab:povijest_hm} te slika~\ref{fig:povijest}. Slika~\ref{fig:ndcg} daje pregled točnosti svih modela na sva tri skupa.
 
-\slika{ndcg}{NDCG@12 svih modela na testnim skupovima, s 95\,\% bootstrap intervalom prosjeka. Tamnije je označen najbolji model na skupu, a isprekidana linija označava popularnost. Skale vodoravnih osi razlikuju se među skupovima.}
+\slika{ndcg}{Točnost svih modela na testnim skupovima}{NDCG@12 svih modela na testnim skupovima, s 95\,\% bootstrap intervalom prosjeka. Tamnije je označen najbolji model na skupu, a isprekidana linija označava popularnost. Skale vodoravnih osi razlikuju se među skupovima.}
 
-\slika{povijest}{NDCG@12 posebno za testne kupce bez povijesti i za kupce s poviješću nad proizvodima iz filtra. Kupci bez povijesti kod kolaborativnih modela dobivaju popularnost zadnjih 30 dana, pa su narančaste točke kod njih jednake. Kod popularnosti se točke gotovo poklapaju.}
+\slika{povijest}{Točnost prema dostupnosti povijesti kupca}{NDCG@12 posebno za testne kupce bez povijesti i za kupce s poviješću nad proizvodima iz filtra. Kupci bez povijesti kod kolaborativnih modela dobivaju popularnost zadnjih 30 dana, pa su narančaste točke kod njih jednake. Kod popularnosti se točke gotovo poklapaju.}
 
 \subsubsection{Amazon}
 
 \IfFileExists{generirano/rezultati_amazon.tex}{\input{generirano/rezultati_amazon}}{\dopuniti{rezultati za Amazon}}
-
-\IfFileExists{generirano/povijest_amazon.tex}{\input{generirano/povijest_amazon}}{\dopuniti{povijest za Amazon}}
 
 Na skupu Amazon svi modeli postižu NDCG@12 između 0,0166 i 0,0189 (tablica~\ref{tab:rezultati_amazon}). Uzrok je sastav testnih kupaca: 76\,\% njih nema nijednu recenziju u razdoblju učenja, a još 3\,\% ima samo recenzije proizvoda izvan filtra (tablica~\ref{tab:povijest_amazon}). Razlike među modelima stvaraju se tek na preostalih 21\,\% kupaca.
 
@@ -23,15 +22,13 @@ Model ponovljenih kupnji na Amazonu nema što ponoviti, pa se svodi na popularno
 
 Na kupcima s poviješću u filtru PureSVD, implicitni ALS, EASE, LightFM i sadržajni model lošiji su od same popularnosti (NDCG@12 od 0,0074 do 0,0098 prema 0,0120). Podaci su vrlo rijetki (polovica kupaca u skupu ima samo jednu recenziju), a iz tako malo podataka osobne preporuke tih modela istiskuju proizvode koji se općenito najviše kupuju. Popularnost nadmašuju samo LightGCN (0,0132) i two-tower (0,0174).
 
-Two-tower je najbolji model i ukupno. Od LightGCN-a je bolji za 0,0010, a od ponovljenih kupnji, odnosno popularnosti od 30 dana, za 0,0012 NDCG@12; oba intervala isključuju nulu (tablica~\ref{tab:parovi_amazon}). Za razliku od ostalih modela, two-tower uči na svim parovima, bez filtra, a toranj proizvoda dobiva i popularnost proizvoda u zadnjih 7 i 30 dana. Njegove liste sadrže samo $1\,657$ različitih proizvoda, prema $3\,835$ za LightGCN i $17\,882$ za EASE. To upućuje na to da model osobne sklonosti kupca spaja s popularnošću umjesto da je istiskuje. Apsolutni je dobitak ipak malen: prema osnovnom modelu popularnosti iznosi 0,0015 NDCG@12, odnosno oko 9\,\%.
+Two-tower je najbolji model i ukupno. Od LightGCN-a je bolji za 0,0010, a od ponovljenih kupnji, odnosno popularnosti od 30 dana, za 0,0012 NDCG@12; oba intervala isključuju nulu (tablica~\ref{tab:parovi_amazon}). Za razliku od ostalih modela, two-tower uči na svim parovima, bez filtra, a toranj proizvoda dobiva i popularnost proizvoda u zadnjih 7 i 30 dana. Njegove liste sadrže samo $1657$ različitih proizvoda, prema $3835$ za LightGCN i $17\,882$ za EASE. To upućuje na to da model osobne sklonosti kupca spaja s popularnošću umjesto da je istiskuje. Apsolutni je dobitak ipak malen: prema osnovnom modelu popularnosti iznosi 0,0015 NDCG@12, odnosno oko 9\,\%.
 
 \subsubsection{RetailRocket}
 
 \IfFileExists{generirano/rezultati_retailrocket.tex}{\input{generirano/rezultati_retailrocket}}{\dopuniti{rezultati za RetailRocket}}
 
-\IfFileExists{generirano/povijest_retailrocket.tex}{\input{generirano/povijest_retailrocket}}{\dopuniti{povijest za RetailRocket}}
-
-Testni skup RetailRocketa ima samo $1\,722$ kupca, pa su intervali pouzdanosti znatno širi nego na drugim skupovima. I ovdje 80\,\% testnih kupaca nema povijest, a još 2\,\% ima povijest samo izvan filtra (tablica~\ref{tab:povijest_retailrocket}).
+Testni skup RetailRocketa ima samo $1722$ kupca, pa su intervali pouzdanosti znatno širi nego na drugim skupovima. I ovdje 80\,\% testnih kupaca nema povijest, a još 2\,\% ima povijest samo izvan filtra (tablica~\ref{tab:povijest_retailrocket}).
 
 Najbolji je osnovni model ponovljenih kupnji (NDCG@12 0,0575), značajno bolji od LightFM-a (razlika 0,0066) i LightGCN-a (0,0074) (tablica~\ref{tab:parovi_retailrocket}). Povijest kupca na RetailRocketu uključuje i preglede, a skup $G_u$ čine dodavanja u košaricu i kupnje. Ponovljena kupnja zato najčešće znači da kupac u košaricu stavlja proizvod koji je ranije pregledao. Takav pogodak ima samo 124 testna kupca, ali na njima model ponovljenih kupnji postiže Recall@12 0,847 (tablica~\ref{tab:segmenti_retailrocket}) i odatle dolazi većina njegove prednosti. Na novim proizvodima svi modeli postižu nizak i sličan Recall@12 (od 0,015 do 0,022).
 
@@ -43,19 +40,21 @@ Two-tower model, najbolji na Amazonu, ovdje je među najlošijima (0,0241). Na s
 
 \IfFileExists{generirano/rezultati_hm.tex}{\input{generirano/rezultati_hm}}{\dopuniti{rezultati za H\&M}}
 
-\IfFileExists{generirano/povijest_hm.tex}{\input{generirano/povijest_hm}}{\dopuniti{povijest za H\&M}}
-
 H\&M se od prva dva skupa razlikuje po sastavu testnih kupaca. Povijest nad proizvodima iz filtra ima 82\,\% od $68\,984$ testnih kupaca. Ostalih 18\,\% u šest mjeseci učenja nema nijednu kupnju, a povijest samo izvan filtra imaju tek 13 kupaca (tablica~\ref{tab:povijest_hm}). Razlike među modelima zato su ovdje znatno veće, a svi modeli značajno nadmašuju popularnost (tablica~\ref{tab:rezultati_hm}).
 
-Najbolji je implicitni ALS (NDCG@12 0,0399), značajno bolji i od sljedećih po redu (tablica~\ref{tab:parovi_hm}). Drugi je LightGCN (0,0374), od ALS-a slabiji za 0,0025 [0,0019; 0,0031], dakle malo, ali značajno; model ponovljenih kupnji zaostaje za 0,0058, a LightFM za 0,0070. Na validaciji je odabrao jedan sloj propagacije: najbolji pokušaj bez propagacije postigao je 0,0332, a s jednim slojem 0,0374. Na H\&M-u, za razliku od RetailRocketa, graf dakle donosi nešto preko faktorizacije učene gubitkom BPR, iako pokušaji nisu imali jednake ostale hiperparametre pa razlika nije čista mjera doprinosa grafa. Model ponovljenih kupnji treći je po redu: 5\,319 testnih kupaca ponovno kupuje proizvod iz svoje povijesti, a na njima taj model postiže Recall@12 0,880 (tablica~\ref{tab:segmenti_hm}). ALS, LightGCN i LightFM na tom segmentu postižu 0,753, 0,777 i 0,761, ali za razliku od modela ponovljenih kupnji pogađaju i nove proizvode. EASE je među kolaborativnim modelima najslabiji (0,0256), iako je na validaciji odabrao najdulji poluraspad (30 dana).
+Najbolji je implicitni ALS (NDCG@12 0,0399), značajno bolji i od sljedećih po redu (tablica~\ref{tab:parovi_hm}). Drugi je LightGCN (0,0374), od ALS-a slabiji za 0,0025 [0,0019; 0,0031], dakle malo, ali značajno; model ponovljenih kupnji zaostaje za 0,0058, a LightFM za 0,0070.
+
+LightGCN je na validaciji odabrao jedan sloj propagacije: najbolji pokušaj bez propagacije postigao je 0,0332, a s jednim slojem 0,0374. Na H\&M-u, za razliku od RetailRocketa, graf dakle donosi nešto preko faktorizacije učene gubitkom BPR, iako pokušaji nisu imali jednake ostale hiperparametre pa razlika nije čista mjera doprinosa grafa.
+
+Model ponovljenih kupnji treći je po redu: 5319 testnih kupaca ponovno kupuje proizvod iz svoje povijesti, a na njima taj model postiže Recall@12 0,880 (tablica~\ref{tab:segmenti_hm}). ALS, LightGCN i LightFM na tom segmentu postižu 0,753, 0,777 i 0,761, ali za razliku od modela ponovljenih kupnji pogađaju i nove proizvode. EASE je među kolaborativnim modelima najslabiji (0,0256), iako je na validaciji odabrao najdulji poluraspad (30 dana).
 
 Na kupcima bez povijesti modeli s rezervom postižu NDCG@12 0,0115, a osnovni model popularnosti, s prozorom od 14 dana, 0,0142. LightFM i two-tower te kupce ne prepuštaju popularnosti, jer na H\&M-u svaki kupac ima metapodatke (dob, članstvo u klubu, primanje novosti), pa im vektor računaju iz metapodataka. Rezultat je lošiji od popularnosti: 0,0062 za LightFM i samo 0,0006 za two-tower. Metapodaci kupca sami ne nose dovoljno informacije o tome što će kupiti. Two-tower bez vremenskih značajki (razine A1--A3 u odjeljku~\ref{sec:ablacija}) na tim kupcima postiže 0,0121--0,0131, otprilike koliko i popularnost, pa je vrlo loš rezultat osnovnog two-towera posljedica vremenskih značajki.
 
-Na kupcima s poviješću poredak je drukčiji nego ukupno: ALS (0,0460) ostaje prvi, a slijede LightGCN (0,0429), model ponovljenih kupnji i LightFM (0,0389 i 0,0386) te two-tower (0,0345). Two-tower dakle zaostaje ponajviše zbog kupaca bez povijesti. Pokrivenost kataloga i ovdje se jako razlikuje: liste ALS-a sadrže $7\,224$ različita proizvoda, two-towera $10\,781$, LightGCN-a $17\,814$, a LightFM-a $26\,092$.
+Na kupcima s poviješću poredak je drukčiji nego ukupno: ALS (0,0460) ostaje prvi, a slijede LightGCN (0,0429), model ponovljenih kupnji i LightFM (0,0389 i 0,0386) te two-tower (0,0345). Two-tower dakle zaostaje ponajviše zbog kupaca bez povijesti. Pokrivenost kataloga i ovdje se jako razlikuje: liste ALS-a sadrže $7224$ različita proizvoda, two-towera $10\,781$, LightGCN-a $17\,814$, a LightFM-a $26\,092$.
 
 Slika~\ref{fig:primjer} prikazuje preporuke za jednog testnog kupca. U razdoblju učenja kupac je kupovao mušku formalnu odjeću, a u testnom tjednu bijelu košulju i tri haljine. Implicitni ALS i two-tower pogađaju košulju, a liste sva tri modela ostaju unutar stila iz povijesti. Haljine ne predviđa nijedan model, što je čest slučaj kod kupaca koji kupuju i za druge osobe. Sadržajni model preporučuje gotovo samo hlače vrlo slične onima koje je kupac već kupio. Takva lista dobro odgovara povijesti, ali kupcu donosi malo novoga.
 
-\slika{primjer}{Primjer preporuka za jednog testnog kupca skupa H\&M: zadnjih šest različitih proizvoda iz razdoblja učenja, proizvodi kupljeni u testnom tjednu i prvih šest preporuka triju modela. Zeleno su uokvireni pogoci. Fotografije su iz skupa podataka~\cite{hmdataset}.}
+\slika{primjer}{Primjer preporuka za jednog kupca skupa H\&M}{Primjer preporuka za jednog testnog kupca skupa H\&M: zadnjih šest različitih proizvoda iz razdoblja učenja, proizvodi kupljeni u testnom tjednu i prvih šest preporuka triju modela. Zeleno su uokvireni pogoci. Fotografije su iz skupa podataka~\cite{hmdataset}.}
 
 \subsubsection{Vrijedi li poredak na svim skupovima}
 
@@ -66,11 +65,15 @@ Više od samog modela rezultat određuje skup podataka. Ondje gdje ponovne kupnj
 \subsection{Ablacija značajki na two-tower modelu}
 \label{sec:ablacija}
 
-Ablacija se provodi na skupu H\&M s 10 pokušaja nasumičnog pretraživanja po razini (tablica~\ref{tab:ablacija_hm}). Nasumično pretraživanje na svim razinama koristi isto sjeme, pa sve razine isprobavaju istih 10 kombinacija hiperparametara, a na svakoj je najbolja ista ($d=256$, $\tau\approx0{,}11$, grupa od $2\,048$ primjera, jedan sloj, $h=7$ dana). Razlike među razinama zato potječu samo od značajki. Ista je kombinacija odabrana i u pretraživanju s 20 pokušaja, pa je osnovni two-tower u tablici~\ref{tab:rezultati_hm} isti model kao razina A4. Preostalih devet kombinacija na validaciji postiže najviše 0,0226 NDCG@12, prema 0,031 za najbolju. Model je dakle vrlo osjetljiv na hiperparametre, a 10 pokušaja vjerojatno ne pronalazi njegov najbolji postav. Slika~\ref{fig:pretraga} pokazuje da to vrijedi i za ostale naučene modele: raspon rezultata pokušaja kod većine je veći od razlika među najboljim modelima. Rezultati ablacije prikazani su i na slici~\ref{fig:ablacija}.
+Ablacija se provodi na skupu H\&M s 10 pokušaja nasumičnog pretraživanja po razini (tablica~\ref{tab:ablacija_hm} i slika~\ref{fig:ablacija}). Nasumično pretraživanje na svim razinama koristi isto sjeme, pa sve razine isprobavaju istih 10 kombinacija hiperparametara, a na svakoj je najbolja ista ($d=256$, $\tau\approx0{,}11$, grupa od $2048$ primjera, jedan sloj, $h=7$ dana). Razlike među razinama zato potječu samo od značajki. Ista je kombinacija odabrana i u pretraživanju s 20 pokušaja, pa je osnovni two-tower u tablici~\ref{tab:rezultati_hm} isti model kao razina A4. Preostalih devet kombinacija na validaciji postiže najviše 0,0226 NDCG@12, prema 0,031 za najbolju.
 
-\slika{pretraga}{NDCG@12 na validacijskom skupu H\&M za sve pokušaje nasumičnog pretraživanja hiperparametara (20 po modelu; kod popularnosti, modela ponovljenih kupnji i sadržajnog modela prostor je malen pa se ponavljaju iste vrijednosti). Istaknut je odabrani pokušaj.}
+Model je dakle vrlo osjetljiv na hiperparametre, a 10 pokušaja vjerojatno ne pronalazi njegov najbolji postav. Slika~\ref{fig:pretraga} pokazuje da to vrijedi i za ostale naučene modele: raspon pokušaja uglavnom je veći od razlika među najboljim modelima.
 
-\slika{ablacija}{Ablacija značajki two-tower modela na skupu H\&M. (a) NDCG@12 po razinama s 95\,\% bootstrap intervalom; vodoravne linije označavaju druge modele. (b) NDCG@12 za kupce bez povijesti i s poviješću: pad razine A4 najveći je kod kupaca bez povijesti.}
+\IfFileExists{generirano/ablacija_hm.tex}{\input{generirano/ablacija_hm}}{\dopuniti{ablacija za H\&M}}
+
+\slika{pretraga}{Rezultati pretraživanja hiperparametara, H\&M}{NDCG@12 na validacijskom skupu H\&M za sve pokušaje nasumičnog pretraživanja hiperparametara (20 po modelu; kod popularnosti, modela ponovljenih kupnji i sadržajnog modela prostor je malen pa se ponavljaju iste vrijednosti). Istaknut je odabrani pokušaj.}
+
+\slika{ablacija}{Ablacija značajki two-tower modela, H\&M}{Ablacija značajki two-tower modela na skupu H\&M. (a) NDCG@12 po razinama s 95\,\% bootstrap intervalom; vodoravne linije označavaju druge modele. (b) NDCG@12 za kupce bez povijesti i s poviješću: pad razine A4 najveći je kod kupaca bez povijesti.}
 
 \subsubsection{Učinak arhitekture}
 
@@ -80,9 +83,15 @@ Razina A0 koristi iste informacije kao kolaborativni modeli, identifikatore i po
 
 Metapodaci kupaca i proizvoda (A1) donose najveći pomak: NDCG@12 raste za 0,0090, odnosno za 39\,\%. Rast je vidljiv u svim segmentima. Recall@12 na ponovljenim kupnjama raste s 0,309 na 0,442, a kod kupaca s malo interakcija s 0,031 na 0,039.
 
-Tekstualni (A2) i slikovni vektori (A3) dodaju još 0,0002 i 0,0003. Prvi interval sadrži nulu, a drugi joj dopire do same granice. Atributi iz tablice artikala (vrsta i skupina proizvoda, boja, odjel) očito već nose većinu informacije koju sadrže opis i fotografija. Sadržaj pomaže tamo gdje se očekuje, kod proizvoda s malo interakcija: Recall@12 na tom segmentu raste s 0,0002 (A1) na 0,0016 (A2) i 0,0021 (A3). To je i dalje manje nego kod sadržajnog modela (0,0067), a takvi proizvodi čine mali dio kupnji, pa se ukupni rezultat gotovo ne mijenja.
+Tekstualni (A2) i slikovni vektori (A3) dodaju još 0,0002 i 0,0003. Oba intervala sadrže nulu, drugi tek neznatno, pa nijedan dodatak nije statistički značajan. Atributi iz tablice artikala (vrsta i skupina proizvoda, boja, odjel) očito već nose većinu informacije koju sadrže opis i fotografija. Sadržaj pomaže tamo gdje se očekuje, kod proizvoda s malo interakcija: Recall@12 na tom segmentu raste s 0,0002 (A1) na 0,0016 (A2) i 0,0021 (A3). To je i dalje manje nego kod sadržajnog modela (0,0067), a takvi proizvodi čine mali dio kupnji, pa se ukupni rezultat gotovo ne mijenja.
 
-Vremenske značajke (A4) smanjuju NDCG@12 za 0,0040 prema A3. Pad se vidi i na validaciji (0,0275 prema 0,0310), pa nije slučajnost testnog tjedna. Najveći je kod kupaca s malo interakcija (Recall@12 s 0,041 na 0,027) i na novim kupnjama (s 0,029 na 0,022), dok na ponovljenim kupnjama rezultat ostaje isti. Pad ima dva izvora, približno jednakog udjela. Prvi su kupci bez povijesti (18\,\% testnih kupaca): NDCG@12 na njima pada s 0,0131 (A3) na 0,0006 (A4), što daje nešto više od polovice ukupnog pada. Za kupca bez ijednog događaja broj dana od zadnjeg događaja postavljen je na deset godina. Pri učenju takvih kupaca nema, jer svaki kupac iz skupa za učenje ima barem jedan događaj, pa model na njima radi daleko izvan raspona vrijednosti koje je vidio. Drugi izvor je pojednostavljenje u provedbi, koje pogađa i kupce s poviješću (NDCG@12 s 0,0366 na 0,0345). Vremenske značajke računaju se jednom, u trenutku kraja učenja, i iste se koriste za sve primjere, iako se parovi za učenje protežu kroz šest mjeseci. Model zato povezuje kupnje s popularnošću proizvoda kakva je na kraju razdoblja, a ne u trenutku kupnje. Proizvod koji se mnogo kupovao prije pet mjeseci, a danas se više ne prodaje, u učenju se pojavljuje kao pozitivan primjer s niskom nedavnom popularnošću, što je suprotno onome što vrijedi pri preporučivanju. Ispravna izvedba računala bi vremenske značajke u trenutku svakog događaja, a kupcima bez povijesti dala bi zasebnu vrijednost ili ih prepustila popularnosti. Rezultat razine A4 zato ne pokazuje da su vremenske informacije beskorisne, nego da ih treba uvesti bez tog pojednostavljenja.
+Vremenske značajke (A4) smanjuju NDCG@12 za 0,0040 prema A3. Pad se vidi i na validaciji (0,0275 prema 0,0310), pa nije slučajnost testnog tjedna. Najveći je kod kupaca s malo interakcija (Recall@12 s 0,041 na 0,027) i na novim kupnjama (s 0,029 na 0,022), dok na ponovljenim kupnjama rezultat ostaje isti.
+
+Pad ima dva izvora, približno jednakog udjela. Prvi su kupci bez povijesti (18\,\% testnih kupaca): NDCG@12 na njima pada s 0,0131 (A3) na 0,0006 (A4), što daje nešto više od polovice ukupnog pada. Za kupca bez ijednog događaja broj dana od zadnjeg događaja postavljen je na deset godina. Pri učenju takvih kupaca nema, jer svaki kupac iz skupa za učenje ima barem jedan događaj, pa model na njima radi daleko izvan raspona vrijednosti koje je vidio.
+
+Drugi izvor je pojednostavljenje u provedbi, koje pogađa i kupce s poviješću (NDCG@12 s 0,0366 na 0,0345). Vremenske značajke računaju se jednom, u trenutku kraja učenja, i iste se koriste za sve primjere, iako se parovi za učenje protežu kroz šest mjeseci. Model zato povezuje kupnje s popularnošću proizvoda kakva je na kraju razdoblja, a ne u trenutku kupnje. Proizvod koji se mnogo kupovao prije pet mjeseci, a danas se više ne prodaje, u učenju se pojavljuje kao pozitivan primjer s niskom nedavnom popularnošću, što je suprotno onome što vrijedi pri preporučivanju.
+
+Ispravna izvedba računala bi vremenske značajke u trenutku svakog događaja, a kupcima bez povijesti dala bi zasebnu vrijednost ili ih prepustila popularnosti. Rezultat razine A4 zato ne pokazuje da su vremenske informacije beskorisne, nego da ih treba uvesti bez tog pojednostavljenja.
 
 \subsubsection{Usporedba s ostalim modelima}
 
@@ -90,34 +99,41 @@ Najbolja razina, A3 (0,0325), ne razlikuje se značajno od LightFM-a (razlika $-
 
 \subsection{Hladni start, ponovljene i nove kupnje}
 
-Recall@12 po segmentima prikazan je u tablicama~\ref{tab:segmenti_hm}, \ref{tab:segmenti_amazon} i~\ref{tab:segmenti_retailrocket} te zajedno na slici~\ref{fig:segmenti}.
+Recall@12 po segmentima prikazuje slika~\ref{fig:segmenti}, a iste su vrijednosti s brojem kupaca u tablicama~\ref{tab:segmenti_amazon}, \ref{tab:segmenti_retailrocket} i~\ref{tab:segmenti_hm} u dodatku.
 
-\slika{segmenti}{Recall@12 po segmentima na sva tri skupa. Boja pokazuje rezultat u odnosu na najbolji model u retku (najtamnije i podebljano: najbolji), pa se redci mogu usporediti unatoč vrlo različitim skalama. Na Amazonu nema ponovljenih kupnji, a na RetailRocketu sadržajnog modela.}
+\slika{segmenti}{Recall@12 po segmentima na sva tri skupa}{Recall@12 po segmentima na sva tri skupa. Boja pokazuje rezultat u odnosu na najbolji model u retku (najtamnije i podebljano: najbolji), pa se redci mogu usporediti unatoč vrlo različitim skalama. Na Amazonu nema ponovljenih kupnji, a na RetailRocketu sadržajnog modela.}
 
-\paragraph{Ponovljene kupnje.} Na RetailRocketu i H\&M-u model ponovljenih kupnji na tom je segmentu najbolji (Recall@12 0,847 i 0,880). Od naučenih modela najbliže mu dolaze LightFM (0,710 i 0,761), LightGCN na RetailRocketu (0,671) te LightGCN i ALS na H\&M-u (0,777 i 0,753). PureSVD i EASE na tom segmentu postižu od 0,33 do 0,51, a two-tower samo 0,267 na RetailRocketu i 0,449 na H\&M-u. Na Amazonu ponovljenih kupnji nema. Iako ponovljene kupnje čine mali dio testnih parova (4\,\% na H\&M-u), modeli koji ih dobro pogađaju na njima stječu velik dio prednosti, jer je pogodak na ovom segmentu više desetaka puta vjerojatniji nego na novim proizvodima.
+Ponovljene kupnje najlakše je pogoditi. Na RetailRocketu i H\&M-u ondje je najbolji model ponovljenih kupnji, s Recall@12 0,847 i 0,880. Od naučenih modela na RetailRocketu mu je najbliži LightFM (0,710), a na H\&M-u LightGCN (0,777). Two-tower znatno zaostaje, s 0,267 i 0,449. Na Amazonu ponovljenih kupnji nema.
 
-\paragraph{Nove kupnje.} Na proizvodima koje kupac ranije nije kupio svi modeli postižu nizak Recall@12, a malo su bolji od popularnosti. Na H\&M-u popularnost postiže 0,0244, a bolji su od nje samo ALS (0,0278) i EASE (0,0263). LightFM (0,0127), sadržajni model (0,0156), PureSVD (0,0180), LightGCN (0,0190) i two-tower (0,0222) zaostaju za njom. Njihove su liste usmjerene prema proizvodima sličnima onima iz povijesti, a to na ovom segmentu ne pomaže. Na Amazonu je najbolji two-tower (0,0411 prema 0,0391 za popularnost), a na RetailRocketu LightFM (0,0217 prema 0,0157). Personalizacija dakle najviše pomaže pri prepoznavanju onoga što će kupac ponovno kupiti, a znatno manje pri otkrivanju novih proizvoda. LightGCN to dobro pokazuje: na H\&M-u je drugi ukupno, a na novim kupnjama slabiji od popularnosti.
+Takvih je kupnji malo, na H\&M-u samo 4\,\% testnih parova. Ipak, pogodak je ondje više desetaka puta vjerojatniji nego na novim proizvodima, pa modeli koji ih dobro prepoznaju na njima stječu velik dio ukupne prednosti.
 
-\paragraph{Kupci s malo interakcija.} Na Amazonu manje od pet interakcija ima 96\,\% testnih kupaca, pa su rezultati na tom segmentu gotovo jednaki ukupnima. Na H\&M-u segment čini trećinu testnih kupaca, a i ovdje je najbolji ALS (0,041), prema 0,026 za popularnost. Kako je pokazano u tablicama povijesti, kupcima bez ijedne interakcije nijedan model ne preporučuje bitno bolje od popularnosti. Metapodaci kupca, kod LightFM-a i two-towera na H\&M-u, na njima daju lošiji rezultat od popularnosti.
+Kod novih kupnji slika je drukčija. Recall@12 nizak je za sve modele, a jednostavnu popularnost teško je nadmašiti. Na H\&M-u ona postiže 0,0244, a bolji su od nje samo ALS (0,0278) i EASE (0,0263). Ostali modeli preporučuju proizvode slične onima iz povijesti, što ovdje ne pomaže. Na Amazonu je najbolji two-tower (0,0411 prema 0,0391 za popularnost), a na RetailRocketu LightFM (0,0217 prema 0,0157).
 
-\paragraph{Proizvodi s malo interakcija.} Kolaborativni modeli proizvode s manje od pet interakcija u učenju ne poznaju i stavljaju ih iza poznatih, pa na tom segmentu postižu Recall@12 nula na sva tri skupa. Pogađaju ih samo modeli koji proizvod mogu prikazati bez interakcija ili ga preporučiti iz povijesti kupca. Sadržajni model postiže 0,0067 na H\&M-u i 0,0019 na Amazonu, a model ponovljenih kupnji 0,0419 na RetailRocketu (proizvodi koje je kupac pregledao, a zatim stavio u košaricu). LightFM, koji ima metapodatke proizvoda, na Amazonu postiže samo 0,0002. Kod two-tower modela tekst i slike podižu rezultat na tom segmentu s 0,0002 na 0,0021 (razine A1 do A3). Osnovni two-tower s vremenskim značajkama ondje ponovno pada na nulu, vjerojatno zato što takvi proizvodi imaju nisku nedavnu popularnost. Hladni start proizvoda ostaje najslabija točka svih modela.
+Personalizacija dakle bolje prepoznaje što će kupac ponovno kupiti nego što bi mu novo moglo odgovarati. To se dobro vidi kod LightGCN-a, koji je na H\&M-u ukupno drugi, a na novim kupnjama slabiji od popularnosti.
+
+Kupci s manje od pet interakcija na Amazonu čine 96\,\% testnih kupaca, pa se rezultati gotovo podudaraju s ukupnima. Na H\&M-u ih je trećina, a najbolji je ponovno ALS (0,041 prema 0,026 za popularnost). Ako kupac nema nijednu interakciju, nijedan model nije bitno bolji od popularnosti. LightFM i two-tower na H\&M-u takvim kupcima vektor računaju iz metapodataka, a rezultat im je čak lošiji od nje.
+
+Najteži su proizvodi s malo interakcija. Kolaborativni ih modeli ne poznaju i stavljaju ih iza poznatih, pa im je Recall@12 na sva tri skupa nula. Sadržajni model, kojemu interakcije s proizvodom nisu potrebne, postiže 0,0067 na H\&M-u i 0,0019 na Amazonu. Na RetailRocketu 0,0419 postiže model ponovljenih kupnji, jer kupac proizvod često najprije pregleda, a zatim stavi u košaricu.
+
+Two-tower takve proizvode počinje pogađati tek kad dobije tekst i slike: Recall@12 raste s 0,0002 na razini A1 na 0,0021 na razini A3. S vremenskim značajkama ponovno pada na nulu, vjerojatno zato što ti proizvodi imaju nisku nedavnu popularnost. Hladni start proizvoda tako ostaje najslabija točka svih modela.
 
 \subsection{Latencija i memorijski zahtjevi}
 
-Mjerenja stvara skripta \texttt{ucinkovitost.py} (tablice~\ref{tab:ucinkovitost_hm}, \ref{tab:ucinkovitost_amazon} i~\ref{tab:ucinkovitost_retailrocket}). Vrijeme učenja odnosi se na jedno učenje s odabranim hiperparametrima; pretraživanje s 20 pokušaja traje približno dvadeset puta dulje. Latencija je vrijeme jednog upita, od povijesti kupca do liste od 12 proizvoda, mjereno na 1000 nasumičnih testnih kupaca s poviješću (na RetailRocketu ih ima samo 339). Točno rangiranje ocjenjuje sve kandidate na grafičkoj kartici. Za modele koji ocjenu računaju kao unutarnji produkt vektora kupca i proizvoda mjeri se i pretraživanje indeksom HNSW iz biblioteke FAISS na procesoru ($M=32$, $\mathit{ef}_\text{construction}=200$, $\mathit{ef}_\text{search}=128$). Veličina modela obuhvaća sve tenzore i polja koje model drži u memoriji, bez same matrice interakcija. Odnos točnosti i troška na H\&M-u prikazuje slika~\ref{fig:ucinkovitost}.
+Rezultati mjerenja za H\&M nalaze se u tablici~\ref{tab:ucinkovitost_hm}, a za Amazon i RetailRocket u tablicama~\ref{tab:ucinkovitost_amazon} i~\ref{tab:ucinkovitost_retailrocket} u dodatku. Vrijeme učenja odnosi se na jedno učenje s odabranim hiperparametrima; pretraživanje s 20 pokušaja traje približno dvadeset puta dulje. Latencija je vrijeme jednog upita, od povijesti kupca do liste od 12 proizvoda, mjereno na 1000 nasumičnih testnih kupaca s poviješću (na RetailRocketu ih ima samo 339). Točno rangiranje ocjenjuje sve kandidate na grafičkoj kartici. Za modele koji ocjenu računaju kao unutarnji produkt vektora kupca i proizvoda mjeri se i pretraživanje indeksom HNSW iz biblioteke FAISS na procesoru ($M=32$, $\mathit{ef}_\text{construction}=200$, $\mathit{ef}_\text{search}=128$). Veličina modela obuhvaća sve tenzore i polja koje model drži u memoriji, bez same matrice interakcija. Odnos točnosti i troška na H\&M-u prikazuje slika~\ref{fig:ucinkovitost}.
 
-\slika{ucinkovitost}{Točnost i trošak modela na skupu H\&M: NDCG@12 prema veličini modela u memoriji (logaritamska skala) i prema medijanu latencije jednog upita na grafičkoj kartici.}
+\slika{ucinkovitost}{Točnost i trošak modela, H\&M}{Točnost i trošak modela na skupu H\&M: NDCG@12 prema veličini modela u memoriji (logaritamska skala) i prema medijanu latencije jednog upita na grafičkoj kartici.}
 
 \IfFileExists{generirano/ucinkovitost_hm.tex}{\input{generirano/ucinkovitost_hm}}{\dopuniti{učinkovitost za H\&M}}
-
-\IfFileExists{generirano/ucinkovitost_amazon.tex}{\input{generirano/ucinkovitost_amazon}}{}
-
-\IfFileExists{generirano/ucinkovitost_retailrocket.tex}{\input{generirano/ucinkovitost_retailrocket}}{}
 
 \subsubsection{Latencija}
 
 Svi modeli osim EASE-a daju listu za manje od 3~ms (medijan), a 95.\ percentil ostaje ispod 4~ms na H\&M-u i Amazonu. Na RetailRocketu ga PureSVD premašuje (7,5~ms), što je vjerojatno posljedica pojedinačnih zastoja pri mjerenju. Rangiranje svih kandidata (oko $105\,000$ na H\&M-u i $137\,000$ na Amazonu) na grafičkoj kartici dakle nije usko grlo, ni za modele s kojima se najviše računa. EASE je iznimka (oko 13~ms na H\&M-u i RetailRocketu), jer povijest kupca množi gustom matricom težina dimenzija broj proizvoda puta broj proizvoda.
-Pretraživanje HNSW-om na procesoru jednako je brzo kao točno rangiranje na kartici: medijan je između 0,6 i 3,7~ms. Kod kataloga ove veličine indeks zato ne donosi ubrzanje, nego omogućuje posluživanje bez grafičke kartice. Prednost približnog pretraživanja opisana u poglavlju~\ref{ch:rt} postala bi vidljiva tek kod znatno većih asortimana. Indeks se gradi za 3 do 5 sekundi i zauzima 44--78~MB na H\&M-u. Na H\&M-u se top-12 lista HNSW-a gotovo potpuno poklapa s točnom za PureSVD, implicitni ALS i two-tower (0,99--1,00), a za LightGCN 0,97. Na Amazonu i RetailRocketu preklapanje kod PureSVD-a, ALS-a i LightGCN-a iznosi 0,86--0,88, no to nije pogreška indeksa. Oko 12\,\% upita ondje dolazi od kupaca koji imaju povijest samo izvan filtra. Pri točnom rangiranju ti kupci dobivaju popularnost, a pri pretraživanju indeksom nulti vektor, pa je preklapanje najviše 0,88. Za kupce s vektorom HNSW je i ondje praktički točan. Iznimka je LightFM, s preklapanjem 0,73 na H\&M-u i 0,58 na Amazonu. Njegova ocjena sadrži i pomak proizvoda, koji se u indeks unosi kao dodatna dimenzija, pa se norme vektora proizvoda jako razlikuju. Pretraživanje grafom po unutarnjem produktu tada je manje pouzdano. Za LightFM bi indeks trebalo podesiti posebno ili pomak obraditi odvojeno.
+
+Pretraživanje HNSW-om na procesoru jednako je brzo kao točno rangiranje na kartici: medijan je između 0,6 i 3,7~ms. Kod kataloga ove veličine indeks zato ne donosi ubrzanje, nego omogućuje posluživanje bez grafičke kartice. Prednost približnog pretraživanja opisana u poglavlju~\ref{ch:rt} postala bi vidljiva tek kod znatno većih asortimana. Indeks se gradi za 3 do 5 sekundi i zauzima 44--78~MB na H\&M-u.
+
+Na H\&M-u se top-12 lista HNSW-a gotovo potpuno poklapa s točnom za PureSVD, implicitni ALS i two-tower (0,99--1,00), a za LightGCN 0,97. Na Amazonu i RetailRocketu preklapanje kod PureSVD-a, ALS-a i LightGCN-a iznosi 0,86--0,88, no to nije pogreška indeksa. Oko 12\,\% upita ondje dolazi od kupaca koji imaju povijest samo izvan filtra. Pri točnom rangiranju ti kupci dobivaju popularnost, a pri pretraživanju indeksom nulti vektor, pa je preklapanje najviše 0,88. Za kupce s vektorom HNSW je i ondje praktički točan.
+
+Iznimka je LightFM, s preklapanjem 0,73 na H\&M-u i 0,58 na Amazonu. Njegova ocjena sadrži i pomak proizvoda, koji se u indeks unosi kao dodatna dimenzija, pa se norme vektora proizvoda jako razlikuju. Pretraživanje grafom po unutarnjem produktu tada je manje pouzdano. Za LightFM bi indeks trebalo podesiti posebno ili pomak obraditi odvojeno.
 
 \subsubsection{Memorija i vrijeme učenja}
 

@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering\small
+\caption[Ablacija značajki two-tower modela, H\&M]{Ablacija značajki two-tower modela, H\&M; razlike NDCG@12 prema A0 i prema prethodnoj razini s 95\,\% bootstrap intervalom}
+\label{tab:ablacija_hm}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+Razina & Značajke & Recall@12 & NDCG@12 & MAP@12 & $\Delta$ prema A0 & $\Delta$ prema prethodnoj \\
+\midrule
+A0 & ID i povijest & 0{,}0360 & 0{,}0230 & 0{,}0142 & -- & -- \\
+A1 & + metapodaci & 0{,}0471 & 0{,}0320 & 0{,}0214 & 0{,}0090 [0{,}0082; 0{,}0098] & -- \\
+A2 & + tekst & 0{,}0475 & 0{,}0321 & 0{,}0215 & 0{,}0092 [0{,}0084; 0{,}0100] & 0{,}0002 [$-$0{,}0002; 0{,}0005] \\
+A3 & + slike & 0{,}0481 & 0{,}0325 & 0{,}0216 & 0{,}0095 [0{,}0087; 0{,}0103] & 0{,}0003 [$-$$3{,}0\cdot 10^{-5}$; 0{,}0007] \\
+A4 & + vrijeme & 0{,}0417 & 0{,}0285 & 0{,}0193 & 0{,}0055 [0{,}0048; 0{,}0063] & $-$0{,}0040 [$-$0{,}0044; $-$0{,}0035] \\
+\bottomrule
+\end{tabular}}
+\end{table}

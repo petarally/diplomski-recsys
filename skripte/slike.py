@@ -61,6 +61,16 @@ def bz(x, dec=4):
     return f"{x:.{dec}f}".replace(".", ",")
 
 
+def bz_metrika(v):
+    """Kao metrika() u tablicama: tocna nula je 0, a vrlo mala vrijednost pise se potencijom."""
+    if v == 0:
+        return "0"
+    if round(v, 4) == 0:
+        m, _, e = f"{v:.1e}".partition("e")
+        return m.replace(".", ",") + "·10" + str(int(e)).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
+    return bz(v, 3) if v >= 0.0995 else bz(v, 4)
+
+
 def mreza(ax, os="x"):
     ax.grid(axis=os, color=MREZA, linewidth=0.6)
     ax.set_axisbelow(True)
@@ -92,7 +102,7 @@ def bootstrap(x, n=1000, sjeme=0, blok=50):
 def spremi(fig, ime):
     put = IZLAZ / f"slika_{ime}.pdf"
     fig.savefig(put)
-    fig.savefig(IZLAZ.parent.parent / "rezultati" / "slike_pregled" / f"slika_{ime}.png", dpi=130)
+    fig.savefig(KORIJEN / "rezultati" / "slike_pregled" / f"slika_{ime}.png", dpi=130)
     plt.close(fig)
     print("zapisano", put)
 
@@ -249,7 +259,7 @@ def slika_segmenti():
                 if np.isnan(v):
                     ax.text(j, i, "–", ha="center", va="center", fontsize=7, color=SIVA)
                     continue
-                ax.text(j, i, bz(v, 3) if v >= 0.0995 else bz(v, 4), ha="center", va="center", fontsize=6.6,
+                ax.text(j, i, bz_metrika(v), ha="center", va="center", fontsize=6.6,
                         color="white" if rel[i, j] > 0.55 else TEKST,
                         fontweight="bold" if rel[i, j] == 1 else "normal")
         ax.set_yticks(range(len(segs)), [o for _, o in segs], fontsize=7)
@@ -285,10 +295,10 @@ def slika_ucinkovitost():
     a1.set_xscale("log")
     a1.set_xlabel("veličina modela (MB, logaritamska skala)")
     a1.set_ylabel("NDCG@12 (H&M)")
-    a1.yaxis.set_major_formatter(zarez(2))
+    a1.yaxis.set_major_formatter(zarez(3))
     a1.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}".replace(".", ",")))
     a2.set_xlabel("latencija upita, medijan (ms)")
-    a2.xaxis.set_major_formatter(zarez(0))
+    a2.xaxis.set_major_formatter(zarez(1))
     a2.set_xlim(0, max(v["latencija_p50_ms"] for v in u.values()) * 1.15)
     for ax, t in [(a1, "a) točnost i memorija"), (a2, "b) točnost i latencija")]:
         ax.set_title(t, loc="left", fontsize=8.5)
@@ -311,7 +321,7 @@ def slika_pretraga():
     ax.set_xticks(range(len(ms)), [KRATKO[m].replace(" ", "\n", 1) for m in ms])
     ax.tick_params(axis="x", length=0)
     ax.set_ylabel("NDCG@12 na validaciji")
-    ax.yaxis.set_major_formatter(zarez(2))
+    ax.yaxis.set_major_formatter(zarez(3))
     ax.set_ylim(bottom=0)
     mreza(ax, "y")
     h = [plt.Line2D([], [], marker="o", linestyle="", color="#9cc3ef", markersize=4, label="pojedini pokušaj"),

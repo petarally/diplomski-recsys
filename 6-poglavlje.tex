@@ -13,6 +13,7 @@ Hijerarhijski mali svijet~\cite{malkov2020hnsw} gradi slojeve grafova bliskosti.
 
 \begin{figure}[ht]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\small,
   t/.style={circle,fill=gray!55,inner sep=0pt,minimum size=1.6mm},
   p/.style={circle,fill=blue!70,inner sep=0pt,minimum size=2.2mm},
@@ -40,8 +41,8 @@ Hijerarhijski mali svijet~\cite{malkov2020hnsw} gradi slojeve grafova bliskosti.
 \draw[s] (c1) -- (n3);
 \draw[s] (n3) -- (n12);
 \node[right,align=left,font=\footnotesize] at (9.4,0.6) {\textcolor{orange!85!black}{$\bigstar$} upit $z_u$\\[-1pt]\textcolor{blue!70}{$\bullet$} posjećeni vrhovi};
-\end{tikzpicture}
-\caption{Pretraživanje grafom HNSW. Pretraga počinje u gornjem, rijetkom sloju, pohlepno se pomiče prema vrhu najbližem upitu i spušta se u gušći sloj ispod, sve do najnižeg sloja koji sadrži sve proizvode. Tamo se lokalno pretražuje okolina, pa se uspoređuje samo mali dio proizvoda.}
+\end{tikzpicture}}
+\caption[Pretraživanje grafom HNSW]{Pretraživanje grafom HNSW. Pretraga počinje u gornjem, rijetkom sloju, pohlepno se pomiče prema vrhu najbližem upitu i spušta se u gušći sloj ispod, sve do najnižeg sloja koji sadrži sve proizvode. Tamo se lokalno pretražuje okolina, pa se uspoređuje samo mali dio proizvoda.}
 \label{fig:hnsw}
 \end{figure}
 
@@ -55,12 +56,8 @@ Kvaliteta indeksa mjeri se udjelom pravih $K$ najbližih susjeda koje vrati. Tu 
 
 Nova kupnja trebala bi utjecati na preporuke prije sljedećeg potpunog učenja. Mogućnosti ovise o modelu.
 
-\begin{itemize}
-\item \textbf{PureSVD:} $z_u=V_k\T r_u$, što se ažurira zbrajanjem jednog retka matrice $V_k$.
-\item \textbf{Implicitni ALS:} uz fiksne vektore proizvoda ponovno se računa samo vektor promijenjenog kupca, kao u koraku algoritma~\ref{alg:als} (\emph{fold-in}).
-\item \textbf{EASE:} ocjene $r_u\T B$ odmah koriste novu povijest; matrica $B$ osvježava se periodički.
-\item \textbf{LightGCN:} promjena brida utječe na susjedstvo više vrhova i na normalizaciju, pa je potrebna nova propagacija, a za nove vrhove i učenje.
-\item \textbf{LightFM i two-tower:} embedding se računa iz značajki jednim prolazom kroz model, uz uvjet da povijest kupca ulazi kao značajka, a ne samo kroz identifikator.
-\end{itemize}
+Najjednostavnije je kod modela temeljenih na matrici interakcija. PureSVD računa $z_u=V_k\T r_u$, pa se vektor kupca ažurira zbrajanjem jednog retka matrice $V_k$. Implicitni ALS uz fiksne vektore proizvoda ponovno računa samo vektor promijenjenog kupca, kao u koraku algoritma~\ref{alg:als} (\emph{fold-in}). Kod modela EASE ocjene $r_u\T B$ odmah koriste novu povijest, a matrica $B$ osvježava se periodički.
+
+LightGCN je zahtjevniji: promjena brida utječe na susjedstvo više vrhova i na normalizaciju, pa je potrebna nova propagacija, a za nove vrhove i učenje. LightFM i two-tower embedding računaju iz značajki jednim prolazom kroz model, ali samo ako povijest kupca ulazi kao značajka, a ne samo kroz identifikator.
 
 Novi proizvod u kolaborativnim modelima nema smislen embedding do ponovnog učenja. U hibridnim modelima dovoljno je izračunati $z_i$ i dodati ga u indeks. Promjena enkodera proizvoda zahtijeva ponovni izračun svih vektora i gradnju indeksa, a enkoderi kupca i proizvoda moraju uvijek potjecati iz iste verzije modela.

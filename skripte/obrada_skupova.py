@@ -169,9 +169,26 @@ def grafovi(kljuc, df, izlaz):
 
 
 def broj(x, dec=0):
-    """Hrvatski zapis broja za LaTeX."""
+    """Hrvatski zapis broja za LaTeX: decimalni zarez, a razmak izmedju skupina od tri
+    znamenke tek od 10 000 (Hrvatski pravopis, Bjelina): 1657, ali 17 882."""
     cijeli, _, decimale = f"{x:,.{dec}f}".partition(".")
+    if len(cijeli.lstrip("-")) == 5:   # "1,657"
+        cijeli = cijeli.replace(",", "")
     return cijeli.replace(",", "\\,") + (f"{{,}}{decimale}" if decimale else "")
+
+
+def znanstveni(x, dec=2):
+    """Zapis s potencijom za vrlo male vrijednosti: 6,48 * 10^-4."""
+    m, _, e = f"{x:.{dec}e}".partition("e")
+    return f"${m.replace('.', '{,}')}\\cdot 10^{{{int(e)}}}$"
+
+
+def metrika(x, dec=4):
+    """Vrijednost metrike: tocna nula je 0, a pozitivna vrijednost koja bi se zaokruzila na nulu
+    pise se potencijom, da se te dvije ne pomijesaju."""
+    if x == 0:
+        return "0"
+    return znanstveni(x, 1) if round(x, dec) == 0 else broj(x, dec)
 
 
 def latex(rezultati, izlaz):
@@ -180,7 +197,7 @@ def latex(rezultati, izlaz):
         ("Kupci", lambda s: broj(s["kupci"])),
         ("Proizvodi", lambda s: broj(s["proizvodi"])),
         ("Različiti parovi", lambda s: broj(s["parovi"])),
-        ("Gustoća matrice (\\%)", lambda s: broj(s["gustoca_posto"], 4)),
+        ("Gustoća matrice (\\%)", lambda s: znanstveni(s["gustoca_posto"])),
         ("Medijan po kupcu", lambda s: broj(s["medijan_po_kupcu"])),
         ("Medijan po proizvodu", lambda s: broj(s["medijan_po_proizvodu"])),
         ("Kupci s $<5$ događaja (\\%)", lambda s: broj(s["kupci_ispod_praga_posto"], 1)),
@@ -195,8 +212,8 @@ def latex(rezultati, izlaz):
         ("Novi proizvodi u testu (\\%)", lambda s: broj(s["test_proizvodi_novi_posto"], 1)),
     ]
     t = ["\\begin{table}[ht]", "\\centering\\small",
-         "\\caption{Statistike skupova nakon obrade (filtar: najmanje 5 događaja po kupcu i proizvodu)}",
-         "\\label{tab:statistike}", "\\begin{tabular}{l" + "r" * len(SKUPOVI) + "}", "\\toprule",
+         "\\caption[Statistike skupova nakon obrade]{Statistike skupova nakon obrade (filtar: najmanje 5 događaja po kupcu i proizvodu)}",
+         "\\label{tab:statistike}", "\\setlength{\\tabcolsep}{4pt}", "\\begin{tabular}{l" + "r" * len(SKUPOVI) + "}", "\\toprule",
          " & " + " & ".join(v[0] for v in SKUPOVI.values()) + " \\\\", "\\midrule"]
     for ime, f in redci:
         t.append(ime + " & " + " & ".join(
@@ -212,7 +229,7 @@ def latex(rezultati, izlaz):
             t.append(f"\n\\noindent Popunjenost metapodataka za skup {ime}: {popis}.")
         t += ["\\begin{figure}[ht]", "\\centering",
               f"\\includegraphics[width=\\textwidth]{{generirano/{k}_raspodjele.pdf}}",
-              f"\\caption{{Raspodjela broja interakcija po kupcu i po proizvodu, {ime} (logaritamske osi)}}",
+              f"\\caption[Raspodjela broja interakcija, {ime}]{{Raspodjela broja interakcija po kupcu i po proizvodu, {ime} (logaritamske osi)}}",
               "\\end{figure}"]
     (izlaz / "statistike.tex").write_text("\n".join(t) + "\n", encoding="utf-8")
 

@@ -152,7 +152,7 @@ def mjeri(skup, ime):
 def latex(skup, rez):
     ime = SKUPOVI[skup][0]
     t = ["\\begin{table}[ht]", "\\centering\\small",
-         f"\\caption{{Učinkovitost modela, {ime}: vrijeme učenja, latencija jednog upita (ms, p50 / p95; "
+         f"\\caption[Učinkovitost modela, {ime}]{{Učinkovitost modela, {ime}: vrijeme učenja, latencija jednog upita (ms, p50 / p95; "
          f"točno rangiranje svih kandidata na grafičkoj kartici i HNSW na procesoru), veličina modela "
          f"i preklapanje HNSW liste s točnom top-12 listom}}",
          f"\\label{{tab:ucinkovitost_{skup}}}",

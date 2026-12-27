@@ -1,7 +1,8 @@
 \begin{table}[ht]
 \centering\small
-\caption{Statistike skupova nakon obrade (filtar: najmanje 5 događaja po kupcu i proizvodu)}
+\caption[Statistike skupova nakon obrade]{Statistike skupova nakon obrade (filtar: najmanje 5 događaja po kupcu i proizvodu)}
 \label{tab:statistike}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
 \toprule
  & H\&M & Amazon (Video Games) & RetailRocket \\
@@ -10,7 +11,7 @@ Događaji & 31\,788\,324 & 4\,555\,500 & 2\,755\,641 \\
 Kupci & 1\,362\,281 & 2\,766\,656 & 1\,407\,580 \\
 Proizvodi & 104\,547 & 137\,249 & 235\,061 \\
 Različiti parovi & 27\,306\,439 & 4\,555\,500 & 2\,145\,179 \\
-Gustoća matrice (\%) & 0{,}0192 & 0{,}0012 & 0{,}0006 \\
+Gustoća matrice (\%) & $1{,}92\cdot 10^{-2}$ & $1{,}20\cdot 10^{-3}$ & $6{,}48\cdot 10^{-4}$ \\
 Medijan po kupcu & 9 & 1 & 1 \\
 Medijan po proizvodu & 65 & 4 & 3 \\
 Kupci s $<5$ događaja (\%) & 32{,}1 & 95{,}9 & 94{,}2 \\
@@ -31,17 +32,17 @@ Novi proizvodi u testu (\%) & 3{,}7 & 29{,}3 & 9{,}2 \\
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{generirano/hm_raspodjele.pdf}
-\caption{Raspodjela broja interakcija po kupcu i po proizvodu, H\&M (logaritamske osi)}
+\caption[Raspodjela broja interakcija, H\&M]{Raspodjela broja interakcija po kupcu i po proizvodu, H\&M (logaritamske osi)}
 \end{figure}
 
 \noindent Popunjenost metapodataka za skup Amazon (Video Games): naslov 100{,}0\,\%, opis 62{,}3\,\%, cijena 45{,}2\,\%, slika 99{,}9\,\%.
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{generirano/amazon_raspodjele.pdf}
-\caption{Raspodjela broja interakcija po kupcu i po proizvodu, Amazon (Video Games) (logaritamske osi)}
+\caption[Raspodjela broja interakcija, Amazon (Video Games)]{Raspodjela broja interakcija po kupcu i po proizvodu, Amazon (Video Games) (logaritamske osi)}
 \end{figure}
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{generirano/retailrocket_raspodjele.pdf}
-\caption{Raspodjela broja interakcija po kupcu i po proizvodu, RetailRocket (logaritamske osi)}
+\caption[Raspodjela broja interakcija, RetailRocket]{Raspodjela broja interakcija po kupcu i po proizvodu, RetailRocket (logaritamske osi)}
 \end{figure}
