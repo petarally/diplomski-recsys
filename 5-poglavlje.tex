@@ -1,7 +1,7 @@
 \section{Hibridni modeli i dodatne značajke}
 \label{ch:hibridni}
 
-Hibridni modeli spajaju kolaborativni signal s atributima kupaca i proizvoda. Time postaju induktivni: embedding se može izračunati i za entitet kojeg nije bilo u učenju.
+Hibridni modeli uz povijest kupnje koriste i atribute kupaca i proizvoda. Zato embedding mogu izračunati i za kupca ili proizvod kojeg nije bilo u učenju.
 
 \subsection{Faktorizacijski strojevi i LightFM}
 
@@ -53,7 +53,7 @@ Proizvodi s kojima se uspoređuje nazivaju se negativni primjeri. Kad se uzimaju
 
 Opis proizvoda pretvara se u vektor unaprijed naučenim jezičnim modelom, primjerice varijantom modela Sentence-BERT~\cite{reimers2019sbert} koji se temelji na BERT-u~\cite{devlin2019bert}. Za fotografije dolaze u obzir konvolucijske mreže poput ResNeta~\cite{he2016resnet} ili model CLIP~\cite{radford2021clip}, koji tekst i sliku preslikava u isti prostor.
 
-Te se reprezentacije koriste na dva načina. U samostalnom sadržajnom modelu kupac je prosjek vektora kupljenih proizvoda, $z_u=\frac{1}{|\I_u|}\sum_{i\in\I_u}c_i$, gdje je $c_i$ sadržajni vektor. Takav model ne uči iz tuđih kupnji, ali radi i za posve nove proizvode. Druga je mogućnost da sadržajni vektor bude ulaz u enkoder proizvoda: $c_i$ se tada konkatenira s embeddinzima identifikatora i kategorija i prolazi kroz višeslojni perceptron.
+Te se reprezentacije koriste na dva načina. U samostalnom sadržajnom modelu kupac je prosjek vektora kupljenih proizvoda, $z_u=\frac{1}{|\I_u|}\sum_{i\in\I_u}c_i$, gdje je $c_i$ sadržajni vektor. Takav model ne uči iz tuđih kupnji, ali radi i za posve nove proizvode. Druga je mogućnost da sadržajni vektor bude ulaz u enkoder proizvoda: $c_i$ se tada spaja s embeddinzima identifikatora i kategorija i prolazi kroz neuronsku mrežu.
 
 Sadržajni enkoderi u prvoj se fazi drže zamrznutima, a vektori se računaju jednom, što bitno smanjuje trošak učenja. Sličnost koju hvataju ne mora odgovarati kupovnoj: dva vizualno slična artikla mogu biti zamjene, dok se komplementarni artikli često vizualno razlikuju.
 
@@ -65,7 +65,26 @@ Jačina i starost interakcije mogu se spojiti u težinu
 w_{ui}=\sum_{(u,i,e,t)\in\D,\;t<T}\beta_e\cdot 2^{-(T-t)/h},
 \label{eq:tezina}
 \end{equation}
-gdje je $\beta_e$ težina vrste događaja, a $h$ vrijeme poluraspada. Vremenska dinamika preferencija pokazala se važnim izvorom informacije~\cite{koren2009temporal}. Modeli je uključuju na različite načine (tablica~\ref{tab:znacajke}): implicitni ALS kroz pouzdanost $c_{ui}=1+\alpha w_{ui}$, PureSVD i EASE kroz elemente matrice $R$, BPR i LightGCN kroz vjerojatnost uzorkovanja para, a two-tower model kroz ponderiranje gubitka ili kao izravne ulazne značajke (dani od zadnje kupnje, tjedan u godini, starost artikla).
+gdje je $\beta_e$ težina vrste događaja, a $h$ vrijeme poluraspada: nakon $h$ dana interakcija vrijedi upola manje (slika~\ref{fig:poluraspad}). Vremenska dinamika preferencija pokazala se važnim izvorom informacije~\cite{koren2009temporal}. Modeli je uključuju na različite načine (tablica~\ref{tab:znacajke}): implicitni ALS kroz pouzdanost $c_{ui}=1+\alpha w_{ui}$, PureSVD i EASE kroz elemente matrice $R$, BPR i LightGCN kroz vjerojatnost uzorkovanja para, a two-tower model kroz ponderiranje gubitka ili kao izravne ulazne značajke (dani od zadnje kupnje, tjedan u godini, starost artikla).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=0.055cm,y=3.2cm]
+\foreach \y/\l in {0/0,0.25/{0{,}25},0.5/{0{,}5},0.75/{0{,}75},1/1}{\draw[gray!25] (0,\y)--(180,\y); \node[left] at (0,\y) {$\l$};}
+\foreach \x in {0,30,60,90,120,150,180} \draw[gray] (\x,0)--(\x,-0.025) node[below,text=black] {\x};
+\draw[gray] (0,0)--(180,0);
+\draw[thick,gray] (0,1)--(180,1) node[right,text=black] {$h=\infty$};
+\draw[thick,blue!70,domain=0:180,samples=120] plot (\x,{pow(2,-\x/90)}) node[right,text=black] {$h=90$};
+\draw[thick,green!45!black,domain=0:180,samples=120] plot (\x,{pow(2,-\x/30)});
+\node[right] at (46,0.39) {$h=30$};
+\draw[thick,orange!85!black,domain=0:180,samples=160] plot (\x,{pow(2,-\x/7)});
+\node[right] at (9,0.42) {$h=7$};
+\node at (90,-0.24) {starost interakcije $T-t$ (dani)};
+\node[rotate=90] at (-24,0.5) {težina};
+\end{tikzpicture}
+\caption[Težina interakcije prema starosti]{Kako težina interakcije pada sa starošću za četiri poluraspada $h$ koja se ispituju u radu (uz $\beta_e=1$). Uz $h=7$ kupnja stara mjesec dana gotovo više ne utječe na preporuke, a uz $h=\infty$ sve kupnje vrijede jednako.}
+\label{fig:poluraspad}
+\end{figure}
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}

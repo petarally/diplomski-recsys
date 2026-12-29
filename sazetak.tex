@@ -9,15 +9,14 @@ U teorijskom dijelu izlažu se matematičke osnove svakog pristupa: singularna d
 
 Eksperimenti se provode na tri javna skupa podataka (H\&M, Amazon Video Games i RetailRocket) uz kronološku podjelu na skup za učenje i skup za testiranje. Na two-tower modelu provode se ablacijski eksperimenti u kojima se postupno dodaju metapodaci, tekst, slike i vremenske značajke, kako bi se učinak arhitekture odvojio od učinka dodatnih podataka. Modeli se vrednuju metrikama Recall@$K$, NDCG@$K$ i MAP@$K$, zasebno za ponovljene i nove kupnje te za kupce i proizvode s malo interakcija. Uspoređuju se i latencija inferencije, memorijski zahtjevi i trošak osvježavanja reprezentacija.
 
-Nijedan model nije najbolji na svim skupovima: na H\&M-u je najbolji implicitni ALS, na RetailRocketu preporučivanje ranije viđenih proizvoda, a na Amazonu, s malom prednošću, two-tower model. Grafovski model LightGCN jedini je na sva tri skupa među najboljim kolaborativnim modelima. Razlike među modelima ponajviše ovise o udjelu kupaca s poviješću kupnje, a jednostavni modeli ostaju vrlo konkurentni. Ablacija pokazuje da two-tower model sam po sebi ne nadmašuje matričnu faktorizaciju, a da najveći dio poboljšanja donose metapodaci; tekst i slike pomažu uglavnom kod proizvoda s malo interakcija. Na novim kupnjama i kod hladnog starta svi modeli tek malo nadmašuju popularnost. Gotovo svi modeli daju preporuke za manje od 3~ms, pa točnost i trošak na ovim skupovima nisu u sukobu.
+Nijedan model nije najbolji na svim skupovima: na H\&M-u je najbolji implicitni ALS, na RetailRocketu preporučivanje ranije viđenih proizvoda, a na Amazonu, s malom prednošću, two-tower model. Grafovski model LightGCN jedini je na sva tri skupa među najboljim kolaborativnim modelima. Razlike među modelima ponajviše ovise o udjelu kupaca s poviješću kupnje, a jednostavni modeli ostaju vrlo konkurentni. Ablacija pokazuje da two-tower model sam po sebi ne nadmašuje matričnu faktorizaciju, a da najveći dio poboljšanja donose metapodaci; tekst i slike pomažu uglavnom kod proizvoda s malo interakcija. Na novim kupnjama prednost pred popularnošću je mala, a na H\&M-u je većina modela i ne dostiže; kupcima bez povijesti nijedan model ne preporučuje bitno bolje od nje. Gotovo svi modeli daju preporuke za manje od 3~ms, pa točnost i trošak na ovim skupovima nisu u sukobu.
 
 \end{abstract}
 \begin{small}
 \textbf{Ključne riječi} : sustavi preporučivanja, embeddinzi, maloprodaja, matrična faktorizacija, grafovske neuronske mreže, two-tower model, hladni start
 \end{small}
 
-\bigskip
-
+\clearpage
 \selectlanguage{english}
 \begin{abstract}
 
@@ -29,7 +28,7 @@ The theoretical part presents the mathematical foundations of each approach: the
 
 Experiments are carried out on three public datasets (H\&M, Amazon Video Games and RetailRocket) using a chronological train--test split. Ablation experiments on the two-tower model add metadata, text, images and temporal features incrementally, in order to separate the effect of the architecture from the effect of additional data. Models are evaluated with Recall@$K$, NDCG@$K$ and MAP@$K$, separately for repeat and new purchases and for customers and products with few interactions. Inference latency, memory requirements and the cost of refreshing representations are compared as well.
 
-No model is best on all datasets: implicit ALS is best on H\&M, recommending previously viewed products on RetailRocket, and the two-tower model, by a small margin, on Amazon. The graph-based LightGCN is the only model that ranks among the best collaborative models on all three datasets. Differences between models depend mostly on the share of customers with purchase history, and simple models remain highly competitive. The ablation shows that the two-tower architecture alone does not outperform matrix factorization and that most of the improvement comes from metadata; text and images help mainly for products with few interactions. For new purchases and in the cold-start setting all models are only slightly better than popularity. Almost all models produce recommendations in under 3~ms, so on these datasets accuracy and cost are not in conflict.
+No model is best on all datasets: implicit ALS is best on H\&M, recommending previously viewed products on RetailRocket, and the two-tower model, by a small margin, on Amazon. The graph-based LightGCN is the only model that ranks among the best collaborative models on all three datasets. Differences between models depend mostly on the share of customers with purchase history, and simple models remain highly competitive. The ablation shows that the two-tower architecture alone does not outperform matrix factorization and that most of the improvement comes from metadata; text and images help mainly for products with few interactions. For new purchases the advantage over popularity is small, and on H\&M most models do not even reach it; for customers without purchase history no model is substantially better than popularity. Almost all models produce recommendations in under 3~ms, so on these datasets accuracy and cost are not in conflict.
 
 \end{abstract}
 \begin{small}

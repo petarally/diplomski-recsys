@@ -1,7 +1,21 @@
 \section{Preporučivanje u stvarnom vremenu}
 \label{ch:rt}
 
-Sustavi s velikim asortimanom obično rade u dvije faze: brzi model dohvaća nekoliko stotina kandidata, a složeniji ih model ponovno rangira~\cite{covington2016youtube}. Modeli oblika $s(u,i)=z_u\T z_i$ prirodni su za prvu fazu.
+Sustavi s velikim asortimanom obično rade u dvije faze: brzi model dohvaća nekoliko stotina kandidata, a složeniji ih model ponovno rangira~\cite{covington2016youtube} (slika~\ref{fig:faze}). Modeli oblika $s(u,i)=z_u\T z_i$ prirodni su za prvu fazu.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,b/.style={draw=blue!50,fill=blue!10,rounded corners=2pt,align=center,minimum width=2.7cm},
+  s/.style={-{Stealth},thick,gray}]
+\node[b,minimum height=2.8cm] (k) at (0,0) {cijeli katalog\\(deseci tisuća\\proizvoda)};
+\node[b,minimum height=1.8cm] (c) at (5.5,0) {kandidati\\(nekoliko stotina)};
+\node[b,minimum height=1cm,draw=orange!80!black,fill=orange!25] (l) at (11.2,0) {lista za kupca\\(npr.\ 12)};
+\draw[s] (k)--(c) node[midway,above,text=black,align=center] {1. dohvat\\(brzi model)};
+\draw[s] (c)--(l) node[midway,above,text=black,align=center] {2. rangiranje\\(složeniji model)};
+\end{tikzpicture}
+\caption[Dvije faze preporučivanja]{Dvije faze preporučivanja. Brzi model iz cijelog kataloga izdvaja kandidate, a složeniji ih zatim preciznije poreda. Modeli u ovom radu odgovaraju prvoj fazi.}
+\label{fig:faze}
+\end{figure}
 
 \subsection{Približno pretraživanje najbližih susjeda}
 
@@ -48,7 +62,7 @@ Hijerarhijski mali svijet~\cite{malkov2020hnsw} gradi slojeve grafova bliskosti.
 
 \subsubsection{FAISS}
 
-FAISS~\cite{johnson2021faiss} je biblioteka za pretraživanje sličnosti. Invertirani indeks (IVF) dijeli vektore u ćelije oko centroida i pri upitu pretražuje samo $n_{\text{probe}}$ najbližih. Kvantizacija produkta~\cite{jegou2011pq} dijeli vektor na $M_s$ podvektora i svaki zamjenjuje indeksom centroida, pa s 256 centroida po potprostoru vektor zauzima $M_s$ bajtova umjesto $4d$.
+FAISS~\cite{johnson2021faiss} je biblioteka za pretraživanje sličnosti. Uz HNSW nudi i indekse koji vektore razvrstaju u skupine pa pretražuju samo one najbliže upitu, te postupke koji vektore sažimaju da zauzmu manje memorije~\cite{jegou2011pq}. U ovom se radu koristi samo HNSW.
 
 Kvaliteta indeksa mjeri se udjelom pravih $K$ najbližih susjeda koje vrati. Tu pogrešku treba mjeriti odvojeno od točnosti preporuka, kako se gubitak zbog indeksa ne bi pripisao modelu.
 

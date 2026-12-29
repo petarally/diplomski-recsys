@@ -11,6 +11,7 @@ skripte/preporuke/modeli.py   svi modeli
 skripte/embeddinzi.py         tekstualni i slikovni vektori proizvoda
 skripte/eksperiment.py        pretrazivanje hiperparametara i test
 skripte/tablice_rezultata.py  tocnost, segmenti i ablacija
+skripte/tablica_hiperparametara.py  odabrani hiperparametri
 skripte/analiza_povijesti.py  tocnost prema povijesti kupca, pokrivenost
 skripte/ucinkovitost.py       latencija, velicina modela, HNSW
 skripte/slike.py              grafovi u poglavlju 8
@@ -36,6 +37,7 @@ python skripte/eksperiment.py --skup <skup> --pokusaji 20
 python skripte/eksperiment.py --skup hm --pokusaji 10 \
     --modeli twotower_A0 twotower_A1 twotower_A2 twotower_A3 twotower_A4
 python skripte/tablice_rezultata.py --skup <skup>
+python skripte/tablica_hiperparametara.py
 python skripte/analiza_povijesti.py --skup <skup>
 python skripte/ucinkovitost.py --skup <skup>
 python skripte/slike.py

@@ -32,7 +32,7 @@ DeepWalk~\cite{perozzi2014deepwalk} generira slučajne šetnje po grafu i tretir
 
 node2vec~\cite{grover2016node2vec} dodaje dva parametra kojima se određuje hoće li šetnja ostajati blizu polaznog vrha ili se udaljavati od njega.
 
-Ove su metode i same srodne faktorizaciji: skip-gram s negativnim uzorkovanjem implicitno faktorizira pomaknutu matricu točkaste uzajamne informacije~\cite{levy2014neural}, a za DeepWalk i node2vec ta se matrica može izraziti preko matrice grafa~\cite{qiu2018netmf}. Njihovo je ograničenje za preporučivanje transduktivnost: novi vrh nema embedding dok se učenje ne ponovi.
+I ove su metode srodne faktorizaciji: može se pokazati da posredno faktoriziraju matricu izvedenu iz grafa~\cite{levy2014neural,qiu2018netmf}. Za preporučivanje ih ograničava to što novi vrh nema embedding dok se učenje ne ponovi.
 
 \subsection{LightGCN i veza s matričnom faktorizacijom}
 
@@ -48,6 +48,70 @@ E=\sum_{k=0}^{K_L}\alpha_kE^{(k)}=\left(\sum_{k=0}^{K_L}\alpha_k\tilde A^k\right
 \end{equation}
 gdje je $K_L$ broj slojeva. Jedini parametri jesu početni embeddinzi $E^{(0)}$, koji se uče kriterijem BPR~\eqref{eq:bpr} uz regularizaciju nad $E^{(0)}$.
 
-Bez ijednog sloja ($K_L=0$) model je upravo matrična faktorizacija učena BPR kriterijem. Sa slojevima embedding svakog kupca i proizvoda postaje prosjek vlastitog vektora i vektora susjeda na sve većoj udaljenosti, čime se informacija širi grafom.
+Bez ijednog sloja ($K_L=0$) model je upravo matrična faktorizacija učena BPR kriterijem. Sa slojevima embedding svakog kupca i proizvoda postaje prosjek vlastitog vektora i vektora susjeda na sve većoj udaljenosti, čime se informacija širi grafom (slika~\ref{fig:propagacija}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,v/.style={circle,draw,minimum size=6mm,inner sep=0pt}]
+\begin{scope}[shift={(0,0)}]
+\node[v,fill=orange!75] (u1) at (0,2) {$u_1$};
+\node[v,fill=white,text=gray] (u2) at (0,1) {$u_2$};
+\node[v,fill=white,text=gray] (u3) at (0,0) {$u_3$};
+\node[v,fill=white,text=gray] (i1) at (1.7,2) {$i_1$};
+\node[v,fill=white,text=gray] (i2) at (1.7,1) {$i_2$};
+\node[v,fill=white,text=gray] (i3) at (1.7,0) {$i_3$};
+\draw[gray!50] (u1)--(i1);
+\draw[gray!50] (u1)--(i2);
+\draw[gray!50] (u2)--(i2);
+\draw[gray!50] (u2)--(i3);
+\draw[gray!50] (u3)--(i3);
+\node at (0.85,-0.85) {$K_L=0$};
+\end{scope}
+\begin{scope}[shift={(3.5,0)}]
+\node[v,fill=orange!75] (u1) at (0,2) {$u_1$};
+\node[v,fill=white,text=gray] (u2) at (0,1) {$u_2$};
+\node[v,fill=white,text=gray] (u3) at (0,0) {$u_3$};
+\node[v,fill=blue!35] (i1) at (1.7,2) {$i_1$};
+\node[v,fill=blue!35] (i2) at (1.7,1) {$i_2$};
+\node[v,fill=white,text=gray] (i3) at (1.7,0) {$i_3$};
+\draw[thick,blue!60] (u1)--(i1);
+\draw[thick,blue!60] (u1)--(i2);
+\draw[gray!50] (u2)--(i2);
+\draw[gray!50] (u2)--(i3);
+\draw[gray!50] (u3)--(i3);
+\node at (0.85,-0.85) {$K_L=1$};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\node[v,fill=orange!75] (u1) at (0,2) {$u_1$};
+\node[v,fill=blue!35] (u2) at (0,1) {$u_2$};
+\node[v,fill=white,text=gray] (u3) at (0,0) {$u_3$};
+\node[v,fill=blue!35] (i1) at (1.7,2) {$i_1$};
+\node[v,fill=blue!35] (i2) at (1.7,1) {$i_2$};
+\node[v,fill=white,text=gray] (i3) at (1.7,0) {$i_3$};
+\draw[thick,blue!60] (u1)--(i1);
+\draw[thick,blue!60] (u1)--(i2);
+\draw[thick,blue!60] (u2)--(i2);
+\draw[gray!50] (u2)--(i3);
+\draw[gray!50] (u3)--(i3);
+\node at (0.85,-0.85) {$K_L=2$};
+\end{scope}
+\begin{scope}[shift={(10.5,0)}]
+\node[v,fill=orange!75] (u1) at (0,2) {$u_1$};
+\node[v,fill=blue!35] (u2) at (0,1) {$u_2$};
+\node[v,fill=white,text=gray] (u3) at (0,0) {$u_3$};
+\node[v,fill=blue!35] (i1) at (1.7,2) {$i_1$};
+\node[v,fill=blue!35] (i2) at (1.7,1) {$i_2$};
+\node[v,fill=blue!35] (i3) at (1.7,0) {$i_3$};
+\draw[thick,blue!60] (u1)--(i1);
+\draw[thick,blue!60] (u1)--(i2);
+\draw[thick,blue!60] (u2)--(i2);
+\draw[thick,blue!60] (u2)--(i3);
+\draw[gray!50] (u3)--(i3);
+\node at (0.85,-0.85) {$K_L=3$};
+\end{scope}
+\end{tikzpicture}
+\caption[Širenje informacije slojevima LightGCN-a]{Širenje informacije u grafu sa slike~\ref{fig:graf}. Plavo su vrhovi čiji početni vektori ulaze u embedding kupca $u_1$ (narančasto). Bez slojeva kupac ima samo vlastiti vektor, s jednim slojem dobiva i vektore kupljenih proizvoda, s dva i vektor kupca sličnog ukusa, a s tri i proizvod $i_3$ koji je taj kupac kupio.}
+\label{fig:propagacija}
+\end{figure}
 
 Uz previše slojeva embeddinzi postaju međusobno preslični (\emph{pretjerano zaglađivanje}), pa se obično koristi od jedan do četiri sloja. Slučaj $K_L=0$ u eksperimentima služi kao kontrola kojom se mjeri doprinos same propagacije.

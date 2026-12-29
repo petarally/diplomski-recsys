@@ -42,7 +42,7 @@ Skup Amazon pokazuje se vrlo rijetkim: polovica kupaca ima samo jednu recenziju,
 
 Skup H\&M znatno je gušći: medijan je 9 kupnji po kupcu, a manje od pet kupnji ima oko trećine kupaca. Filtar zadržava 96\,\% transakcija. Tablice kupaca i artikala sadrže $1\,371\,980$ kupaca i $105\,542$ artikla, a u transakcijama se pojavljuje njih $1\,362\,281$, odnosno $104\,547$. U testnom tjednu kupuje $68\,984$ kupaca, od kojih samo 14\,\% ima manje od pet ranijih kupnji. Ponovljeni parovi čine tek 4\,\% testnih parova, a novi proizvodi oko 4\,\% proizvoda u testu. Opis ima 99,6\,\% artikala, a dob 98,8\,\% kupaca.
 
-RetailRocket je po raspodjeli bliži Amazonu: 94\,\% posjetitelja ima manje od pet događaja, a polovica samo jedan. Pregledi čine 97\,\% događaja, dodavanja u košaricu 2,5\,\%, a kupnje 0,8\,\%. Filtar zadržava $63\,111$ posjetitelja i $35\,009$ proizvoda. U testnom tjednu 97\,\% posjetitelja ima manje od pet ranijih događaja, pa je i ovaj skup prije svega ispit rada s malo interakcija.
+RetailRocket je po raspodjeli bliži Amazonu: 94\,\% posjetitelja ima manje od pet događaja, a polovica samo jedan. Pregledi čine 97\,\% događaja, dodavanja u košaricu 2,5\,\%, a kupnje 0,8\,\%. Filtar zadržava $63\,111$ posjetitelja i $35\,009$ proizvoda. U testnom tjednu 97\,\% posjetitelja ima manje od pet ranijih događaja, pa je i ovaj skup prije svega ispit rada s malo interakcija. Podaci o testnom razdoblju u tablici odnose se na sve događaje, uključujući preglede. Vrednovanje obuhvaća samo posjetitelje koji su u testnom tjednu barem jedan proizvod iz skupa kandidata dodali u košaricu ili kupili, a takvih je $1722$.
 
 \subsubsection{Podjela podataka}
 
@@ -75,7 +75,7 @@ Kolaborativni modeli uče se samo na kupcima i proizvodima s najmanje 5 interakc
 
 Pri preporučivanju se za svakog kupca koristi cijela njegova povijest nad proizvodima koje model poznaje, a ne samo filtrirani dio. Ako takve povijesti nema, kolaborativni modeli preporučuju proizvode najpopularnije u zadnjih 30 dana.
 
-Svi modeli rangiraju isti skup kandidata. Čine ga proizvodi dostupni u razdoblju učenja i proizvodi koji se prvi put pojavljuju u testnom razdoblju, a imaju metapodatke. Modeli bez sadržajnih značajki tim novim proizvodima dodjeljuju ocjenu nula.
+Svi modeli rangiraju isti skup kandidata. Čine ga proizvodi dostupni u razdoblju učenja i proizvodi koji se prvi put pojavljuju u testnom razdoblju, a imaju metapodatke. Modeli bez sadržajnih značajki tim novim proizvodima dodjeljuju ocjenu nula. Za RetailRocket se metapodaci ne koriste, pa se proizvodi koji se prvi put pojavljuju u testnom razdoblju ondje ne vrednuju.
 
 Skup H\&M vrlo je velik, pa se razvoj provodi na zadnjih 6 mjeseci, uz isti testni tjedan kao na cijelom skupu. Skup za učenje tada ima $7\,884\,738$ transakcija i $733\,358$ kupaca, a nakon filtra ostaje $447\,296$ kupaca i $35\,225$ artikala. U tom razdoblju 18\,\% testnih kupaca nema nijednu kupnju, a 33\,\% ima ih manje od pet. Statistike iz tablice~\ref{tab:statistike} odnose se na cijeli skup.
 
@@ -105,17 +105,39 @@ Mjera MAP polazi od preciznosti $P_k$, udjela pogodaka među prvih $k$ mjesta. Z
 \[
 \mathrm{AP@}K=\frac{1}{\min(|G_u|,K)}\sum_{k=1}^{K}P_k\,\mathrm{rel}_k,
 \]
-a MAP@$K$ prosjek je tih vrijednosti po svim kupcima. Tako se računa i na natjecanju na skupu H\&M. I ostale se mjere uprosječuju po kupcima.
+a MAP@$K$ prosjek je tih vrijednosti po svim kupcima. Tako se računa i na natjecanju na skupu H\&M. I ostale se mjere uprosječuju po kupcima. Izračun na malom primjeru prikazuje slika~\ref{fig:metrike}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  a/.style={draw=gray,fill=gray!10,rounded corners=2pt,minimum width=1.75cm,minimum height=7mm},
+  h/.style={a,draw=green!45!black,fill=green!20}]
+\node[left] at (-1.1,0) {preporuke ($K=5$)};
+\foreach \x/\i/\st in {0/košulja/h,2/hlače/a,4/remen/a,6/sako/h,8/čarape/a} \node[\st] at (\x,0) {\i};
+\foreach \x/\k in {0/1,2/2,4/3,6/4,8/5} \node at (\x,0.62) {\k.};
+\node[left] at (-1.1,-1.15) {kupac je kupio};
+\node[h] at (0,-1.15) {košulja}; \node[h] at (2,-1.15) {sako}; \node[a] at (4,-1.15) {haljina};
+\node[right,text=gray] at (5,-1.15) {haljina nije pogođena};
+\end{tikzpicture}
+
+\medskip
+{\scriptsize
+$\mathrm{Recall@}5=\dfrac{2}{3}\approx0{,}67$\quad
+$\mathrm{NDCG@}5=\dfrac{1+1/\log_2 5}{1+1/\log_2 3+1/\log_2 4}\approx0{,}67$\quad
+$\mathrm{AP@}5=\dfrac{1}{3}\Big(\dfrac11+\dfrac24\Big)=0{,}50$}
+\caption[Primjer izračuna metrika]{Izmišljen primjer izračuna metrika za jednog kupca. Pogođena su dva od tri kupljena proizvoda, na prvom i četvrtom mjestu. Da je sako bio drugi na listi, Recall bi ostao isti, a NDCG i AP bili bi veći.}
+\label{fig:metrike}
+\end{figure}
 
 Rezultati se navode za $K=12$, kao na natjecanju, i za $K=50$. Rangira se cijeli skup kandidata, bez uzorkovanja negativa, jer uzorkovane metrike mogu promijeniti poredak modela~\cite{krichene2020sampled}.
 
 Osim ukupnog rezultata promatraju se četiri segmenta: ponovljene kupnje, nove kupnje, kupci s manje od 5 interakcija i proizvodi s manje od 5 interakcija u skupu za učenje. Kod segmenata određenih kupnjom ili proizvodom skup $G_u$ ograničava se na odgovarajuće proizvode.
 
-Dva se modela uspoređuju prema razlikama po kupcu, za koje se računa bootstrap interval pouzdanosti od 95\,\%.
+Dva se modela uspoređuju prema razlikama po kupcu, za koje se računa bootstrap interval pouzdanosti od 95\,\%: testni se kupci mnogo puta nasumično ponovno odaberu, a interval obuhvaća srednjih 95\,\% tako dobivenih razlika. Ako ne sadrži nulu, razlika vjerojatno nije slučajna.
 
 \subsubsection{Podešavanje hiperparametara}
 
-Svi modeli dobivaju jednak proračun od 20 pokušaja nasumičnog pretraživanja unutar granica iz tablice~\ref{tab:hiperparametri}, a kriterij je NDCG@12 na validacijskom skupu. Svaki se model uči jednom, s fiksnim sjemenom generatora slučajnih brojeva. Jednak tretman svih modela odgovor je na prigovore iz ranijih radova~\cite{dacrema2019progress,rendle2020ncf}.
+Svi modeli dobivaju jednak proračun od 20 pokušaja nasumičnog pretraživanja unutar granica iz tablice~\ref{tab:hiperparametri}, a kriterij je NDCG@12 na validacijskom skupu. Odabrane vrijednosti navedene su u tablici~\ref{tab:odabrani_hp} u dodatku. Svaki se model uči jednom, s fiksnim sjemenom generatora slučajnih brojeva. Jednak tretman svih modela odgovor je na prigovore iz ranijih radova~\cite{dacrema2019progress,rendle2020ncf}.
 
 \begin{table}[ht]
 \centering\small
@@ -139,7 +161,7 @@ Vrijeme & $h\in\{7;\,30;\,90;\,\infty\}$ dana \\
 
 \subsubsection{Provedba modela}
 
-Svi modeli osim PureSVD-a (randomizirani SVD iz biblioteke scikit-learn) napisani su u PyTorchu i uče se na grafičkoj kartici. Implicitni ALS slijedi postupak Hua i suradnika~\cite{hu2008collaborative} s 15 izmjena, a pouzdanost je $c_{ui}=1+\alpha w_{ui}$. EASE se računa u zatvorenom obliku~\cite{steck2019ease}. LightGCN~\cite{he2020lightgcn} uči se 40 epoha gubitkom BPR~\cite{rendle2009bpr}. U svakom koraku učenja širi se cijeli graf, pa trajanje epohe raste s brojem koraka. Zato je broj koraka po epohi ograničen na 100, a veličina grupe se povećava tako da epoha i dalje obuhvati otprilike onoliko parova koliko ih ima u skupu za učenje. Na skupovima Amazon i RetailRocket epoha s osnovnom grupom od $8192$ para ima manje od 100 koraka, pa ih ograničenje ne mijenja. Na skupu H\&M (oko 6 milijuna parova nakon filtra) grupa raste na oko $62\,000$ parova, čime se trajanje jednog pokušaja skraćuje s nekoliko sati na 1 do 5 minuta bez propagacije, oko 11 minuta s jednim slojem i oko 30 minuta s tri sloja (s $d=256$). Svih 20 pokušaja na H\&M-u trajalo je oko 5 sati.
+Svi modeli osim PureSVD-a (randomizirani SVD iz biblioteke scikit-learn) napisani su u PyTorchu i uče se na grafičkoj kartici. Implicitni ALS slijedi postupak Hua i suradnika~\cite{hu2008collaborative} s 15 izmjena, a pouzdanost je $c_{ui}=1+\alpha w_{ui}$. EASE se računa u zatvorenom obliku~\cite{steck2019ease}. LightGCN~\cite{he2020lightgcn} uči se 40 epoha gubitkom BPR~\cite{rendle2009bpr}. U svakom koraku učenja širi se cijeli graf, pa trajanje epohe raste s brojem koraka. Zato je broj koraka po epohi ograničen na 100, a veličina grupe se povećava tako da epoha i dalje obuhvati otprilike onoliko parova koliko ih ima u skupu za učenje. Na skupovima Amazon i RetailRocket epoha s osnovnom grupom od $8192$ para ima manje od 100 koraka, pa ih ograničenje ne mijenja. Na skupu H\&M (oko 6 milijuna parova nakon filtra) grupa raste na oko $62\,000$ parova, čime se trajanje jednog pokušaja skraćuje s nekoliko sati na najviše oko pola sata, a svih 20 pokušaja trajalo je oko 5 sati.
 
 LightFM~\cite{kula2015lightfm} je reimplementiran jer se izvorna biblioteka na korištenom računalu ruši. Gubitak WARP aproksimira se s 32 nasumična negativna primjera: težina primjera je $\log(1+\hat r)$, gdje se rang $\hat r$ procjenjuje iz udjela negativnih primjera koji krše marginu.
 
@@ -151,14 +173,23 @@ Kolaborativni modeli i LightFM kupce izvan filtriranog skupa predstavljaju ponde
 
 \subsubsection{Ablacija značajki}
 
-Na two-tower modelu značajke se dodaju kumulativno:
-\begin{description}
-\item[A0] identifikatori i povijest kupnje,
-\item[A1] A0 i metapodaci kupaca i proizvoda,
-\item[A2] A1 i tekstualni embeddinzi,
-\item[A3] A2 i slikovni embeddinzi,
-\item[A4] A3 i vremenske značajke.
-\end{description}
+Na two-tower modelu značajke se dodaju postupno, od A0 do A4 (slika~\ref{fig:razine}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,b/.style={draw=white,line width=0.8pt,minimum width=2.35cm,minimum height=5.5mm,inner sep=1pt}]
+\foreach \r in {0,...,4}{
+  \node at (2.45*\r,-0.5) {A\r};
+  \node[b,fill=gray!25] at (2.45*\r,0) {ID i povijest};}
+\foreach \r in {1,...,4} \node[b,fill=blue!15] at (2.45*\r,0.55) {metapodaci};
+\foreach \r in {2,...,4} \node[b,fill=blue!28] at (2.45*\r,1.1) {tekst};
+\foreach \r in {3,4} \node[b,fill=blue!42] at (2.45*\r,1.65) {slike};
+\node[b,fill=orange!50] at (9.8,2.2) {vrijeme};
+\end{tikzpicture}
+\caption[Razine ablacije]{Razine ablacije. Svaka razina sadrži sve značajke prethodne i jednu novu skupinu, pa razlika između susjednih razina pokazuje koliko ta skupina pridonosi.}
+\label{fig:razine}
+\end{figure}
+
 Vremenske značajke proizvoda su popularnost u zadnjih 7 i 30 dana te starost proizvoda, a kupca broj dana od zadnjeg događaja te broj događaja ukupno i u zadnjih 30 dana. Radi jednostavnosti računaju se jednom, u trenutku kraja razdoblja učenja, i iste se koriste za sve primjere za učenje.
 Arhitektura i način učenja ostaju isti, a hiperparametri se podešavaju za svaku razinu s jednakim proračunom. Ablacija se zbog trajanja provodi samo na skupu H\&M, s 10 pokušaja po razini. Doprinos pojedine skupine u kumulativnoj ablaciji ovisi o redoslijedu dodavanja, što treba imati na umu pri tumačenju rezultata.
 

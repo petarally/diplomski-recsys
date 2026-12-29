@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering\small
+\caption[Odabrani hiperparametri]{Hiperparametri odabrani prema NDCG@12 na validacijskom skupu. Oznake su iz tablice~\ref{tab:hiperparametri}, a uz njih je $\eta$ stopa učenja, $\lambda$ regularizacija, $B$ veličina grupe i $L$ broj slojeva tornja. Kod modela ponovljenih kupnji na Amazonu $h$ ne utječe na rezultat, jer se model ondje svodi na popularnost.}
+\label{tab:odabrani_hp}
+\begin{tabularx}{\textwidth}{l*{3}{>{\raggedright\arraybackslash}X}}
+\toprule
+Model & H\&M & Amazon (Video Games) & RetailRocket \\
+\midrule
+Popularnost & $\Delta=14$ & $\Delta=14$ & $\Delta=30$ \\
+Ponovljene kupnje & $h=7$ & $h=\infty$ & $h=30$ \\
+PureSVD & $d=512$, $h=7$ & $d=32$, $h=90$ & $d=512$, $h=30$ \\
+implicitni ALS & $d=256$, $\alpha=53{,}3$, $\lambda=0{,}147$, $h=7$ & $d=128$, $\alpha=28{,}8$, $\lambda=0{,}149$, $h=90$ & $d=256$, $\alpha=53{,}3$, $\lambda=0{,}147$, $h=7$ \\
+EASE & $\lambda=12{,}2$, $h=30$ & $\lambda=660{,}6$, $h=\infty$ & $\lambda=12{,}2$, $h=30$ \\
+LightGCN & $d=256$, $K_L=1$, $\eta=0{,}0018$, $\lambda=1{,}8\cdot 10^{-6}$, $h=7$ & $d=256$, $K_L=3$, $\eta=0{,}0012$, $\lambda=6{,}4\cdot 10^{-4}$, $h=30$ & $d=128$, $K_L=0$, $\eta=7{,}0\cdot 10^{-4}$, $\lambda=1{,}2\cdot 10^{-6}$, $h=30$ \\
+Sadržajni model & $h=7$ & $h=7$ & -- \\
+LightFM & $d=256$, WARP, $\lambda=3{,}4\cdot 10^{-6}$, $\eta=0{,}066$, $h=7$ & $d=128$, BPR, $\lambda=1{,}9\cdot 10^{-5}$, $\eta=0{,}0054$, $h=30$ & $d=256$, WARP, $\lambda=5{,}2\cdot 10^{-5}$, $\eta=0{,}013$, $h=30$ \\
+Two-tower & $d=256$, $\tau=0{,}112$, $B=2048$, $L=1$, $h=7$ & $d=64$, $\tau=0{,}099$, $B=4096$, $L=3$, $h=90$ & $d=256$, $\tau=0{,}112$, $B=2048$, $L=1$, $h=7$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

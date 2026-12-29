@@ -23,7 +23,7 @@ Gotov rad: [`main.pdf`](main.pdf).
 | Mapa / datoteka | Sadržaj |
 |---|---|
 | `main.tex`, `prva-i-druga-stranica/`, `sazetak.tex` | rad prema predlošku fakulteta |
-| `1-uvod.tex` … `8-poglavlje.tex`, `X-zakljucak.tex`, `Y-dodatak.tex`, `Z-dodatak.tex` | poglavlja i dodaci |
+| `1-uvod.tex` … `8-poglavlje.tex`, `X-zakljucak.tex`, `Y-dodatak.tex`, `Z-dodatak.tex`, `Z-pojmovnik.tex` | poglavlja i dodaci |
 | `literatura.bib`, `hrunsrt.bst` | literatura i bibliografski stil (unsrt prilagođen hrvatskom) |
 | `generirano/` | tablice i grafovi koje stvaraju skripte (ne uređivati ručno) |
 | `skripte/preporuke/` | podjela podataka, metrike i modeli |
@@ -42,6 +42,7 @@ python skripte/obrada_skupova.py                       # statistike skupova
 python skripte/embeddinzi.py --skup hm --vrsta tekst    # i: amazon tekst, hm slika
 python skripte/eksperiment.py --skup <skup> --pokusaji 20
 python skripte/tablice_rezultata.py --skup <skup>
+python skripte/tablica_hiperparametara.py              # odabrani hiperparametri
 python skripte/analiza_povijesti.py --skup <skup>
 python skripte/ucinkovitost.py --skup <skup>
 python skripte/slike.py

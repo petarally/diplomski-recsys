@@ -7,7 +7,7 @@ Modeli su uspoređeni na tri javna skupa iz maloprodaje: H\&M, Amazon Video Game
 
 \subsection{Odgovori na istraživačka pitanja}
 
-Prvo pitanje odnosilo se na točnost različitih pristupa. Nijedan nije najbolji na svim skupovima: na H\&M-u je to implicitni ALS, na RetailRocketu model ponovljenih kupnji, a na Amazonu, s malom prednošću, two-tower. Jednostavni modeli pokazali su se vrlo jakima. Ponavljanje ranijih kupnji ondje gdje ih ima nadmašuje većinu naučenih modela, a ALS je, iako među najstarijima u usporedbi, najbolji na najvećem skupu.
+Prvo pitanje odnosilo se na točnost različitih pristupa. Nijedan nije najbolji na svim skupovima: na H\&M-u je to implicitni ALS, na RetailRocketu model ponovljenih kupnji, a na Amazonu, s malom prednošću, two-tower (na validacijskom razdoblju bolja je bila popularnost). Jednostavni modeli pokazali su se vrlo jakima. Ponavljanje ranijih kupnji ondje gdje ih ima nadmašuje većinu naučenih modela, a ALS je, iako među najstarijima u usporedbi, najbolji na najvećem skupu.
 
 LightGCN je jedini na sva tri skupa među najboljim kolaborativnim modelima, ali ni na jednom nije ukupno najbolji. Na H\&M-u malo zaostaje za ALS-om (NDCG@12 0,0374 prema 0,0399). Na RetailRocketu je odabrana inačica bez propagacije, pa graf ondje ne donosi ništa preko faktorizacije učene gubitkom BPR.
 
@@ -29,7 +29,7 @@ Vrednovanje se oslanja na povijesne podatke, pa bilježi samo kupnje nastale bez
 
 Ograničenja proizlaze i iz samih skupova. Na Amazonu kupnju zamjenjuje recenzija, većina kupaca ima jednu ili dvije, a testno i validacijsko razdoblje traju po godinu dana. Na RetailRocketu su težine događaja i izbor događaja koji čine skup $G_u$ određeni unaprijed. H\&M se koristi u podskupu od zadnjih 6 mjeseci, pa sezonski i drugi dulji obrasci nisu zastupljeni u učenju.
 
-Proračun pretraživanja bio je jednak za sve modele, ali ograničen. Two-tower se uči samo dvije epohe po pokušaju, a ablacija je provedena samo na H\&M-u i s manje pokušaja. Neuronski modeli uče se s jednim sjemenom, pa njihovi intervali pouzdanosti obuhvaćaju varijabilnost testnog skupa, ali ne i varijabilnost učenja.
+Proračun pretraživanja bio je jednak za sve modele, ali ograničen. Na H\&M-u je za više modela odabrana vrijednost na rubu zadanog raspona (najkraći poluraspad od 7 dana i najveća dimenzija embeddinga), pa bi širi prostor pretraživanja mogao dati bolje rezultate. Two-tower se uči samo dvije epohe po pokušaju, a ablacija je provedena samo na H\&M-u i s manje pokušaja. Neuronski modeli uče se s jednim sjemenom, pa njihovi intervali pouzdanosti obuhvaćaju varijabilnost testnog skupa, ali ne i varijabilnost učenja.
 
 Na rezultate utječu i pojedinosti provedbe. Zbog opisanog načina računanja vremenskih značajki razina A4 podcjenjuje vrijednost vremenskih informacija. Kolaborativni modeli uče se na kupcima i proizvodima s najmanje pet interakcija, a drukčiji prag promijenio bi udio kupaca s poviješću i time razlike među modelima. Izmjereno preklapanje HNSW-a s točnom listom na Amazonu i RetailRocketu podcjenjuje točnost indeksa, jer kupci s poviješću samo izvan filtra pri tom mjerenju dobivaju nulti vektor umjesto popularnosti.
 

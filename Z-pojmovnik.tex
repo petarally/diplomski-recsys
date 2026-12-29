@@ -1,0 +1,40 @@
+\section{Pojmovnik}
+\label{app:pojmovnik}
+
+Tablica~\ref{tab:pojmovnik} jednostavnim riječima objašnjava pojmove koji se u radu često pojavljuju.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Pojmovi korišteni u radu}
+\label{tab:pojmovnik}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+Pojam & Objašnjenje \\
+\midrule
+embedding & niz brojeva (vektor) koji opisuje kupca ili proizvod tako da slični dobiju slične nizove \\
+latentni prostor & zamišljeni prostor u kojem je svaki embedding jedna točka \\
+matrica interakcija & tablica u kojoj su redci kupci, stupci proizvodi, a polja govore tko je što kupio ili pregledao \\
+kolaborativni model & uči samo iz ponašanja kupaca, bez podataka o samim proizvodima \\
+sadržajni model & uspoređuje proizvode prema opisu i fotografiji \\
+hibridni model & spaja ponašanje kupaca s podacima o kupcima i proizvodima \\
+hladni start & o kupcu ili proizvodu još nema dovoljno podataka \\
+učenje modela & postupno namještanje brojeva u modelu dok predviđanja ne budu što bolja \\
+epoha & jedan prolaz kroz podatke za učenje \\
+funkcija gubitka & mjera pogreške koju model pri učenju nastoji smanjiti \\
+regularizacija & kazna za prevelike vrijednosti, da model ne nauči podatke napamet \\
+negativni primjer & proizvod koji kupac nije kupio, a s kojim se pri učenju uspoređuje kupljeni \\
+hiperparametar & postavka koja se bira prije učenja, primjerice duljina embeddinga \\
+validacijski skup & podaci na kojima se biraju hiperparametri \\
+testni skup & podaci koje model nije vidio, a na kojima se mjeri konačni rezultat \\
+sjeme & broj koji određuje slijed slučajnih brojeva, da se pokus može ponoviti \\
+poluraspad & vrijeme nakon kojeg interakcija vrijedi upola manje \\
+skup kandidata & proizvodi među kojima model bira preporuke \\
+Recall@12 & udio kupljenih proizvoda koji su se našli među 12 preporuka \\
+NDCG@12, MAP@12 & mjere koje uz broj pogodaka nagrađuju i njihovo mjesto pri vrhu liste \\
+bootstrap interval & raspon u kojem se rezultat kreće kad se testni kupci mnogo puta nasumično ponovno odaberu \\
+ablacija & pokus u kojem se dijelovi modela dodaju ili uklanjaju da se vidi koliko koji pridonosi \\
+latencija & vrijeme od upita do gotove liste preporuka \\
+95.\ percentil & vrijednost od koje je 95\,\% mjerenja manje ili joj je jednako \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -49,6 +49,33 @@ Vrste događaja razlikuju se i po učestalosti. U skupu RetailRocket na jednu ku
 Testna kupnja $(u,i)$ je \emph{ponovljena} ako je $i\in\I_u$ u skupu za učenje, a inače je \emph{nova}.
 \end{definicija}
 
+Razliku između tih kupnji i hladnog starta prikazuje slika~\ref{fig:slucajevi}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  a/.style={draw=blue!50,fill=blue!12,rounded corners=2pt,minimum width=1.55cm,minimum height=6mm,inner sep=1pt},
+  n/.style={a,draw=orange!80!black,fill=orange!25}]
+\node[font=\small] at (3.6,3.1) {razdoblje učenja};
+\node[font=\small] at (7.5,3.1) {test};
+\node[left] at (1.6,2.3) {kupac s poviješću};
+\node[a] at (2.7,2.3) {majica}; \node[a] at (4.5,2.3) {hlače};
+\node[a] at (7.5,2.3) {majica}; \node[right] at (8.6,2.3) {ponovljena kupnja};
+\node[left] at (1.6,1.4) {isti kupac};
+\node[a] at (2.7,1.4) {majica}; \node[a] at (4.5,1.4) {hlače};
+\node[n] at (7.5,1.4) {jakna}; \node[right] at (8.6,1.4) {nova kupnja};
+\node[left] at (1.6,0.5) {novi kupac};
+\node[gray] at (3.6,0.5) {nema kupnji};
+\node[n] at (7.5,0.5) {jakna}; \node[right] at (8.6,0.5) {hladni start kupca};
+\node[left] at (1.6,-0.4) {novi proizvod};
+\node[gray] at (3.6,-0.4) {nitko ga još nije kupio};
+\node[n] at (7.5,-0.4) {kaput}; \node[right] at (8.6,-0.4) {hladni start proizvoda};
+\draw[dashed,gray] (6.15,3.3) -- (6.15,-0.8) node[below,text=black] {$T$};
+\end{tikzpicture}
+\caption[Ponovljena i nova kupnja te hladni start]{Četiri slučaja koje model mora riješiti. Lijevo od trenutka $T$ podaci su iz kojih model uči, a desno kupnja koju treba predvidjeti. Što je manje podataka lijevo, to je zadatak teži.}
+\label{fig:slucajevi}
+\end{figure}
+
 Potrošna roba i osnovni odjevni predmeti često se kupuju više puta. Zato jednostavan model koji kupcu nudi ono što je već kupio postiže visoke rezultate na ponovljenim kupnjama, ali po definiciji nijednu novu kupnju ne može pogoditi. Zbirna metrika stoga može prikriti bitne razlike među modelima.
 
 \emph{Hladni start} nastaje kad za kupca ili proizvod nema dovoljno interakcija. Kolaborativne metode embedding uče isključivo iz interakcija, pa za novi proizvod nemaju informaciju: odgovarajući stupac matrice $R$ jednak je nuli. Sezonske kolekcije u modnoj maloprodaji čine taj problem stalnim. Ublažava se sadržajnim značajkama: ako se $z_i$ dobiva kao $g(x_i)$, gdje su $x_i$ atributi, opis ili fotografija, embedding postoji i prije prve prodaje. Time se bavi poglavlje~\ref{ch:hibridni}.

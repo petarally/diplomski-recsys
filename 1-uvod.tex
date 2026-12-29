@@ -2,7 +2,33 @@
 
 Trgovine s velikim asortimanom nude više proizvoda nego što ih ijedan kupac može pregledati. Sustav preporučivanja za svakog kupca iz tog skupa izdvaja mali broj proizvoda koji će ga vjerojatno zanimati. Kvaliteta te liste utječe na to što će kupac vidjeti, pa time i na to što će kupiti.
 
-Velik dio suvremenih sustava počiva na istoj ideji: kupcu $u$ i proizvodu $i$ pridruže se vektori $z_u, z_i \in \R^d$, a relevantnost se mjeri skalarnim umnoškom $s(u,i)=z_u\T z_i$. Pristupi se razlikuju po tome kako te vektore dobivaju. Matrična faktorizacija računa ih iz matrice interakcija~\cite{koren2009matrix}, grafovske neuronske mreže propagiraju ih po grafu kupaca i proizvoda~\cite{he2020lightgcn}, a two-tower modeli dobivaju ih kao izlaz dviju neuronskih mreža koje mogu primiti proizvoljne značajke~\cite{yi2019sampling}.
+Velik dio suvremenih sustava počiva na istoj ideji: kupac i proizvod opišu se nizovima brojeva, \emph{embeddinzima}, tako da kupac bude blizu proizvoda koji ga zanimaju (slika~\ref{fig:prostor}). Kupcu $u$ i proizvodu $i$ pridruže se vektori $z_u, z_i \in \R^d$, a relevantnost se mjeri skalarnim umnoškom $s(u,i)=z_u\T z_i$, koji je to veći što se vektori bolje podudaraju.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  p/.style={circle,fill=blue!60,inner sep=0pt,minimum size=2.2mm},
+  k/.style={rectangle,fill=orange!85!black,inner sep=0pt,minimum size=2.6mm}]
+\draw[gray!60,-{Stealth}] (0,0) -- (9.6,0);
+\draw[gray!60,-{Stealth}] (0,0) -- (0,4.6);
+\fill[blue!8] (2.2,3.2) ellipse (1.9 and 1.05);
+\fill[blue!8] (7.2,1.4) ellipse (2.3 and 1.05);
+\node[p,label={[font=\footnotesize]above:košulja}] at (1.5,3.4) {};
+\node[p,label={[font=\footnotesize]above:sako}] at (2.8,3.5) {};
+\node[p,label={[font=\footnotesize]right:hlače}] at (2.9,2.8) {};
+\node[p,label={[font=\footnotesize]above:tenisice}] at (6.3,1.7) {};
+\node[p,label={[font=\footnotesize]above:trenirka}] at (7.9,1.7) {};
+\node[p,label={[font=\footnotesize]below:sportska majica}] at (7.7,1.05) {};
+\node[k,label={[font=\footnotesize]below:kupac A}] (A) at (1.7,2.75) {};
+\node[k,label={[font=\footnotesize]left:kupac B}] (B) at (6.3,1.15) {};
+\node[p] at (6.6,4.2) {}; \node[right,font=\footnotesize] at (6.75,4.2) {proizvod};
+\node[k] at (6.6,3.75) {}; \node[right,font=\footnotesize] at (6.75,3.75) {kupac};
+\end{tikzpicture}
+\caption[Zajednički prostor kupaca i proizvoda]{Pojednostavljen prikaz zajedničkog prostora u dvije dimenzije. Slični proizvodi leže blizu, a kupac je blizu onoga što ga zanima: kupcu A preporučila bi se poslovna, a kupcu B sportska odjeća. Primjer je izmišljen, a stvarni prostori imaju desetke ili stotine dimenzija.}
+\label{fig:prostor}
+\end{figure}
+
+Pristupi se razlikuju po tome kako te vektore dobivaju. Matrična faktorizacija računa ih iz matrice interakcija~\cite{koren2009matrix}, grafovske neuronske mreže propagiraju ih po grafu kupaca i proizvoda~\cite{he2020lightgcn}, a two-tower modeli dobivaju ih kao izlaz dviju neuronskih mreža koje mogu primiti proizvoljne značajke~\cite{yi2019sampling}.
 
 Noviji i složeniji modeli nisu nužno bolji. Ferrari Dacrema i suradnici pokazali su da niz neuronskih metoda nije nadmašio dobro podešene jednostavne metode, a mnoge rezultate nije bilo moguće reproducirati~\cite{dacrema2019progress}. Zato su u ovom radu jaki osnovni modeli, ista podjela podataka i jednako pažljivo podešavanje hiperparametara uvjet smislene usporedbe.
 
@@ -17,4 +43,4 @@ Noviji i složeniji modeli nisu nužno bolji. Ferrari Dacrema i suradnici pokaza
 
 \subsection*{Struktura rada}
 
-U poglavlju~\ref{ch:problem} formalizira se problem i uvodi notacija. Poglavlje~\ref{ch:mf} obrađuje matričnu faktorizaciju i srodne linearne modele, poglavlje~\ref{ch:graf} grafovske pristupe, a poglavlje~\ref{ch:hibridni} hibridne modele i dodatne značajke. Poglavlje~\ref{ch:rt} bavi se preporučivanjem u stvarnom vremenu. Eksperimentalni postav opisan je u poglavlju~\ref{ch:postav}, rezultati u poglavlju~\ref{ch:rezultati}, a poglavlje~\ref{ch:zakljucak} donosi zaključak.
+U poglavlju~\ref{ch:problem} formalizira se problem i uvodi notacija. Poglavlje~\ref{ch:mf} obrađuje matričnu faktorizaciju i srodne linearne modele, poglavlje~\ref{ch:graf} grafovske pristupe, a poglavlje~\ref{ch:hibridni} hibridne modele i dodatne značajke. Poglavlje~\ref{ch:rt} bavi se preporučivanjem u stvarnom vremenu. Eksperimentalni postav opisan je u poglavlju~\ref{ch:postav}, rezultati u poglavlju~\ref{ch:rezultati}, a poglavlje~\ref{ch:zakljucak} donosi zaključak. Stručni pojmovi ukratko su objašnjeni u pojmovniku u dodatku~\ref{app:pojmovnik}.

@@ -392,8 +392,65 @@ def slika_primjer(n=6):
     print(f"primjer: kupac {u}, redak {r}, testnih kupnji {len(ist)}")
 
 
+# ---------------------------------------------------------------- 8. sastav testnih kupaca
+def slika_sastav():
+    fig, ax = plt.subplots(figsize=(SIRINA, 1.55))
+    dijelovi = [("bez povijesti", NARANCASTA), ("povijest samo izvan filtra", "#c8c8c8"), ("s poviješću u filtru", PLAVA)]
+    for y, (skup, _) in enumerate(SKUPOVI):
+        mk = maske_povijesti(skup)
+        lijevo = 0
+        for (ime, boja), v in zip(dijelovi, [mk["bez"], ~mk["bez"] & ~mk["filtar"], mk["filtar"]]):
+            p = 100 * v.mean()
+            ax.barh(y, p, left=lijevo, height=0.62, color=boja, edgecolor="white", linewidth=0.8,
+                    label=ime if y == 0 else None)
+            if p > 6:
+                ax.text(lijevo + p / 2, y, f"{round(p)} %", ha="center", va="center", color="white", fontweight="bold")
+            lijevo += p
+    ax.set_yticks(range(len(SKUPOVI)), [n for _, n in SKUPOVI])
+    ax.invert_yaxis()
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("udio testnih kupaca (%)")
+    fig.legend(loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.52, 1.1))
+    fig.tight_layout()
+    spremi(fig, "sastav")
+
+
+# ---------------------------------------------------------------- 9. poredak modela po skupovima
+def slika_poredak():
+    red = ["hm", "amazon", "retailrocket"]
+    mjesto = {}
+    for s in red:
+        po = sorted(modeli(s), key=lambda m: -js(s, m)["test"]["sve"]["ndcg@12"])
+        for k, m in enumerate(po, 1):
+            mjesto[m, s] = k
+    boje = {"twotower": NARANCASTA, "lightgcn": PLAVA, "als": ZELENA}
+    fig, ax = plt.subplots(figsize=(SIRINA, 3.0))
+    for m in REDOSLIJED:
+        t = [(x, mjesto[m, s]) for x, s in enumerate(red) if (m, s) in mjesto]
+        boja = boje.get(m, "#b4b4b4")
+        ax.plot(*zip(*t), color=boja, linewidth=2.2 if m in boje else 1.3, zorder=3 if m in boje else 2)
+        ax.scatter(*zip(*t), s=125, color=boja, zorder=4, edgecolor="white", linewidth=0.8)
+        for x, y in t:
+            ax.text(x, y, str(y), ha="center", va="center_baseline", color="white", fontsize=7, fontweight="bold", zorder=5)
+        ax.text(t[0][0] - 0.08, t[0][1], KRATKO[m], ha="right", va="center", color=TEKST)
+        if t[-1][0] == 2:
+            ax.text(2.08, t[-1][1], KRATKO[m], ha="left", va="center", color=TEKST)
+    ax.set_xticks(range(3), [dict(SKUPOVI)[s] for s in red], fontweight="bold")
+    ax.xaxis.tick_top()
+    ax.tick_params(axis="x", length=0)
+    ax.set_yticks([])
+    ax.set_xlim(-0.55, 2.55)
+    ax.set_ylim(9.5, 0.4)
+    for r in ax.spines.values():
+        r.set_visible(False)
+    fig.tight_layout()
+    spremi(fig, "poredak")
+
+
 SLIKE = {"ndcg": slika_ndcg, "povijest": slika_povijest, "ablacija": slika_ablacija, "segmenti": slika_segmenti,
-         "ucinkovitost": slika_ucinkovitost, "pretraga": slika_pretraga, "primjer": slika_primjer}
+         "ucinkovitost": slika_ucinkovitost, "pretraga": slika_pretraga, "primjer": slika_primjer,
+         "sastav": slika_sastav, "poredak": slika_poredak}
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()

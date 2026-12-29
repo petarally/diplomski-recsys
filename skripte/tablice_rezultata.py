@@ -17,6 +17,8 @@ KORIJEN = Path(__file__).resolve().parent.parent
 REDOSLIJED = ["popularnost", "ponovljene", "puresvd", "als", "ease", "lightgcn",
               "sadrzajni", "lightfm", "twotower"]
 USPOREDBA = "popularnost"
+# dodatni redci samo u tablici tocnosti: iza kojeg modela dolazi koji
+DODATNI = {"hm": {"twotower": "twotower_A3"}}
 
 
 def f(x, dec=4):
@@ -48,13 +50,19 @@ def main():
          "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lcccccc}", "\\toprule",
          "Model & Recall@12 & NDCG@12 & MAP@12 & Recall@50 & NDCG@50 & $\\Delta$NDCG@12 \\\\",
          "\\midrule"]
+    redci = []
     for m in modeli:
-        s = rez[m]["test"]["sve"]
+        redci.append((m, rez[m]))
+        dodatni = DODATNI.get(a.skup, {}).get(m)
+        if dodatni and (mapa / f"{dodatni}.json").exists():
+            redci.append((dodatni, json.loads((mapa / f"{dodatni}.json").read_text(encoding="utf-8"))))
+    for m, r in redci:
+        s = r["test"]["sve"]
         razlika = "--"
         if osnova is not None and m != USPOREDBA:
             d, lo, hi = bootstrap(np.load(mapa / f"{m}.npz")["ndcg@12"], osnova["ndcg@12"])
             razlika = f"{f(d)} [{f(lo)}; {f(hi)}]"
-        t.append(" & ".join([rez[m]["model"], f(s["recall@12"]), f(s["ndcg@12"]), f(s["map@12"]),
+        t.append(" & ".join([r["model"], f(s["recall@12"]), f(s["ndcg@12"]), f(s["map@12"]),
                              f(s["recall@50"]), f(s["ndcg@50"]), razlika]) + " \\\\")
     t += ["\\bottomrule", "\\end{tabular}}", "\\end{table}", ""]
 

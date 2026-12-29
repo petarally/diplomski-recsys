@@ -6,7 +6,9 @@
 
 Za svaki skup prikazuju se točnost svih modela i razlika između najboljeg modela i sljedećih po redu. Detaljne tablice, s točnošću po dostupnosti povijesti kupca i po segmentima, nalaze se u dodatku~\ref{app:tablice}. Razlike su prosjeci razlika po kupcu, s 95\,\% bootstrap intervalom; razlika se smatra značajnom kad interval ne sadrži nulu.
 
-Na sva tri skupa velik dio testnih kupaca nema povijest nad proizvodima koji su prošli filtar. Kolaborativni modeli tim kupcima preporučuju proizvode najpopularnije u zadnjih 30 dana (poglavlje~\ref{ch:postav}), pa na njima svi postižu jednak rezultat. Razlike među modelima zato nastaju samo na kupcima s poviješću u filtru, što pokazuju tablice~\ref{tab:povijest_amazon}, \ref{tab:povijest_retailrocket} i~\ref{tab:povijest_hm} te slika~\ref{fig:povijest}. Slika~\ref{fig:ndcg} daje pregled točnosti svih modela na sva tri skupa.
+Na sva tri skupa dio testnih kupaca nema povijest nad proizvodima koji su prošli filtar, a na Amazonu i RetailRocketu takvih je velika većina (slika~\ref{fig:sastav}). Kolaborativni modeli tim kupcima preporučuju proizvode najpopularnije u zadnjih 30 dana (poglavlje~\ref{ch:postav}), pa na njima svi postižu jednak rezultat. Razlike među modelima zato nastaju samo na kupcima s poviješću u filtru, što pokazuju tablice~\ref{tab:povijest_amazon}, \ref{tab:povijest_retailrocket} i~\ref{tab:povijest_hm} te slika~\ref{fig:povijest}. Slika~\ref{fig:ndcg} daje pregled točnosti svih modela na sva tri skupa.
+
+\slika{sastav}{Testni kupci prema dostupnosti povijesti}{Testni kupci prema tome što model o njima zna. Samo za kupce s poviješću u filtru (plavo) kolaborativni modeli mogu dati osobne preporuke.}
 
 \slika{ndcg}{Točnost svih modela na testnim skupovima}{NDCG@12 svih modela na testnim skupovima, s 95\,\% bootstrap intervalom prosjeka. Tamnije je označen najbolji model na skupu, a isprekidana linija označava popularnost. Skale vodoravnih osi razlikuju se među skupovima.}
 
@@ -18,7 +20,7 @@ Na sva tri skupa velik dio testnih kupaca nema povijest nad proizvodima koji su 
 
 Na skupu Amazon svi modeli postižu NDCG@12 između 0,0166 i 0,0189 (tablica~\ref{tab:rezultati_amazon}). Uzrok je sastav testnih kupaca: 76\,\% njih nema nijednu recenziju u razdoblju učenja, a još 3\,\% ima samo recenzije proizvoda izvan filtra (tablica~\ref{tab:povijest_amazon}). Razlike među modelima stvaraju se tek na preostalih 21\,\% kupaca.
 
-Model ponovljenih kupnji na Amazonu nema što ponoviti, pa se svodi na popularnost zadnjih 30 dana. Ipak je malo, ali značajno, bolji od osnovnog modela popularnosti, kojemu je validacija odabrala prozor od 14 dana. Validacijsko i testno razdoblje ovdje traju po godinu dana, pa prozor koji je bio najbolji na validaciji ne mora biti najbolji na testu. Izbor prozora popularnosti mijenja rezultat otprilike koliko i izbor između većine modela.
+Model ponovljenih kupnji na Amazonu nema što ponoviti, pa se svodi na popularnost zadnjih 30 dana. Ipak je malo, ali značajno, bolji od osnovnog modela popularnosti, kojemu je validacija odabrala prozor od 14 dana. Validacijsko i testno razdoblje ovdje traju po godinu dana, pa prozor koji je bio najbolji na validaciji ne mora biti najbolji na testu. Isto vrijedi i za poredak modela: na validaciji je popularnost sa 14 dana postigla NDCG@12 0,0205, a two-tower 0,0152, dok je na testu odnos obrnut (0,0173 prema 0,0189). Prednost two-towera na ovom skupu zato treba tumačiti oprezno. Interval pouzdanosti obuhvaća varijabilnost testnih kupaca, ali ne i promjenu između razdoblja. Izbor prozora popularnosti mijenja rezultat otprilike koliko i izbor između većine modela.
 
 Na kupcima s poviješću u filtru PureSVD, implicitni ALS, EASE, LightFM i sadržajni model lošiji su od same popularnosti (NDCG@12 od 0,0074 do 0,0098 prema 0,0120). Podaci su vrlo rijetki (polovica kupaca u skupu ima samo jednu recenziju), a iz tako malo podataka osobne preporuke tih modela istiskuju proizvode koji se općenito najviše kupuju. Popularnost nadmašuju samo LightGCN (0,0132) i two-tower (0,0174).
 
@@ -40,7 +42,7 @@ Two-tower model, najbolji na Amazonu, ovdje je među najlošijima (0,0241). Na s
 
 \IfFileExists{generirano/rezultati_hm.tex}{\input{generirano/rezultati_hm}}{\dopuniti{rezultati za H\&M}}
 
-H\&M se od prva dva skupa razlikuje po sastavu testnih kupaca. Povijest nad proizvodima iz filtra ima 82\,\% od $68\,984$ testnih kupaca. Ostalih 18\,\% u šest mjeseci učenja nema nijednu kupnju, a povijest samo izvan filtra imaju tek 13 kupaca (tablica~\ref{tab:povijest_hm}). Razlike među modelima zato su ovdje znatno veće, a svi modeli značajno nadmašuju popularnost (tablica~\ref{tab:rezultati_hm}).
+H\&M se od prva dva skupa razlikuje po sastavu testnih kupaca. Povijest nad proizvodima iz filtra ima 82\,\% od $68\,984$ testnih kupaca. Ostalih 18\,\% u šest mjeseci učenja nema nijednu kupnju, a povijest samo izvan filtra imaju tek 13 kupaca (tablica~\ref{tab:povijest_hm}). Razlike među modelima zato su ovdje znatno veće, a svi modeli značajno nadmašuju popularnost (tablica~\ref{tab:rezultati_hm}). Uz osnovni two-tower prikazana je i inačica bez vremenskih značajki (A3), koja je bolja i na validaciji i na testu, a odabrana je s 10 pokušaja umjesto 20 (odjeljak~\ref{sec:ablacija}).
 
 Najbolji je implicitni ALS (NDCG@12 0,0399), značajno bolji i od sljedećih po redu (tablica~\ref{tab:parovi_hm}). Drugi je LightGCN (0,0374), od ALS-a slabiji za 0,0025 [0,0019; 0,0031], dakle malo, ali značajno; model ponovljenih kupnji zaostaje za 0,0058, a LightFM za 0,0070.
 
@@ -58,7 +60,9 @@ Slika~\ref{fig:primjer} prikazuje preporuke za jednog testnog kupca. U razdoblju
 
 \subsubsection{Vrijedi li poredak na svim skupovima}
 
-Poredak modela ne prenosi se sa skupa na skup. Two-tower je najbolji na Amazonu, na RetailRocketu je među najlošijima, a na H\&M-u u sredini. Model ponovljenih kupnji na Amazonu nema smisla, a na RetailRocketu je najbolji i na H\&M-u treći. Implicitni ALS najbolji je na H\&M-u, a na drugim skupovima osrednji. LightGCN je jedini model koji je na sva tri skupa među najboljim kolaborativnim modelima, a na H\&M-u je drugi, odmah iza ALS-a. PureSVD i EASE na sva su tri skupa među slabijim modelima.
+Poredak modela ne prenosi se sa skupa na skup (slika~\ref{fig:poredak}). LightGCN je jedini na sva tri skupa među najboljim kolaborativnim modelima, a PureSVD i EASE svugdje su među slabijima. Najviše se mijenja mjesto two-towera, koji je na Amazonu prvi, a na RetailRocketu među posljednjima.
+
+\slika{poredak}{Poredak modela na sva tri skupa}{Poredak modela prema NDCG@12 na testnim skupovima (1 je najbolji). Linije koje se križaju pokazuju da uspjeh na jednom skupu ne jamči uspjeh na drugom. Na RetailRocketu nema sadržajnog modela, a na Amazonu model ponovljenih kupnji odgovara popularnosti zadnjih 30 dana.}
 
 Više od samog modela rezultat određuje skup podataka. Ondje gdje ponovne kupnje postoje (RetailRocket i H\&M), jednostavno ponavljanje ranije viđenih proizvoda teško je nadmašiti. Prednost bilo kojeg modela pred popularnošću ograničena je udjelom kupaca s poviješću. Na Amazonu i RetailRocketu to je oko petina kupaca, a najbolji model ondje je od popularnosti bolji za 0,0015 (Amazon) i 0,0462 NDCG@12 (RetailRocket, gotovo sve zbog ponovnih kupnji). Na H\&M-u povijest ima 82\,\% kupaca, a ALS je od popularnosti bolji gotovo tri puta.
 
